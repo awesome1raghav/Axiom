@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Axiom — Complexity. Mastered.</title>
+  <meta name="description" content="Axiom is the substrate beneath enterprise systems. Intelligence built for enterprise.">
+  <meta name="theme-color" content="#F2F0EB">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23101010'/%3E%3Crect x='4' y='4' width='16' height='16' fill='none' stroke='%23F2F0EB' stroke-width='1.4'/%3E%3Crect x='8.6' y='8.6' width='6.8' height='6.8' transform='rotate(45 12 12)' fill='%23F2F0EB'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preload" as="image" href="assets/img/continuum-wide.webp" media="(min-width: 901px)">
+  <link rel="preload" as="image" href="assets/img/continuum-compact.webp" media="(max-width: 900px)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css?v=13">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
+  </script>
+  <link rel="modulepreload" href="https://unpkg.com/three@0.169.0/build/three.module.js" crossorigin>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Stage: backdrop, dark veil, static fallback, live canvas -->
+  <div class="stage" aria-hidden="true">
+    <div class="stage__veil"></div>
+    <picture class="stage__fallback">
+      <source media="(max-width: 900px)" srcset="assets/img/continuum-compact.webp">
+      <img src="assets/img/continuum-wide.webp" alt="" decoding="async">
+    </picture>
+    <canvas class="stage__canvas" id="scene"></canvas>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#hero" aria-label="Axiom, back to top">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="7.6" y="7.6" width="8.8" height="8.8" transform="rotate(45 12 12)" fill="currentColor"/></svg>
+        <span class="brand__word">Axiom</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__link" href="#systems" data-nav="1">Systems</a>
+        <a class="nav__link" href="#capabilities" data-nav="2">Capabilities</a>
+        <a class="nav__link" href="#begin" data-nav="3">Contact</a>
+      </nav>
+      <a class="btn btn--line btn--sm" href="#begin" data-focus-email>Request access <span class="btn__arrow" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <nav class="index" aria-label="Sections">
+    <a class="index__tick" href="#hero"><span class="u-sr">Introduction</span></a>
+    <a class="index__tick" href="#systems"><span class="u-sr">Systems</span></a>
+    <a class="index__tick" href="#capabilities"><span class="u-sr">Capabilities</span></a>
+    <a class="index__tick" href="#begin"><span class="u-sr">Begin</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- 01 · Introduction -->
+    <section class="section hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__wrap">
+        <div class="hero__content">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Enterprise Intelligence<span class="eyebrow__rule" aria-hidden="true"></span></p>
+          <h1 class="display display--hero" id="hero-title">
+            <span class="line mask"><span class="mask__in">Complexity.</span></span>
+            <span class="line mask" style="--d:.07s"><span class="mask__in">Mastered.</span></span>
+          </h1>
+        </div>
+
+        <div class="slot hero__slot" data-slot aria-hidden="true"></div>
+
+        <div class="hero__meta">
+          <p class="lede">Intelligence built for enterprise.</p>
+          <div class="actions">
+            <a class="btn btn--solid" href="#systems">Explore <span class="btn__arrow" aria-hidden="true"></span></a>
+            <a class="link" href="#begin" data-focus-email>Talk to engineering <span class="link__arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
+
+        <nav class="threads" aria-label="Continuum">
+          <a class="thread" href="#systems" data-thread="0" aria-label="Connect, see connected systems">
+            <svg class="thread__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 6.5c5 0 5.2 5.5 11 5.5M6.2 17.5c5 0 5.2-5.5 11-5.5"/><circle cx="4.4" cy="6.5" r="1.8"/><circle cx="4.4" cy="17.5" r="1.8"/><circle cx="19.4" cy="12" r="2.2"/></svg>
+            <span class="thread__name">Connect</span>
+            <span class="btn__arrow" aria-hidden="true"></span>
+          </a>
+          <a class="thread" href="#capabilities" data-thread="1" data-open-cap="1" aria-label="Reason, open the Reason capability">
+            <svg class="thread__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 21.2 12 12 21.2 2.8 12Z"/><path d="M12 7.6 16.4 12 12 16.4 7.6 12Z"/></svg>
+            <span class="thread__name">Reason</span>
+            <span class="btn__arrow" aria-hidden="true"></span>
+          </a>
+          <a class="thread" href="#capabilities" data-thread="2" data-open-cap="2" aria-label="Control, open the Govern capability">
+            <svg class="thread__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/><circle class="knob" cx="9" cy="6.5" r="2"/><circle class="knob" cx="15.5" cy="12" r="2"/><circle class="knob" cx="7" cy="17.5" r="2"/></svg>
+            <span class="thread__name">Control</span>
+            <span class="btn__arrow" aria-hidden="true"></span>
+          </a>
+        </nav>
+
+        <div class="hero__foot" aria-hidden="true">
+          <span class="micro">01 <i>/</i> 04</span>
+          <span class="scroll-cue"><span></span></span>
+          <span class="micro">Continuum</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Connected systems -->
+    <section class="section systems" id="systems" aria-labelledby="systems-title">
+      <div class="wrap systems__wrap">
+        <div class="slot systems__slot" data-slot aria-hidden="true"></div>
+        <div class="systems__copy panel">
+          <p class="label reveal"><span class="label__num">02</span>Systems</p>
+          <h2 class="display display--lg reveal" id="systems-title" style="--d:.06s">Your estate,<br>resolved.</h2>
+          <p class="lede reveal" style="--d:.14s">Hundreds of systems. One behaviour.</p>
+          <ol class="strata reveal" style="--d:.22s" aria-label="System layers">
+            <li><span>Record</span><i></i><span>Ledgers, stores, archives</span></li>
+            <li><span>Motion</span><i></i><span>Queues, events, workflows</span></li>
+            <li><span>Decision</span><i></i><span>People and models, in context</span></li>
+          </ol>
+        </div>
+        <p class="micro systems__fig" aria-hidden="true">Fig. 02 — Three channels, one form</p>
+      </div>
+    </section>
+
+    <!-- 03 · Capabilities -->
+    <section class="section caps" id="capabilities" aria-labelledby="caps-title">
+      <div class="wrap caps__wrap">
+        <div class="slot caps__slot" data-slot aria-hidden="true"></div>
+        <div class="caps__copy panel">
+          <p class="label reveal"><span class="label__num">03</span>Capabilities</p>
+          <h2 class="display display--lg reveal" id="caps-title" style="--d:.06s">Order,<br>by design.</h2>
+
+          <ul class="ledger reveal" style="--d:.16s">
+            <li class="ledger__item">
+              <button class="ledger__btn" type="button" aria-expanded="false" aria-controls="cap-unify" data-cap="0">
+                <span class="ledger__num">01</span>
+                <span class="ledger__name">Unify</span>
+                <span class="ledger__hint">Every system, one substrate.</span>
+                <span class="ledger__sign" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__body" id="cap-unify" role="region" aria-label="Unify">
+                <p>Databases, queues and legacy estates become a single addressable surface — without migration.</p>
+              </div>
+            </li>
+            <li class="ledger__item">
+              <button class="ledger__btn" type="button" aria-expanded="false" aria-controls="cap-reason" data-cap="1">
+                <span class="ledger__num">02</span>
+                <span class="ledger__name">Reason</span>
+                <span class="ledger__hint">Models that hold your context.</span>
+                <span class="ledger__sign" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__body" id="cap-reason" role="region" aria-label="Reason">
+                <p>Intelligence that operates on live state, not last quarter's export.</p>
+              </div>
+            </li>
+            <li class="ledger__item">
+              <button class="ledger__btn" type="button" aria-expanded="false" aria-controls="cap-govern" data-cap="2">
+                <span class="ledger__num">03</span>
+                <span class="ledger__name">Govern</span>
+                <span class="ledger__hint">Control that survives audit.</span>
+                <span class="ledger__sign" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__body" id="cap-govern" role="region" aria-label="Govern">
+                <p>Every action attributable, reversible and recorded at the substrate.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <p class="micro caps__fig" aria-hidden="true">Fig. 03 — Aligned state</p>
+      </div>
+    </section>
+
+    <!-- 04 · Invitation -->
+    <section class="section begin" id="begin" aria-labelledby="begin-title">
+      <div class="wrap begin__wrap">
+        <p class="label reveal"><span class="label__num">04</span>Begin</p>
+        <div class="slot begin__slot" data-slot aria-hidden="true"></div>
+        <div class="begin__row">
+          <h2 class="display display--xxl reveal" id="begin-title" style="--d:.06s">Begin.</h2>
+          <div class="begin__side reveal" style="--d:.16s">
+            <p class="lede">We start with one system.</p>
+            <form class="access" id="access-form" novalidate>
+              <label class="u-sr" for="email">Work email</label>
+              <input class="access__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Work email" required>
+              <button class="btn btn--solid access__submit" type="submit">Request access <span class="btn__arrow" aria-hidden="true"></span></button>
+              <p class="access__note" id="access-note" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="wrap site-footer__inner">
+          <a class="brand brand--sm" href="#hero" aria-label="Axiom, back to top">
+            <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="7.6" y="7.6" width="8.8" height="8.8" transform="rotate(45 12 12)" fill="currentColor"/></svg>
+            <span class="brand__word">Axiom</span>
+          </a>
+          <nav class="site-footer__nav" aria-label="Footer">
+            <a href="#systems">Systems</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="#begin" data-focus-email>Contact</a>
+          </nav>
+          <p class="micro">© 2026 Axiom Systems</p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/main.js?v=10"></script>
+</body>
+</html>
