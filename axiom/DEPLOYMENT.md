@@ -8,16 +8,18 @@ Credentials stay on the backend: `axiom_provider_key` stores AES-256-GCM ciphert
 
 Migration `20261219214332470-provider_vault` creates the credential table. Publish with migrations enabled. Tests passed: 158 Flutter and 19 backend, plus 23 final focused Flutter checks. Real provider validation still requires the user's one-time key entry. Provider quota, expiry and revocation can still require reconnecting a key.
 
+Published successfully in deployment `e7d60b7e-0df8-4066-9f92-7650fedfad87` from commit `3409ef2`. Public verification confirmed HTTP 200, the exact release bundle, a working database-backed API, and HTTP 401 for unsigned-in access to saved-connection status. The user's live key-save/provider validation remains their final setup step.
+
 ## Published deployment
 
 - Project: **axiomla**
 - Web: https://axiomla.serverpod.space/
 - API: https://axiomla.api.serverpod.space/
-- Deployment: `661b50e3-79d7-4f81-a9f0-d839759c704c`
+- Deployment: `e7d60b7e-0df8-4066-9f92-7650fedfad87`
 - Cloud build and rollout succeeded on December 20, 2026. Starter trial ends January 19, 2027.
 - Public smoke checks passed: Web HTTP 200, runtime configuration points to the HTTPS Cloud API, published JavaScript SHA-256 matches the built release, and `access.status` successfully reads PostgreSQL. A browser visual check was unavailable in this session; real AI and camera/voice checks remain pending.
 - `axiom_server/scloud.yaml` links this checkout to the project and pins Dart 3.14.3. Cloud has `SERVERPOD_MAX_REQUEST_SIZE=10485760`.
-- **`geminiApiKey` was absent from Cloud at deployment.** Add it in the project's Cloud passwords settings and restart the deployed server before testing shared AI answers or spoken guidance.
+- Users can save their own Gemini key in AXIOM Settings while signed in. `geminiApiKey` in Cloud passwords is an optional shared fallback, separate from private saved account keys.
 
 Open the **`axiom` workspace** in Serverpod App Studio. Publish from that workspace, not the parent static HTML project.
 
@@ -46,13 +48,13 @@ App Studio's Publish button is the normal update path. This first Cloud deployme
 
 - Flutter analyzer: clean.
 - Serverpod analyzer: clean.
-- Flutter tests: **146 passed**.
-- Serverpod tests: **16 passed**, including PostgreSQL persistence and signed-out access to shared Live credentials.
+- Flutter tests: **158 passed**.
+- Serverpod tests: **19 passed**, including PostgreSQL persistence, private credential ownership and refused unsigned-in access.
 - Flutter web release build: succeeded and staged in `axiom_server/web/app`. The served `main.dart.js` SHA-256 matches the staged release. The local Web page and generated API configuration returned HTTP 200 after the Serverpod hot restart; recent server and Flutter logs showed no errors.
 - The server's 10 MiB request limit accommodates the existing 7 MiB photo payload limit plus base64/JSON overhead. If Cloud environment settings override `SERVERPOD_MAX_REQUEST_SIZE`, retain a sufficient limit there too.
 - The optional Docker build now uses Dart **3.14.4**, consistent with the lockfile's minimum Dart 3.14 requirement. A Docker image build was not run locally.
 - The Docker context excludes local passwords, environment files, database runtime files and App Studio metadata.
-- No database schema changes were made in this release, so no new migration is required.
+- Migration `20261219214332470-provider_vault` adds the account-owned encrypted credential table and unique account/provider index.
 
 ## Scope and remaining verification
 
