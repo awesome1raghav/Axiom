@@ -41,5 +41,8 @@ providerConnection:
   - save:
   - remove:
   - select:
+scan:
+  - resolveScan:
+  - confirmObservation:
 greeting:
   - hello:

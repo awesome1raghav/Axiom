@@ -12,6 +12,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart' show TextInputAction;
 // ignore: deprecated_member_use
 import 'package:flutter/widgets.dart';
+import 'package:axiom_client/axiom_client.dart' as api;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -28,11 +29,14 @@ import '../../core/live/media/frame_grab.dart';
 import '../../core/live/media/screen_share.dart';
 import '../../core/live/tracker.dart';
 import '../../core/ports/ports.dart';
+import '../../core/scan/scan_lookup.dart';
 import '../../core/providers.dart';
 import '../../shared/widgets/actions.dart';
 import '../../shared/widgets/axiom_icons.dart';
 import '../../shared/widgets/fields.dart';
 import 'guidance_overlay.dart';
+import 'scan_result_card.dart';
+import '../../app/routes.dart';
 
 /// F21 — live guidance and goal-aware coaching.
 ///
@@ -101,6 +105,11 @@ class _LiveGuidancePageState extends ConsumerState<LiveGuidancePage> {
   String? _sessionId;
   String? _notice;
   bool _saving = false;
+  bool _continuing = false;
+
+  /// Server answers for codes seen in this app run. Labels never wait for
+  /// it.
+  ScanLookup get _lookup => ref.read(scanLookupProvider);
 
   void _changed() {
     if (mounted) setState(() {});
@@ -254,6 +263,11 @@ class _LiveGuidancePageState extends ConsumerState<LiveGuidancePage> {
     }
     if (frame.width > 0 && frame.height > 0) _frame = frame;
     _setTracks(_tracker.update(detections, DateTime.now()));
+    // After the label is up: the server lookup never delays it, and a code
+    // already sent in this run is not sent again.
+    for (final detection in detections) {
+      _lookup.observe(detection.rawValue, detection.format);
+    }
   }
 
   void _setTracks(List<Track> tracks) {
@@ -372,6 +386,60 @@ class _LiveGuidancePageState extends ConsumerState<LiveGuidancePage> {
     }
   }
 
+  // --------------------------------------------------------------- server
+
+  /// Opens an inspection of the scanned unit. Reached only from the button
+  /// shown after the user confirmed the observation.
+  Future<void> _continueWith(api.EquipmentRecord equipment) async {
+    if (_continuing) return;
+    setState(() {
+      _continuing = true;
+      _notice = null;
+    });
+    try {
+      final reference = await ref
+          .read(referenceRepositoryProvider)
+          .reference(equipment.referenceId);
+      final created = await ref
+          .read(sessionRepositoryProvider)
+          .createSession(
+            referenceId: reference.id,
+            title: equipment.name,
+            prepare: (draft) => draft.copyWith(
+              evidence: [
+                EvidenceItem(
+                  id: 'ev-equipment-${draft.createdAt.microsecondsSinceEpoch}',
+                  sessionId: draft.id,
+                  kind: EvidenceKind.userConfirmed,
+                  summary:
+                      'You confirmed the scanned label ${equipment.labelCode}: '
+                      '${equipment.name}'
+                      '${equipment.revision == null ? '' : ', ${equipment.revision}'}.',
+                  createdAt: draft.createdAt,
+                  limitations:
+                      'Identity comes from the label and ${equipment.source}. '
+                      'The physical revision is not verified by sight.',
+                  isSample: equipment.isDemo,
+                ),
+              ],
+            ),
+          );
+      if (!mounted) return;
+      await Navigator.of(context).pushNamedAndRemoveUntil(
+        AxiomRoutes.session(created.id),
+        (route) => route.isFirst,
+      );
+    } on AxiomFailure catch (error) {
+      if (mounted) setState(() => _notice = error.message);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _notice = 'The inspection could not be opened.');
+      }
+    } finally {
+      if (mounted) setState(() => _continuing = false);
+    }
+  }
+
   // ---------------------------------------------------------------- build
 
   @override
@@ -407,25 +475,31 @@ class _LiveGuidancePageState extends ConsumerState<LiveGuidancePage> {
                 const Spacer(),
                 ConstrainedBox(
                   constraints: BoxConstraints(maxHeight: maxPanel),
-                  child: _Panel(
-                    tracks: tracks,
-                    voice: _voice.status.value,
-                    credentialSource: _voice.credentialSource,
-                    coach: _coach,
-                    source: _source,
-                    paused: _loop.paused,
-                    goalText: _goalText,
-                    notice: _notice,
-                    saving: _saving,
-                    onRecord: _record,
-                    onStart: _start,
-                    onStop: _stop,
-                    onMute: _voice.setMuted,
-                    onPause: () => setState(_loop.pause),
-                    onResume: () => setState(_loop.resume),
-                    onSetGoal: _setGoal,
-                    onClearGoal: _clearGoal,
-                    onSource: _useSource,
+                  child: ListenableBuilder(
+                    listenable: ref.watch(scanLookupProvider),
+                    builder: (context, _) => _Panel(
+                      tracks: tracks,
+                      voice: _voice.status.value,
+                      credentialSource: _voice.credentialSource,
+                      coach: _coach,
+                      source: _source,
+                      paused: _loop.paused,
+                      goalText: _goalText,
+                      notice: _notice,
+                      saving: _saving,
+                      onRecord: _record,
+                      lookup: _lookup,
+                      continuing: _continuing,
+                      onContinue: _continueWith,
+                      onStart: _start,
+                      onStop: _stop,
+                      onMute: _voice.setMuted,
+                      onPause: () => setState(_loop.pause),
+                      onResume: () => setState(_loop.resume),
+                      onSetGoal: _setGoal,
+                      onClearGoal: _clearGoal,
+                      onSource: _useSource,
+                    ),
                   ),
                 ),
               ],
@@ -513,6 +587,9 @@ class _Panel extends StatelessWidget {
     required this.notice,
     required this.saving,
     required this.onRecord,
+    required this.lookup,
+    required this.continuing,
+    required this.onContinue,
     required this.onStart,
     required this.onStop,
     required this.onMute,
@@ -533,6 +610,9 @@ class _Panel extends StatelessWidget {
   final String? notice;
   final bool saving;
   final void Function(GuidanceMark mark) onRecord;
+  final ScanLookup lookup;
+  final bool continuing;
+  final void Function(api.EquipmentRecord equipment) onContinue;
   final VoidCallback onStart;
   final VoidCallback onStop;
   final ValueChanged<bool> onMute;
@@ -605,6 +685,25 @@ class _Panel extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: AxiomSpace.sm),
                     child: MarkLabel(mark: track.mark, compact: true),
                   ),
+                ...() {
+                  final first = tracks.first.mark;
+                  final format = CodeFormat.values.firstWhere(
+                    (f) => f.label == first.symbology,
+                    orElse: () => CodeFormat.other,
+                  );
+                  final entry = lookup.entryFor(first.rawValue, format);
+                  if (entry == null) return const <Widget>[];
+                  return [
+                    ScanResultCard(
+                      entry: entry,
+                      continuing: continuing,
+                      onConfirm: () => lookup.confirm(entry),
+                      onRetry: () => lookup.retry(entry),
+                      onContinue: onContinue,
+                    ),
+                    const SizedBox(height: AxiomSpace.sm),
+                  ];
+                }(),
                 SecondaryAction(
                   label: saving ? 'Recording' : 'Record this reading',
                   expand: true,

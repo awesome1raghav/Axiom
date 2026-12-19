@@ -1,0 +1,34 @@
+### What the server could establish about one scan, and what it could not.
+class: ScanResolution
+fields:
+  requestId: String
+  observationId: int
+  ### True when this request ID was already stored and the stored result was
+  ### returned instead of creating a second observation.
+  replayed: bool
+  ### pending_review or confirmed.
+  status: String
+  ### retail, gs1, equipment, unrecognized or invalid.
+  classification: String
+  format: String
+  rawPayload: String
+  checkDigitValid: bool?
+  issues: List<String>
+  gtin: String?
+  lotCode: String?
+  expiryDate: String?
+  bestBeforeDate: String?
+  ### expired, today or upcoming, judged on the server's date at receipt.
+  dateStatus: String?
+  product: ScanProduct?
+  lot: ProductLot?
+  ### Other registered lots of the same product. A retail barcode cannot say
+  ### which of these is in hand.
+  otherLots: List<ProductLot>
+  equipment: EquipmentRecord?
+  evidence: List<ScanEvidence>
+  ### Plain statements of what is not known, never filled with guesses.
+  unknown: List<String>
+  scannedAt: DateTime
+  receivedAt: DateTime
+  confirmedAt: DateTime?

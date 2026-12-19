@@ -1,0 +1,16 @@
+### One registered batch of a product. A GTIN can have many lots.
+class: ProductLot
+table: axiom_product_lot
+fields:
+  ### The product's 14-digit GTIN, leading zeros kept.
+  gtin: String
+  lotCode: String
+  ### Date-only, YYYY-MM-DD, as printed. Null when not registered.
+  expiryDate: String?
+  bestBeforeDate: String?
+  source: String
+  isDemo: bool
+indexes:
+  axiom_product_lot_gtin_lot:
+    fields: gtin, lotCode
+    unique: true

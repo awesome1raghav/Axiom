@@ -27,6 +27,8 @@ import 'package:axiom_client/src/protocol/inspection/inspection_entry.dart'
     as _ijzi94vn;
 import 'package:axiom_client/src/protocol/motion_challenge.dart' as _iek02b69;
 import 'package:axiom_client/src/protocol/motion_standing.dart' as _iwyp36nw;
+import 'package:axiom_client/src/protocol/scan/scan_resolution.dart'
+    as _i8e486nk;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -631,6 +633,47 @@ class EndpointProviderConnection extends _isc.EndpointRef {
       );
 }
 
+/// Resolves scanned codes against AXIOM's registry and keeps each scan as an
+/// observation owned by the account that sent it.
+///
+/// The server re-reads every payload itself; nothing the app decided about a
+/// code is trusted. Each request carries an ID the app generated for that
+/// physical scan, so a retry after a dropped connection returns the stored
+/// result instead of recording the scan twice.
+/// {@category Endpoint}
+class EndpointScan extends _isc.EndpointRef {
+  EndpointScan(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'scan';
+
+  _ida.Future<_i8e486nk.ScanResolution> resolveScan(
+    String requestId,
+    String rawPayload,
+    String format,
+    DateTime scannedAt,
+  ) => caller.callServerEndpoint<_i8e486nk.ScanResolution>(
+    'scan',
+    'resolveScan',
+    {
+      'requestId': requestId,
+      'rawPayload': rawPayload,
+      'format': format,
+      'scannedAt': scannedAt,
+    },
+  );
+
+  /// Marks an observation as confirmed by the user. Only ever called from an
+  /// explicit user action in the app; codes that failed validation cannot be
+  /// confirmed.
+  _ida.Future<_i8e486nk.ScanResolution> confirmObservation(int observationId) =>
+      caller.callServerEndpoint<_i8e486nk.ScanResolution>(
+        'scan',
+        'confirmObservation',
+        {'observationId': observationId},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -707,6 +750,8 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointProviderConnection providerConnection =
       EndpointProviderConnection(this);
 
+  late final EndpointScan scan = EndpointScan(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final Modules modules = Modules(this);
@@ -722,6 +767,7 @@ class Client extends _isc.ServerpodClientShared {
     'motion': motion,
     'scoreboard': scoreboard,
     'providerConnection': providerConnection,
+    'scan': scan,
     'greeting': greeting,
   };
 

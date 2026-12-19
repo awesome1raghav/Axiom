@@ -1,0 +1,17 @@
+### A product identity: one GTIN, independent of any batch printed on a pack.
+class: ScanProduct
+table: axiom_product
+fields:
+  ### Always stored as 14 digits, leading zeros kept. Never a number.
+  gtin: String
+  name: String
+  brand: String?
+  category: String
+  ### Where this record came from, for example "AXIOM demo registry".
+  source: String
+  ### True for clearly labelled demonstration records.
+  isDemo: bool
+indexes:
+  axiom_product_gtin:
+    fields: gtin
+    unique: true

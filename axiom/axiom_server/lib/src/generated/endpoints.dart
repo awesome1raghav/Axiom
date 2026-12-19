@@ -25,6 +25,7 @@ import '../endpoints/assist_endpoint.dart' as _ipxuy2wf;
 import '../endpoints/inspection_endpoint.dart' as _iezvkxu9;
 import '../endpoints/motion_endpoint.dart' as _ingqaunp;
 import '../endpoints/provider_connection_endpoint.dart' as _i4dab0g1;
+import '../endpoints/scan_endpoint.dart' as _i5jlder5;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -92,6 +93,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'providerConnection',
+          null,
+        ),
+      'scan': _i5jlder5.ScanEndpoint()
+        ..initialize(
+          server,
+          'scan',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -884,6 +891,68 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         params['provider'],
                       ),
+        ),
+      },
+    );
+    connectors['scan'] = _is.EndpointConnector(
+      name: 'scan',
+      endpoint: endpoints['scan']!,
+      methodConnectors: {
+        'resolveScan': _is.MethodConnector(
+          name: 'resolveScan',
+          params: {
+            'requestId': _is.ParameterDescription(
+              name: 'requestId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'rawPayload': _is.ParameterDescription(
+              name: 'rawPayload',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'format': _is.ParameterDescription(
+              name: 'format',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'scannedAt': _is.ParameterDescription(
+              name: 'scannedAt',
+              type: _is.getType<DateTime>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['scan'] as _i5jlder5.ScanEndpoint).resolveScan(
+                    session,
+                    params['requestId'],
+                    params['rawPayload'],
+                    params['format'],
+                    params['scannedAt'],
+                  ),
+        ),
+        'confirmObservation': _is.MethodConnector(
+          name: 'confirmObservation',
+          params: {
+            'observationId': _is.ParameterDescription(
+              name: 'observationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['scan'] as _i5jlder5.ScanEndpoint)
+                  .confirmObservation(
+                    session,
+                    params['observationId'],
+                  ),
         ),
       },
     );

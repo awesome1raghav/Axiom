@@ -30,6 +30,8 @@ import 'package:axiom_server/src/generated/inspection/inspection_entry.dart'
     as _igsuebqk;
 import 'package:axiom_server/src/generated/motion_challenge.dart' as _ipsyrzjc;
 import 'package:axiom_server/src/generated/motion_standing.dart' as _io7pfmtl;
+import 'package:axiom_server/src/generated/scan/scan_resolution.dart'
+    as _idqk86dj;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -187,6 +189,8 @@ class TestEndpoints {
 
   late final _ProviderConnectionEndpoint providerConnection;
 
+  late final _ScanEndpoint scan;
+
   late final _GreetingEndpoint greeting;
 }
 
@@ -230,6 +234,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     providerConnection = _ProviderConnectionEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    scan = _ScanEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1447,6 +1455,87 @@ class _ProviderConnectionEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ib6iz5oi.ProviderConnections>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _ScanEndpoint {
+  _ScanEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_idqk86dj.ScanResolution> resolveScan(
+    _ist.TestSessionBuilder sessionBuilder,
+    String requestId,
+    String rawPayload,
+    String format,
+    DateTime scannedAt,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'scan',
+            method: 'resolveScan',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'scan',
+          methodName: 'resolveScan',
+          parameters: _ist.testObjectToJson({
+            'requestId': requestId,
+            'rawPayload': rawPayload,
+            'format': format,
+            'scannedAt': scannedAt,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_idqk86dj.ScanResolution>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_idqk86dj.ScanResolution> confirmObservation(
+    _ist.TestSessionBuilder sessionBuilder,
+    int observationId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'scan',
+            method: 'confirmObservation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'scan',
+          methodName: 'confirmObservation',
+          parameters: _ist.testObjectToJson({'observationId': observationId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_idqk86dj.ScanResolution>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

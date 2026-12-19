@@ -1,0 +1,28 @@
+# AXIOM step 2 — Capture and share reviewed date evidence
+
+Implement step 2 of AXIOM_Architecture.md after the scan-to-server release is finished. Read HANDOFF.md, axiom/AGENTS.md, the architecture document, the current models/endpoints and tests before editing. Trust the code over older reports. Preserve the deployed scan resolver, account authentication, encrypted provider connections, camera labels, retries and explicit confirmation.
+
+## Acceptance outcome
+
+In one workspace, user A scans two physical packages with the same GTIN, captures their different printed dates, sees the original text and image evidence, explicitly confirms each observation, and user B (an authorized workspace member) sees both records. A non-member cannot read their metadata, media or stream events. Demonstrate against Serverpod Cloud on the target phone; distinguish automated tests from actual device evidence.
+
+## Implement this scope
+
+1. Add the minimum Workspace and Membership model and authorization needed for an owner and an invited second account. Use existing Serverpod auth. Support an explicit owner-controlled invitation/join flow; do not automatically send messages. Enforce membership server-side on every read, write, confirmation, media access and streaming subscription. Keep existing personal sessions private; do not silently share or migrate them. Do not expose private workspace lots through the globally readable demo registry.
+2. Add durable inventory/date observations and evidence linked to the resolved product and known lot when available. Store a physical-package observation ID, workspace, author, capture timestamp, raw barcode/text, source type, printed-date kind, precision, candidate/confirmed value, review status and private crop reference. Unknown batches remain unknown: two packages of the same GTIN must stay separate unless there is evidence they belong to the same lot. Never use GTIN alone to merge packages or overwrite a product-wide expiry date.
+3. Extend the scan UI with an explicit **New package** action that generates a new request ID even for the same EAN. Keep automatic repeated-frame detections deduplicated. Reuse the same submission ID after network retries; never multiply inventory from repeated frames or repeated confirmation taps.
+4. Capture a close-up of the printed date and run genuine OCR behind a platform adapter. Inspect current ML Kit Flutter platform support before selecting dependencies. Prefer native Android for the first working path. For web, implement a real supported OCR path or display an honest unsupported state with manual transcription and captured evidence; never show fixtures as recognized text. Release the scanner camera before another camera capture pipeline starts. Keep microphone/playback behavior intact.
+5. Show the original text/crop beside editable candidates. Validate dates on Serverpod, including EXP/USE BY/BEST BEFORE cues, manufacturing dates, locale ambiguity, leap days and month/year-only precision. Do not silently turn ambiguous or partial text into a precise expiry date. Preserve original OCR text and candidate evidence even if the user corrects the interpretation. Retain conflicting barcode, registry and printed-date evidence rather than silently choosing one.
+6. Add authenticated, workspace-scoped `submitDateObservation` and an explicit date-review confirmation operation. Reuse `confirmObservation` only if its semantics can safely distinguish a barcode observation from reviewed date evidence. OCR confidence is not approval. Only a deliberate review action may confirm a date or change inventory/lot state. Protect against stale edits, duplicates and cross-account access.
+7. Upload crops using Serverpod private file storage, with ownership checks and file size/type validation. Do not put base64 photos in PostgreSQL or public image hosts. Persist enough evidence to reopen the record after refresh and on the second account. Handle failed uploads and interrupted submissions without claiming that evidence was saved.
+8. Add a minimal shared evidence list for the workspace with Serverpod streaming updates. Authorize both the initial list and the stream, handle reconnects and membership changes, and send events only after successful writes. This is the evidence list required by step 2, not a separate gallery redesign.
+
+## Verification
+
+Use generated models/client code and Serverpod MCP migrations; never hand-edit generated files. Use established libraries rather than copying entire alternative repositories. Keep provider keys on the backend and out of logs, media and source control.
+
+Test same-GTIN/different-date packages; unknown lots; repeated detections; retry after a successful write whose response was lost; duplicate confirmation; invalid, ambiguous and partial dates; expiry vs manufacturing/best-before; conflicting evidence; private-media denial; unauthorized membership; concurrent/stale edits; stream authorization; account switching; camera lifecycle; and reopening persisted evidence. Record whether OCR tests use fixtures or a real OCR engine.
+
+Run a deployed two-account acceptance test and a real-phone test when available. Never call browser/synthetic-camera checks physical-phone verification. If hardware, sign-in or a platform dependency blocks a check, state exactly which check remains pending and finish all independent work.
+
+Do not start the GLB viewer, part-selection tools, AR, NFC, object detection or new live-voice features in this phase. Update HANDOFF.md and DEPLOYMENT.md with schema changes, verification evidence, limitations and exact next device-test steps. Produce a reviewable release and report what is actually deployed.

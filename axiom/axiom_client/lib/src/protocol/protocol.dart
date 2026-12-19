@@ -46,6 +46,12 @@ import 'motion_challenge.dart' as _ijagob8n;
 import 'motion_rejected.dart' as _i2dfe1yp;
 import 'motion_run.dart' as _iijshpzi;
 import 'motion_standing.dart' as _ifw3khwt;
+import 'scan/equipment_record.dart' as _iapimher;
+import 'scan/product_lot.dart' as _i0hf1cok;
+import 'scan/scan_evidence.dart' as _io2s7vu4;
+import 'scan/scan_failure.dart' as _ifrtf0xw;
+import 'scan/scan_product.dart' as _i94g6k52;
+import 'scan/scan_resolution.dart' as _igq7rj3r;
 export 'access_request.dart';
 export 'assist/assist_failure.dart';
 export 'assist/provider_connections.dart';
@@ -71,6 +77,12 @@ export 'motion_challenge.dart';
 export 'motion_rejected.dart';
 export 'motion_run.dart';
 export 'motion_standing.dart';
+export 'scan/equipment_record.dart';
+export 'scan/product_lot.dart';
+export 'scan/scan_evidence.dart';
+export 'scan/scan_failure.dart';
+export 'scan/scan_product.dart';
+export 'scan/scan_resolution.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -111,6 +123,12 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i2dfe1yp.MotionRejected>,
           _isc.getType<_iijshpzi.MotionRun>,
           _isc.getType<_ifw3khwt.MotionStanding>,
+          _isc.getType<_iapimher.EquipmentRecord>,
+          _isc.getType<_i0hf1cok.ProductLot>,
+          _isc.getType<_io2s7vu4.ScanEvidence>,
+          _isc.getType<_ifrtf0xw.ScanFailure>,
+          _isc.getType<_i94g6k52.ScanProduct>,
+          _isc.getType<_igq7rj3r.ScanResolution>,
           _isc.getType<_iedvxlxo.AccessRequest?>,
           _isc.getType<_i0y425vo.AssistFailure?>,
           _isc.getType<_i26x095g.ProviderConnections?>,
@@ -136,6 +154,12 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i2dfe1yp.MotionRejected?>,
           _isc.getType<_iijshpzi.MotionRun?>,
           _isc.getType<_ifw3khwt.MotionStanding?>,
+          _isc.getType<_iapimher.EquipmentRecord?>,
+          _isc.getType<_i0hf1cok.ProductLot?>,
+          _isc.getType<_io2s7vu4.ScanEvidence?>,
+          _isc.getType<_ifrtf0xw.ScanFailure?>,
+          _isc.getType<_i94g6k52.ScanProduct?>,
+          _isc.getType<_igq7rj3r.ScanResolution?>,
           _isc.getType<List<String>>,
           _isc.getType<List<_ikjqikef.CatalogRelation>>,
           _isc.getType<List<_ikjqikef.CatalogRelation>?>,
@@ -150,6 +174,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_idiqdnd5.InspectionEvidence>>,
           _isc.getType<List<_isytsei7.InspectionMeasurement>>,
           _isc.getType<List<int>>,
+          _isc.getType<List<_i0hf1cok.ProductLot>>,
+          _isc.getType<List<_io2s7vu4.ScanEvidence>>,
           _isc.getType<List<_i890xzye.VisualMatch>>,
           _isc.getType<List<_ijzi94vn.InspectionEntry>>,
           _isc.getType<List<int>>,
@@ -185,6 +211,12 @@ class Protocol extends _isc.SerializationManager
           'MotionRejected',
           'MotionRun',
           'MotionStanding',
+          'EquipmentRecord',
+          'ProductLot',
+          'ScanEvidence',
+          'ScanFailure',
+          'ScanProduct',
+          'ScanResolution',
         ],
       );
 
@@ -287,6 +319,24 @@ class Protocol extends _isc.SerializationManager
     if (t == _ifw3khwt.MotionStanding) {
       return _ifw3khwt.MotionStanding.fromJson(data) as T;
     }
+    if (t == _iapimher.EquipmentRecord) {
+      return _iapimher.EquipmentRecord.fromJson(data) as T;
+    }
+    if (t == _i0hf1cok.ProductLot) {
+      return _i0hf1cok.ProductLot.fromJson(data) as T;
+    }
+    if (t == _io2s7vu4.ScanEvidence) {
+      return _io2s7vu4.ScanEvidence.fromJson(data) as T;
+    }
+    if (t == _ifrtf0xw.ScanFailure) {
+      return _ifrtf0xw.ScanFailure.fromJson(data) as T;
+    }
+    if (t == _i94g6k52.ScanProduct) {
+      return _i94g6k52.ScanProduct.fromJson(data) as T;
+    }
+    if (t == _igq7rj3r.ScanResolution) {
+      return _igq7rj3r.ScanResolution.fromJson(data) as T;
+    }
     if (t == _isc.getType<_iedvxlxo.AccessRequest?>()) {
       return (data != null ? _iedvxlxo.AccessRequest.fromJson(data) : null)
           as T;
@@ -386,6 +436,26 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _ifw3khwt.MotionStanding.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_iapimher.EquipmentRecord?>()) {
+      return (data != null ? _iapimher.EquipmentRecord.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i0hf1cok.ProductLot?>()) {
+      return (data != null ? _i0hf1cok.ProductLot.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_io2s7vu4.ScanEvidence?>()) {
+      return (data != null ? _io2s7vu4.ScanEvidence.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ifrtf0xw.ScanFailure?>()) {
+      return (data != null ? _ifrtf0xw.ScanFailure.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i94g6k52.ScanProduct?>()) {
+      return (data != null ? _i94g6k52.ScanProduct.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_igq7rj3r.ScanResolution?>()) {
+      return (data != null ? _igq7rj3r.ScanResolution.fromJson(data) : null)
+          as T;
+    }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
@@ -466,6 +536,18 @@ class Protocol extends _isc.SerializationManager
     if (t == List<int>) {
       return (data as List).map((e) => deserialize<int>(e)).toList() as T;
     }
+    if (t == List<_i0hf1cok.ProductLot>) {
+      return (data as List)
+              .map((e) => deserialize<_i0hf1cok.ProductLot>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_io2s7vu4.ScanEvidence>) {
+      return (data as List)
+              .map((e) => deserialize<_io2s7vu4.ScanEvidence>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i890xzye.VisualMatch>) {
       return (data as List)
               .map((e) => deserialize<_i890xzye.VisualMatch>(e))
@@ -527,6 +609,12 @@ class Protocol extends _isc.SerializationManager
       _i2dfe1yp.MotionRejected => 'MotionRejected',
       _iijshpzi.MotionRun => 'MotionRun',
       _ifw3khwt.MotionStanding => 'MotionStanding',
+      _iapimher.EquipmentRecord => 'EquipmentRecord',
+      _i0hf1cok.ProductLot => 'ProductLot',
+      _io2s7vu4.ScanEvidence => 'ScanEvidence',
+      _ifrtf0xw.ScanFailure => 'ScanFailure',
+      _i94g6k52.ScanProduct => 'ScanProduct',
+      _igq7rj3r.ScanResolution => 'ScanResolution',
       _ => null,
     };
   }
@@ -591,6 +679,18 @@ class Protocol extends _isc.SerializationManager
         return 'MotionRun';
       case _ifw3khwt.MotionStanding():
         return 'MotionStanding';
+      case _iapimher.EquipmentRecord():
+        return 'EquipmentRecord';
+      case _i0hf1cok.ProductLot():
+        return 'ProductLot';
+      case _io2s7vu4.ScanEvidence():
+        return 'ScanEvidence';
+      case _ifrtf0xw.ScanFailure():
+        return 'ScanFailure';
+      case _i94g6k52.ScanProduct():
+        return 'ScanProduct';
+      case _igq7rj3r.ScanResolution():
+        return 'ScanResolution';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -687,6 +787,24 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'MotionStanding') {
       return deserialize<_ifw3khwt.MotionStanding>(data['data']);
+    }
+    if (dataClassName == 'EquipmentRecord') {
+      return deserialize<_iapimher.EquipmentRecord>(data['data']);
+    }
+    if (dataClassName == 'ProductLot') {
+      return deserialize<_i0hf1cok.ProductLot>(data['data']);
+    }
+    if (dataClassName == 'ScanEvidence') {
+      return deserialize<_io2s7vu4.ScanEvidence>(data['data']);
+    }
+    if (dataClassName == 'ScanFailure') {
+      return deserialize<_ifrtf0xw.ScanFailure>(data['data']);
+    }
+    if (dataClassName == 'ScanProduct') {
+      return deserialize<_i94g6k52.ScanProduct>(data['data']);
+    }
+    if (dataClassName == 'ScanResolution') {
+      return deserialize<_igq7rj3r.ScanResolution>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

@@ -1,0 +1,6 @@
+### A scan request the server refused.
+exception: ScanFailure
+fields:
+  ### invalid, conflict or not_found.
+  code: String
+  message: String

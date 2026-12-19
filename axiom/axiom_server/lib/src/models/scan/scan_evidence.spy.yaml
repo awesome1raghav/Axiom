@@ -1,0 +1,8 @@
+### Where one value in a scan result came from.
+class: ScanEvidence
+fields:
+  field: String
+  value: String
+  ### barcode, registry or demo_registry.
+  source: String
+  detail: String

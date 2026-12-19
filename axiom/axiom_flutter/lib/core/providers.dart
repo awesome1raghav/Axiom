@@ -10,6 +10,7 @@ import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import 'answers/answer_service.dart';
+import 'scan/scan_lookup.dart';
 import 'answers/server_routes.dart';
 import 'domain/domain.dart';
 import 'media/device_capture.dart';
@@ -75,6 +76,24 @@ final inspectionClientProvider = Provider<api.Client?>((ref) => null);
 final assistGatewayProvider = Provider<AssistGateway?>((ref) {
   final client = ref.watch(inspectionClientProvider);
   return client == null ? null : AssistGateway(client);
+});
+
+final scanGatewayProvider = Provider<ScanGateway?>((ref) {
+  final client = ref.watch(inspectionClientProvider);
+  return client == null ? null : ServerpodScanGateway(client);
+});
+
+/// One duplicate guard for the whole app run, per account: the same code
+/// scanned again, on any screen, is not sent again. Switching accounts
+/// starts afresh, so nothing carries over between accounts.
+final scanLookupProvider = Provider<ScanLookup>((ref) {
+  ref.watch(inspectionAccountProvider);
+  final lookup = ScanLookup(
+    gateway: () => ref.read(scanGatewayProvider),
+    signedIn: () => ref.read(inspectionAccountProvider) != null,
+  );
+  ref.onDispose(lookup.dispose);
+  return lookup;
 });
 
 final inspectionAccountProvider = NotifierProvider<InspectionAccount, String?>(

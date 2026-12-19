@@ -1,0 +1,17 @@
+### A registered equipment unit, found through the QR label on it.
+class: EquipmentRecord
+table: axiom_equipment
+fields:
+  ### The exact payload of the unit's QR label.
+  labelCode: String
+  name: String
+  ### The library reference this unit is an instance of.
+  referenceId: String
+  revision: String?
+  serial: String?
+  source: String
+  isDemo: bool
+indexes:
+  axiom_equipment_label:
+    fields: labelCode
+    unique: true

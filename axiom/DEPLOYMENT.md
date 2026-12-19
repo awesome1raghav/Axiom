@@ -1,5 +1,24 @@
 # AXIOM — Serverpod Cloud demo release
 
+## Next publish: scan to Serverpod (step 1)
+
+Not yet on Cloud. Publishing must apply migration **`20261219220806248-scan_registry`** (four new tables; nothing existing is changed). Keep migrations enabled in **Publish to Cloud**. No new passwords or secrets are needed. Demo records are created automatically on the first scan after publishing.
+
+After publishing, check on a phone:
+
+1. Open https://axiomla.serverpod.space/ in the phone's browser, choose **Try AXIOM**, and sign in under Settings.
+2. Open `axiom/docs/demo-scan-codes.png` full screen on a computer (or print it).
+3. Open **Live guidance** and allow the camera.
+4. Code 1: the label appears at once, then the card turns from **LOCAL READING · CHECKING THE SERVER** to **SERVER RESULT · AWAITING YOUR REVIEW**, with the demo product, **Registered lots: DEMO-A1, DEMO-B2**, and "Not known" for lot and expiry.
+5. Code 2, then code 3: the same product resolves to lot DEMO-A1 (2027-03-31) and lot DEMO-B2 (2027-09-30).
+6. On code 2, tap **I checked this — confirm observation**; the card reads **CONFIRMED BY YOU**.
+7. Code 4: no Continue button until you confirm; then **Continue to Training Assembly TA-1, demo unit 001** opens a saved inspection.
+8. Code 5: unknown product with GTIN `00036000291452` and no invented lot or date. Code 6: invalid, with no confirm button.
+9. Turn on airplane mode, show a new code: **SERVER UNREACHABLE** and the label stays. Turn it off and tap **Retry now**.
+10. Hold one code in view for 10 seconds: it must still be one observation (one result card, no repeats).
+11. Sign out and scan: **LOCAL READING ONLY**, nothing sent.
+
+
 ## Saved provider connections
 
 Sign in to an **AXIOM app account**, then connect Gemini, Groq and SerpApi once in Settings → AI services. Connections and the selected text provider restore after refresh, app reopen, or signing in on another device. Sign-out clears this device's connection state while retaining the encrypted account records. Settings supports replacement and deletion of each saved key.

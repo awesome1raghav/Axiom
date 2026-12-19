@@ -49,6 +49,13 @@ import 'motion_challenge.dart' as _ijagob8n;
 import 'motion_rejected.dart' as _i2dfe1yp;
 import 'motion_run.dart' as _iijshpzi;
 import 'motion_standing.dart' as _ifw3khwt;
+import 'scan/equipment_record.dart' as _iapimher;
+import 'scan/product_lot.dart' as _i0hf1cok;
+import 'scan/scan_evidence.dart' as _io2s7vu4;
+import 'scan/scan_failure.dart' as _ifrtf0xw;
+import 'scan/scan_observation.dart' as _iaz617m6;
+import 'scan/scan_product.dart' as _i94g6k52;
+import 'scan/scan_resolution.dart' as _igq7rj3r;
 export 'access_request.dart';
 export 'assist/assist_failure.dart';
 export 'assist/provider_connections.dart';
@@ -76,6 +83,13 @@ export 'motion_challenge.dart';
 export 'motion_rejected.dart';
 export 'motion_run.dart';
 export 'motion_standing.dart';
+export 'scan/equipment_record.dart';
+export 'scan/product_lot.dart';
+export 'scan/scan_evidence.dart';
+export 'scan/scan_failure.dart';
+export 'scan/scan_observation.dart';
+export 'scan/scan_product.dart';
+export 'scan/scan_resolution.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -117,6 +131,13 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i2dfe1yp.MotionRejected>,
           _is.getType<_iijshpzi.MotionRun>,
           _is.getType<_ifw3khwt.MotionStanding>,
+          _is.getType<_iapimher.EquipmentRecord>,
+          _is.getType<_i0hf1cok.ProductLot>,
+          _is.getType<_io2s7vu4.ScanEvidence>,
+          _is.getType<_ifrtf0xw.ScanFailure>,
+          _is.getType<_iaz617m6.ScanObservation>,
+          _is.getType<_i94g6k52.ScanProduct>,
+          _is.getType<_igq7rj3r.ScanResolution>,
           _is.getType<_iedvxlxo.AccessRequest?>,
           _is.getType<_i0y425vo.AssistFailure?>,
           _is.getType<_i26x095g.ProviderConnections?>,
@@ -144,6 +165,13 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i2dfe1yp.MotionRejected?>,
           _is.getType<_iijshpzi.MotionRun?>,
           _is.getType<_ifw3khwt.MotionStanding?>,
+          _is.getType<_iapimher.EquipmentRecord?>,
+          _is.getType<_i0hf1cok.ProductLot?>,
+          _is.getType<_io2s7vu4.ScanEvidence?>,
+          _is.getType<_ifrtf0xw.ScanFailure?>,
+          _is.getType<_iaz617m6.ScanObservation?>,
+          _is.getType<_i94g6k52.ScanProduct?>,
+          _is.getType<_igq7rj3r.ScanResolution?>,
           _is.getType<List<String>>,
           _is.getType<List<_ikjqikef.CatalogRelation>>,
           _is.getType<List<_ikjqikef.CatalogRelation>?>,
@@ -158,6 +186,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_idiqdnd5.InspectionEvidence>>,
           _is.getType<List<_isytsei7.InspectionMeasurement>>,
           _is.getType<List<int>>,
+          _is.getType<List<_i0hf1cok.ProductLot>>,
+          _is.getType<List<_io2s7vu4.ScanEvidence>>,
           _is.getType<List<_io8pggkg.VisualMatch>>,
           _is.getType<List<_igsuebqk.InspectionEntry>>,
           _is.getType<List<int>>,
@@ -196,6 +226,13 @@ class Protocol extends _is.DatabaseSerializationManager
           'MotionRejected',
           'MotionRun',
           'MotionStanding',
+          'EquipmentRecord',
+          'ProductLot',
+          'ScanEvidence',
+          'ScanFailure',
+          'ScanObservation',
+          'ScanProduct',
+          'ScanResolution',
         ],
       );
 
@@ -242,6 +279,80 @@ class Protocol extends _is.DatabaseSerializationManager
             _isp.IndexElementDefinition(
               type: _isp.IndexElementDefinitionType.column,
               definition: 'email',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'axiom_equipment',
+      dartName: 'EquipmentRecord',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'labelCode',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'name',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'referenceId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'revision',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'serial',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'source',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'isDemo',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_equipment_label',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'labelCode',
             ),
           ],
           type: 'btree',
@@ -420,6 +531,146 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'axiom_product',
+      dartName: 'ScanProduct',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gtin',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'name',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'brand',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'category',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'source',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'isDemo',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_product_gtin',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'gtin',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'axiom_product_lot',
+      dartName: 'ProductLot',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gtin',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lotCode',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'expiryDate',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'bestBeforeDate',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'source',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'isDemo',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_product_lot_gtin_lot',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'gtin',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'lotCode',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'axiom_provider_key',
       dartName: 'StoredProviderKey',
       schema: 'public',
@@ -480,6 +731,155 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'axiom_scan_observation',
+      dartName: 'ScanObservation',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'owner',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'requestId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'rawPayload',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'format',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'classification',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gtin',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lotCode',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'expiryDate',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'bestBeforeDate',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'productId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lotId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'equipmentId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'scannedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'receivedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'confirmedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_scan_observation_owner_request',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'owner',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'requestId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'axiom_scan_observation_owner',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'owner',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'receivedAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
           isPrimary: false,
         ),
       ],
@@ -592,6 +992,27 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ifw3khwt.MotionStanding) {
       return _ifw3khwt.MotionStanding.fromJson(data) as T;
     }
+    if (t == _iapimher.EquipmentRecord) {
+      return _iapimher.EquipmentRecord.fromJson(data) as T;
+    }
+    if (t == _i0hf1cok.ProductLot) {
+      return _i0hf1cok.ProductLot.fromJson(data) as T;
+    }
+    if (t == _io2s7vu4.ScanEvidence) {
+      return _io2s7vu4.ScanEvidence.fromJson(data) as T;
+    }
+    if (t == _ifrtf0xw.ScanFailure) {
+      return _ifrtf0xw.ScanFailure.fromJson(data) as T;
+    }
+    if (t == _iaz617m6.ScanObservation) {
+      return _iaz617m6.ScanObservation.fromJson(data) as T;
+    }
+    if (t == _i94g6k52.ScanProduct) {
+      return _i94g6k52.ScanProduct.fromJson(data) as T;
+    }
+    if (t == _igq7rj3r.ScanResolution) {
+      return _igq7rj3r.ScanResolution.fromJson(data) as T;
+    }
     if (t == _is.getType<_iedvxlxo.AccessRequest?>()) {
       return (data != null ? _iedvxlxo.AccessRequest.fromJson(data) : null)
           as T;
@@ -699,6 +1120,30 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _ifw3khwt.MotionStanding.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_iapimher.EquipmentRecord?>()) {
+      return (data != null ? _iapimher.EquipmentRecord.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i0hf1cok.ProductLot?>()) {
+      return (data != null ? _i0hf1cok.ProductLot.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_io2s7vu4.ScanEvidence?>()) {
+      return (data != null ? _io2s7vu4.ScanEvidence.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ifrtf0xw.ScanFailure?>()) {
+      return (data != null ? _ifrtf0xw.ScanFailure.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iaz617m6.ScanObservation?>()) {
+      return (data != null ? _iaz617m6.ScanObservation.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i94g6k52.ScanProduct?>()) {
+      return (data != null ? _i94g6k52.ScanProduct.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_igq7rj3r.ScanResolution?>()) {
+      return (data != null ? _igq7rj3r.ScanResolution.fromJson(data) : null)
+          as T;
+    }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
@@ -779,6 +1224,18 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<int>) {
       return (data as List).map((e) => deserialize<int>(e)).toList() as T;
     }
+    if (t == List<_i0hf1cok.ProductLot>) {
+      return (data as List)
+              .map((e) => deserialize<_i0hf1cok.ProductLot>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_io2s7vu4.ScanEvidence>) {
+      return (data as List)
+              .map((e) => deserialize<_io2s7vu4.ScanEvidence>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_io8pggkg.VisualMatch>) {
       return (data as List)
               .map((e) => deserialize<_io8pggkg.VisualMatch>(e))
@@ -842,6 +1299,13 @@ class Protocol extends _is.DatabaseSerializationManager
       _i2dfe1yp.MotionRejected => 'MotionRejected',
       _iijshpzi.MotionRun => 'MotionRun',
       _ifw3khwt.MotionStanding => 'MotionStanding',
+      _iapimher.EquipmentRecord => 'EquipmentRecord',
+      _i0hf1cok.ProductLot => 'ProductLot',
+      _io2s7vu4.ScanEvidence => 'ScanEvidence',
+      _ifrtf0xw.ScanFailure => 'ScanFailure',
+      _iaz617m6.ScanObservation => 'ScanObservation',
+      _i94g6k52.ScanProduct => 'ScanProduct',
+      _igq7rj3r.ScanResolution => 'ScanResolution',
       _ => null,
     };
   }
@@ -910,6 +1374,20 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'MotionRun';
       case _ifw3khwt.MotionStanding():
         return 'MotionStanding';
+      case _iapimher.EquipmentRecord():
+        return 'EquipmentRecord';
+      case _i0hf1cok.ProductLot():
+        return 'ProductLot';
+      case _io2s7vu4.ScanEvidence():
+        return 'ScanEvidence';
+      case _ifrtf0xw.ScanFailure():
+        return 'ScanFailure';
+      case _iaz617m6.ScanObservation():
+        return 'ScanObservation';
+      case _i94g6k52.ScanProduct():
+        return 'ScanProduct';
+      case _igq7rj3r.ScanResolution():
+        return 'ScanResolution';
     }
     className = _iais.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -1017,6 +1495,27 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'MotionStanding') {
       return deserialize<_ifw3khwt.MotionStanding>(data['data']);
     }
+    if (dataClassName == 'EquipmentRecord') {
+      return deserialize<_iapimher.EquipmentRecord>(data['data']);
+    }
+    if (dataClassName == 'ProductLot') {
+      return deserialize<_i0hf1cok.ProductLot>(data['data']);
+    }
+    if (dataClassName == 'ScanEvidence') {
+      return deserialize<_io2s7vu4.ScanEvidence>(data['data']);
+    }
+    if (dataClassName == 'ScanFailure') {
+      return deserialize<_ifrtf0xw.ScanFailure>(data['data']);
+    }
+    if (dataClassName == 'ScanObservation') {
+      return deserialize<_iaz617m6.ScanObservation>(data['data']);
+    }
+    if (dataClassName == 'ScanProduct') {
+      return deserialize<_i94g6k52.ScanProduct>(data['data']);
+    }
+    if (dataClassName == 'ScanResolution') {
+      return deserialize<_igq7rj3r.ScanResolution>(data['data']);
+    }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iais.Protocol().deserializeByClassName({
         ...data,
@@ -1072,6 +1571,14 @@ class Protocol extends _is.DatabaseSerializationManager
         return _ilatskfu.StoredInspection.t;
       case _iijshpzi.MotionRun:
         return _iijshpzi.MotionRun.t;
+      case _iapimher.EquipmentRecord:
+        return _iapimher.EquipmentRecord.t;
+      case _i0hf1cok.ProductLot:
+        return _i0hf1cok.ProductLot.t;
+      case _iaz617m6.ScanObservation:
+        return _iaz617m6.ScanObservation.t;
+      case _i94g6k52.ScanProduct:
+        return _i94g6k52.ScanProduct.t;
     }
     return null;
   }
