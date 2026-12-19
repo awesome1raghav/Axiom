@@ -242,6 +242,14 @@ class InspectionSession {
   final bool isReferenceOnly;
   final bool isSample;
 
+  EvidenceItem? get approvedWebReference => evidence
+      .where(
+        (item) =>
+            item.id.startsWith('ev-web-reference-') &&
+            item.kind == EvidenceKind.userConfirmed,
+      )
+      .firstOrNull;
+
   bool get isIdentified => referenceId != null;
 
   InspectionSession copyWith({

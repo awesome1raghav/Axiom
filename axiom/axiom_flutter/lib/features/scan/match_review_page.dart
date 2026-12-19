@@ -1,3 +1,4 @@
+import 'package:axiom_client/axiom_client.dart' show VisualMatch;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,10 +29,14 @@ class MatchReviewPage extends ConsumerStatefulWidget {
 
 class _MatchReviewPageState extends ConsumerState<MatchReviewPage> {
   String? _selectedId;
+  VisualMatch? _selectedWeb;
   bool _working = false;
   String? _saveError;
 
-  Future<void> _confirm({ObjectReference? reference}) async {
+  Future<void> _confirm({
+    ObjectReference? reference,
+    VisualMatch? webReference,
+  }) async {
     if (_working) return;
     setState(() {
       _working = true;
@@ -44,6 +49,7 @@ class _MatchReviewPageState extends ConsumerState<MatchReviewPage> {
         ref,
         capture: capture,
         reference: reference,
+        webReference: webReference,
       );
     } catch (error) {
       if (mounted) {
@@ -82,9 +88,11 @@ class _MatchReviewPageState extends ConsumerState<MatchReviewPage> {
       bottomBar: switch (references) {
         AsyncValue(value: final value?) => _Dock(
           working: _working,
-          canConfirm: _selectedId != null,
-          onConfirm: () =>
-              _confirm(reference: value.firstWhere((r) => r.id == _selectedId)),
+          canConfirm: _selectedId != null || _selectedWeb != null,
+          onConfirm: () => _confirm(
+            reference: value.where((r) => r.id == _selectedId).firstOrNull,
+            webReference: _selectedWeb,
+          ),
           onSkip: () => _confirm(),
           onAnotherAngle: () => Navigator.of(context).popUntil(
             (route) => route.settings.name == AxiomRoutes.scan,
@@ -139,14 +147,29 @@ class _MatchReviewPageState extends ConsumerState<MatchReviewPage> {
               ),
               const SizedBox(height: AxiomSpace.lg),
             ],
-            const StatusBanner(
-              title: 'Nothing has been recognised',
+            StatusBanner(
+              title: _selectedWeb == null
+                  ? 'Review the reference'
+                  : 'Suggested reference · awaiting your approval',
               tone: BannerTone.caution,
-              message: 'Choose a reference below or continue without one.',
+              message: _selectedWeb == null
+                  ? 'Search your photo to suggest a reference, or choose one below.'
+                  : '${_selectedWeb!.title}\nThis is an unverified visual-search match. Approve it to continue, or choose another result.',
             ),
             const SizedBox(height: AxiomSpace.xl),
             if (photo != null) ...[
-              VisualSearchPanel(photo: photo),
+              VisualSearchPanel(
+                key: ValueKey(capture!.id),
+                photo: photo,
+                selectedUrl: _selectedWeb?.url,
+                onSelected: (match) {
+                  if (_working) return;
+                  setState(() {
+                    _selectedWeb = match;
+                    _selectedId = null;
+                  });
+                },
+              ),
               const SizedBox(height: AxiomSpace.xl),
             ],
             const SectionHeader(title: 'Choose a reference'),
@@ -156,7 +179,12 @@ class _MatchReviewPageState extends ConsumerState<MatchReviewPage> {
               _Candidate(
                 reference: reference,
                 selected: _selectedId == reference.id,
-                onTap: () => setState(() => _selectedId = reference.id),
+                onTap: _working
+                    ? () {}
+                    : () => setState(() {
+                        _selectedId = reference.id;
+                        _selectedWeb = null;
+                      }),
               ),
               const SizedBox(height: AxiomSpace.sm),
             ],
@@ -279,7 +307,7 @@ class _Dock extends StatelessWidget {
                 label: switch ((working, canConfirm)) {
                   (true, _) => 'Opening the session',
                   (false, false) => 'Choose a reference first',
-                  (false, true) => 'Confirm reference',
+                  (false, true) => 'Approve reference and continue',
                 },
                 expand: true,
                 onPressed: canConfirm && !working ? onConfirm : null,

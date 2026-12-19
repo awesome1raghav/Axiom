@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'visual_reference.dart';
 import '../../app/routes.dart';
 import '../../app/tokens.dart';
 import '../../core/answers/answer_service.dart';
@@ -17,9 +18,16 @@ import '../../shared/widgets/fields.dart';
 import '../../shared/widgets/states.dart';
 
 class VisualSearchPanel extends ConsumerStatefulWidget {
-  const VisualSearchPanel({super.key, required this.photo});
+  const VisualSearchPanel({
+    super.key,
+    required this.photo,
+    this.onSelected,
+    this.selectedUrl,
+  });
 
   final Uint8List photo;
+  final ValueChanged<VisualMatch?>? onSelected;
+  final String? selectedUrl;
 
   @override
   ConsumerState<VisualSearchPanel> createState() => _VisualSearchPanelState();
@@ -35,6 +43,7 @@ class _VisualSearchPanelState extends ConsumerState<VisualSearchPanel> {
     final key = ref.read(answerServiceProvider).keyFor(AnswerProvider.serpApi);
     final gateway = ref.read(assistGatewayProvider);
     if (key == null || gateway == null) return;
+    widget.onSelected?.call(null);
     setState(() {
       _searching = true;
       _error = null;
@@ -44,7 +53,14 @@ class _VisualSearchPanelState extends ConsumerState<VisualSearchPanel> {
       final image = await _preparePhoto(widget.photo);
       if (!mounted) return;
       final matches = await gateway.searchPhoto(key, image);
-      if (mounted) setState(() => _matches = matches);
+      if (mounted) {
+        setState(
+          () => _matches = matches
+              .where((match) => suggestVisualReference([match]) != null)
+              .toList(),
+        );
+        widget.onSelected?.call(suggestVisualReference(matches));
+      }
     } catch (error) {
       if (mounted) setState(() => _error = messageFor(error));
     } finally {
@@ -98,7 +114,7 @@ class _VisualSearchPanelState extends ConsumerState<VisualSearchPanel> {
         const SectionHeader(title: 'Visual search'),
         Text(
           'Send this photo to SerpApi for a Google Lens search. Compare similar images '
-          'and source pages before choosing a reference.',
+          'and source pages. AXIOM will suggest a reference and wait for your approval.',
           style: t.bodyMuted,
         ),
         const SizedBox(height: AxiomSpace.sm),
@@ -130,6 +146,15 @@ class _VisualSearchPanelState extends ConsumerState<VisualSearchPanel> {
           for (final match in matches) ...[
             const SizedBox(height: AxiomSpace.sm),
             Text(match.title, style: t.body),
+            if (widget.onSelected != null)
+              SecondaryAction(
+                label: widget.selectedUrl == match.url
+                    ? 'Selected suggestion · awaiting approval'
+                    : 'Use this reference instead',
+                onPressed: widget.selectedUrl == match.url
+                    ? null
+                    : () => widget.onSelected?.call(match),
+              ),
             TextAction(
               label: 'Open ${match.source}',
               onPressed: () => _open(match),

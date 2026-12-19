@@ -600,11 +600,13 @@ class _SpatialView extends StatelessWidget {
     if (loading) return const LoadingState(label: 'Reading the reference');
 
     if (!session.isIdentified) {
-      return const EmptyState(
+      return EmptyState(
         glyph: AxiomGlyph.cube,
-        title: 'No reference chosen',
+        title: session.approvedWebReference != null
+            ? 'Web reference has no 3D model'
+            : 'No reference chosen',
         body:
-            'Parts and models belong to a reference. This session has none, '
+            'Documented parts and models require a catalogue reference. '
             'so there is nothing to explore in three dimensions.',
       );
     }

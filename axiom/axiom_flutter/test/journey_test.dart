@@ -96,11 +96,11 @@ void main() {
     await settle(tester);
 
     // F04 — nothing is recognised, and no confidence is shown.
-    expect(find.text('Nothing has been recognised'), findsOneWidget);
+    expect(find.text('Review the reference'), findsOneWidget);
     await scrollTo(tester, find.text('Training Assembly TA-1 (sample)'));
     await tester.tap(find.text('Training Assembly TA-1 (sample)'));
     await settle(tester);
-    await tester.tap(find.text('Confirm reference'));
+    await tester.tap(find.text('Approve reference and continue'));
     await settle(tester);
 
     // F05 — the workspace, on the session that was actually created.
@@ -240,7 +240,7 @@ void main() {
       await scrollTo(tester, find.text('Training Assembly TA-1 (sample)'));
       await tester.tap(find.text('Training Assembly TA-1 (sample)'));
       await settle(tester);
-      await tester.tap(find.text('Confirm reference'));
+      await tester.tap(find.text('Approve reference and continue'));
       await settle(tester);
 
       for (final view in const ['3D', 'Evidence', 'Live']) {

@@ -275,7 +275,11 @@ class LlmAnswerRepository implements AnswerRepository {
         lines.add('Source: ${source.title} [${source.status.name}]');
       }
     } else {
-      lines.add('No object reference selected.');
+      lines.add(
+        session.approvedWebReference == null
+            ? 'No object reference selected.'
+            : 'User approved an unverified web reference for discussion. Do not treat its listing as proof of identity, revision, parts or procedures.',
+      );
     }
     for (final item
         in session.evidence.reversed
