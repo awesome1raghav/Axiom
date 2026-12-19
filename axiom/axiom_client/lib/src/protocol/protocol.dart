@@ -23,6 +23,7 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'access_request.dart' as _iedvxlxo;
 import 'assist/assist_failure.dart' as _i0y425vo;
+import 'assist/provider_connections.dart' as _i26x095g;
 import 'assist/visual_match.dart' as _iq6t0htb;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'inspection/catalog_component.dart' as _iurfgstf;
@@ -47,6 +48,7 @@ import 'motion_run.dart' as _iijshpzi;
 import 'motion_standing.dart' as _ifw3khwt;
 export 'access_request.dart';
 export 'assist/assist_failure.dart';
+export 'assist/provider_connections.dart';
 export 'assist/visual_match.dart';
 export 'greetings/greeting.dart';
 export 'inspection/catalog_component.dart';
@@ -86,6 +88,7 @@ class Protocol extends _isc.SerializationManager
         types: const [
           _isc.getType<_iedvxlxo.AccessRequest>,
           _isc.getType<_i0y425vo.AssistFailure>,
+          _isc.getType<_i26x095g.ProviderConnections>,
           _isc.getType<_iq6t0htb.VisualMatch>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_iurfgstf.CatalogComponent>,
@@ -110,6 +113,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ifw3khwt.MotionStanding>,
           _isc.getType<_iedvxlxo.AccessRequest?>,
           _isc.getType<_i0y425vo.AssistFailure?>,
+          _isc.getType<_i26x095g.ProviderConnections?>,
           _isc.getType<_iq6t0htb.VisualMatch?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_iurfgstf.CatalogComponent?>,
@@ -132,9 +136,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i2dfe1yp.MotionRejected?>,
           _isc.getType<_iijshpzi.MotionRun?>,
           _isc.getType<_ifw3khwt.MotionStanding?>,
+          _isc.getType<List<String>>,
           _isc.getType<List<_ikjqikef.CatalogRelation>>,
           _isc.getType<List<_ikjqikef.CatalogRelation>?>,
-          _isc.getType<List<String>>,
           _isc.getType<List<String>?>,
           _isc.getType<List<_imu5qudt.CatalogStep>>,
           _isc.getType<List<_it0iish0.CatalogReference>>,
@@ -158,6 +162,7 @@ class Protocol extends _isc.SerializationManager
         classNames: const [
           'AccessRequest',
           'AssistFailure',
+          'ProviderConnections',
           'VisualMatch',
           'Greeting',
           'CatalogComponent',
@@ -212,6 +217,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _i0y425vo.AssistFailure) {
       return _i0y425vo.AssistFailure.fromJson(data) as T;
+    }
+    if (t == _i26x095g.ProviderConnections) {
+      return _i26x095g.ProviderConnections.fromJson(data) as T;
     }
     if (t == _iq6t0htb.VisualMatch) {
       return _iq6t0htb.VisualMatch.fromJson(data) as T;
@@ -285,6 +293,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_i0y425vo.AssistFailure?>()) {
       return (data != null ? _i0y425vo.AssistFailure.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i26x095g.ProviderConnections?>()) {
+      return (data != null
+              ? _i26x095g.ProviderConnections.fromJson(data)
+              : null)
           as T;
     }
     if (t == _isc.getType<_iq6t0htb.VisualMatch?>()) {
@@ -372,6 +386,9 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _ifw3khwt.MotionStanding.fromJson(data) : null)
           as T;
     }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
     if (t == List<_ikjqikef.CatalogRelation>) {
       return (data as List)
               .map((e) => deserialize<_ikjqikef.CatalogRelation>(e))
@@ -385,9 +402,6 @@ class Protocol extends _isc.SerializationManager
                     .toList()
               : null)
           as T;
-    }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == _isc.getType<List<String>?>()) {
       return (data != null
@@ -490,6 +504,7 @@ class Protocol extends _isc.SerializationManager
     return switch (type) {
       _iedvxlxo.AccessRequest => 'AccessRequest',
       _i0y425vo.AssistFailure => 'AssistFailure',
+      _i26x095g.ProviderConnections => 'ProviderConnections',
       _iq6t0htb.VisualMatch => 'VisualMatch',
       _izw8z7ou.Greeting => 'Greeting',
       _iurfgstf.CatalogComponent => 'CatalogComponent',
@@ -530,6 +545,8 @@ class Protocol extends _isc.SerializationManager
         return 'AccessRequest';
       case _i0y425vo.AssistFailure():
         return 'AssistFailure';
+      case _i26x095g.ProviderConnections():
+        return 'ProviderConnections';
       case _iq6t0htb.VisualMatch():
         return 'VisualMatch';
       case _izw8z7ou.Greeting():
@@ -601,6 +618,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'AssistFailure') {
       return deserialize<_i0y425vo.AssistFailure>(data['data']);
+    }
+    if (dataClassName == 'ProviderConnections') {
+      return deserialize<_i26x095g.ProviderConnections>(data['data']);
     }
     if (dataClassName == 'VisualMatch') {
       return deserialize<_iq6t0htb.VisualMatch>(data['data']);

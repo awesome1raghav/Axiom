@@ -1,0 +1,5 @@
+class: ProviderConnections
+fields:
+  providers: List<String>
+  textProvider: String
+  vaultReady: bool

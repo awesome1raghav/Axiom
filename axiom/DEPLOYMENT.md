@@ -1,5 +1,13 @@
 # AXIOM — Serverpod Cloud demo release
 
+## Saved provider connections
+
+Sign in to an **AXIOM app account**, then connect Gemini, Groq and SerpApi once in Settings → AI services. Connections and the selected text provider restore after refresh, app reopen, or signing in on another device. Sign-out clears this device's connection state while retaining the encrypted account records. Settings supports replacement and deletion of each saved key.
+
+Credentials stay on the backend: `axiom_provider_key` stores AES-256-GCM ciphertext and the app receives connection metadata only. Encryption uses the `cryptography` package with account/provider authenticated data. The independent 32-byte base64 **`providerVaultKey`** lives in Serverpod passwords, outside the database and Git. It was configured separately for local development and Cloud. **Keep that secret stable and backed up securely**; replacing it without re-encrypting existing records makes them unreadable. Deleting a key removes its active database record; database backup retention is managed separately. Credential endpoints require sign-in and disable session logging. Live uses ephemeral tokens, so saved Gemini keys never need to be sent back to the app.
+
+Migration `20261219214332470-provider_vault` creates the credential table. Publish with migrations enabled. Tests passed: 158 Flutter and 19 backend, plus 23 final focused Flutter checks. Real provider validation still requires the user's one-time key entry. Provider quota, expiry and revocation can still require reconnecting a key.
+
 ## Published deployment
 
 - Project: **axiomla**

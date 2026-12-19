@@ -94,7 +94,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             SecondaryAction(
               label: signedIn
                   ? 'Sign out of this device'
-                  : 'Sign in to save sessions',
+                  : 'Sign in to save sessions and connections',
               expand: true,
               onPressed: _signingOut
                   ? null
@@ -154,7 +154,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ),
           const SizedBox(height: AxiomSpace.lg),
           Text(
-            'Preferences apply to this run of the app. Nothing is saved yet.',
+            'Display preferences apply only to this run. Provider connections are saved separately to your account.',
             style: t.bodySmall.copyWith(color: c.caution),
           ),
           const SizedBox(height: AxiomSpace.xxl),
@@ -254,7 +254,7 @@ class _CapabilityRow extends StatelessWidget {
   }
 }
 
-/// Keeps verified provider connections for the current run.
+/// Keeps encrypted provider connections in the signed-in account.
 class _AnswerServicePanel extends ConsumerStatefulWidget {
   const _AnswerServicePanel();
 
@@ -267,12 +267,18 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
   final TextEditingController _key = TextEditingController();
   AnswerProvider _selected = AnswerProvider.gemini;
   bool _checking = false;
+  bool _replacing = false;
   String? _error;
 
   Future<void> _connect() async {
     final key = _key.text.trim();
     final gateway = ref.read(assistGatewayProvider);
-    if (_checking || gateway == null) return;
+    if (_checking || gateway == null || ref.read(answerServiceProvider).loading)
+      return;
+    if (ref.read(credentialStoreProvider) == null) {
+      setState(() => _error = 'Sign in above to securely save connections.');
+      return;
+    }
     if (key.isEmpty) {
       setState(() => _error = 'Enter an API key for ${_selected.label}.');
       return;
@@ -284,10 +290,30 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
       _error = null;
     });
     try {
-      await gateway.check(selected, key);
+      await ref
+          .read(answerServiceProvider.notifier)
+          .connectSecure(selected, key);
       if (!mounted) return;
-      ref.read(answerServiceProvider.notifier).connect(selected, key);
       _key.clear();
+      setState(() => _replacing = false);
+    } catch (error) {
+      if (mounted) setState(() => _error = messageFor(error));
+    } finally {
+      if (mounted) {
+        _key.clear();
+        setState(() => _checking = false);
+      }
+    }
+  }
+
+  Future<void> _update(Future<void> Function() action) async {
+    if (_checking) return;
+    setState(() {
+      _checking = true;
+      _error = null;
+    });
+    try {
+      await action();
     } catch (error) {
       if (mounted) setState(() => _error = messageFor(error));
     } finally {
@@ -307,7 +333,11 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
     final config = ref.watch(answerServiceProvider);
     final gateway = ref.watch(assistGatewayProvider);
     final controller = ref.read(answerServiceProvider.notifier);
-    final connected = config.keyFor(_selected) != null;
+    final connected = config.credentialFor(_selected) != null;
+    final signedIn = ref.watch(credentialStoreProvider) != null;
+    ref.listen(inspectionAccountProvider, (previous, next) {
+      if (previous != next) _key.clear();
+    });
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -322,7 +352,7 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
           selected: _selected.label,
           includeAll: false,
           onSelect: (label) {
-            if (label == null || _checking) return;
+            if (label == null || _checking || config.loading) return;
             FocusManager.instance.primaryFocus?.unfocus();
             _key.clear();
             setState(() {
@@ -330,10 +360,27 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
                 (p) => p.label == label,
               );
               _error = null;
+              _replacing = false;
             });
           },
         ),
         const SizedBox(height: AxiomSpace.md),
+        if (!signedIn)
+          const StatusBanner(
+            title: 'Sign in to keep your connections',
+            message:
+                'Use your AXIOM account above. Keys are encrypted on the server and restored when you reopen the app.',
+          ),
+        if (config.loading) const Text('Restoring saved connections…'),
+        if (config.loadError case final error?) ...[
+          StatusBanner(message: error, tone: BannerTone.caution),
+          TextAction(
+            label: 'Retry restoring connections',
+            onPressed: _checking ? null : () => controller.reload(),
+          ),
+        ],
+        if (_error case final message?)
+          StatusBanner(message: message, tone: BannerTone.caution),
         if (config.isConfigured)
           StatusBanner(
             title: 'Text answers use ${config.provider.label}',
@@ -342,26 +389,48 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
                 'Text questions use this provider. Photo questions send the image and question to your Gemini connection.',
           ),
         if (config.isConfigured) const SizedBox(height: AxiomSpace.md),
-        if (connected) ...[
-          Text('${_selected.label} connection verified.', style: t.body),
+        if (connected && !_replacing) ...[
+          Text(
+            '${_selected.label} securely saved to your account.',
+            style: t.body,
+          ),
           const SizedBox(height: AxiomSpace.md),
           if (_selected.answersQuestions && config.provider != _selected) ...[
             PrimaryAction(
               label: 'Use for text answers',
               expand: true,
-              onPressed: () => controller.use(_selected),
+              onPressed: _checking || config.loading
+                  ? null
+                  : () => _update(() => controller.useSecure(_selected)),
             ),
             const SizedBox(height: AxiomSpace.sm),
           ],
+          TextAction(
+            label: 'Replace saved key',
+            onPressed: _checking || config.loading
+                ? null
+                : () => setState(() => _replacing = true),
+          ),
           SecondaryAction(
-            label: 'Disconnect and forget the key',
+            label: 'Disconnect and delete saved key',
             expand: true,
-            onPressed: () => controller.disconnect(_selected),
+            onPressed: _checking || config.loading
+                ? null
+                : () => _update(() => controller.disconnectSecure(_selected)),
           ),
         ] else ...[
+          if (_replacing)
+            TextAction(
+              label: 'Cancel replacement',
+              onPressed: _checking
+                  ? null
+                  : () {
+                      _key.clear();
+                      setState(() => _replacing = false);
+                    },
+            ),
           Text(
-            'Enter a private API key. AXIOM keeps it in memory during this run '
-            'and uses Serverpod to contact the selected service.',
+            'Sign in, then enter a private API key once. AXIOM encrypts it on the server. Future sessions restore the connection without returning the key to your browser.',
             style: t.bodyMuted,
           ),
           const SizedBox(height: AxiomSpace.md),
@@ -374,15 +443,15 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _connect(),
           ),
-          if (_error case final message?) ...[
-            const SizedBox(height: AxiomSpace.sm),
-            StatusBanner(message: message, tone: BannerTone.caution),
-          ],
+
           const SizedBox(height: AxiomSpace.md),
           PrimaryAction(
             label: _checking ? 'Checking connection' : 'Check and connect',
             expand: true,
-            onPressed: _checking || gateway == null ? null : _connect,
+            onPressed:
+                _checking || config.loading || gateway == null || !signedIn
+                ? null
+                : _connect,
           ),
         ],
       ],

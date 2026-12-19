@@ -24,6 +24,8 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'access_request.dart' as _iedvxlxo;
 import 'assist/assist_failure.dart' as _i0y425vo;
+import 'assist/provider_connections.dart' as _i26x095g;
+import 'assist/stored_provider_key.dart' as _icznj04n;
 import 'assist/visual_match.dart' as _iq6t0htb;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'inspection/catalog_component.dart' as _iurfgstf;
@@ -49,6 +51,8 @@ import 'motion_run.dart' as _iijshpzi;
 import 'motion_standing.dart' as _ifw3khwt;
 export 'access_request.dart';
 export 'assist/assist_failure.dart';
+export 'assist/provider_connections.dart';
+export 'assist/stored_provider_key.dart';
 export 'assist/visual_match.dart';
 export 'greetings/greeting.dart';
 export 'inspection/catalog_component.dart';
@@ -88,6 +92,8 @@ class Protocol extends _is.DatabaseSerializationManager
         types: const [
           _is.getType<_iedvxlxo.AccessRequest>,
           _is.getType<_i0y425vo.AssistFailure>,
+          _is.getType<_i26x095g.ProviderConnections>,
+          _is.getType<_icznj04n.StoredProviderKey>,
           _is.getType<_iq6t0htb.VisualMatch>,
           _is.getType<_izw8z7ou.Greeting>,
           _is.getType<_iurfgstf.CatalogComponent>,
@@ -113,6 +119,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ifw3khwt.MotionStanding>,
           _is.getType<_iedvxlxo.AccessRequest?>,
           _is.getType<_i0y425vo.AssistFailure?>,
+          _is.getType<_i26x095g.ProviderConnections?>,
+          _is.getType<_icznj04n.StoredProviderKey?>,
           _is.getType<_iq6t0htb.VisualMatch?>,
           _is.getType<_izw8z7ou.Greeting?>,
           _is.getType<_iurfgstf.CatalogComponent?>,
@@ -136,9 +144,9 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i2dfe1yp.MotionRejected?>,
           _is.getType<_iijshpzi.MotionRun?>,
           _is.getType<_ifw3khwt.MotionStanding?>,
+          _is.getType<List<String>>,
           _is.getType<List<_ikjqikef.CatalogRelation>>,
           _is.getType<List<_ikjqikef.CatalogRelation>?>,
-          _is.getType<List<String>>,
           _is.getType<List<String>?>,
           _is.getType<List<_imu5qudt.CatalogStep>>,
           _is.getType<List<_it0iish0.CatalogReference>>,
@@ -163,6 +171,8 @@ class Protocol extends _is.DatabaseSerializationManager
         classNames: const [
           'AccessRequest',
           'AssistFailure',
+          'ProviderConnections',
+          'StoredProviderKey',
           'VisualMatch',
           'Greeting',
           'CatalogComponent',
@@ -409,6 +419,72 @@ class Protocol extends _is.DatabaseSerializationManager
       ],
       managed: true,
     ),
+    _isp.TableDefinition(
+      name: 'axiom_provider_key',
+      dartName: 'StoredProviderKey',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'owner',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'provider',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'encryptedKey',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'selectedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_provider_key_owner_provider',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'owner',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'provider',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
   ];
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -440,6 +516,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _i0y425vo.AssistFailure) {
       return _i0y425vo.AssistFailure.fromJson(data) as T;
+    }
+    if (t == _i26x095g.ProviderConnections) {
+      return _i26x095g.ProviderConnections.fromJson(data) as T;
+    }
+    if (t == _icznj04n.StoredProviderKey) {
+      return _icznj04n.StoredProviderKey.fromJson(data) as T;
     }
     if (t == _iq6t0htb.VisualMatch) {
       return _iq6t0htb.VisualMatch.fromJson(data) as T;
@@ -516,6 +598,16 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_i0y425vo.AssistFailure?>()) {
       return (data != null ? _i0y425vo.AssistFailure.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i26x095g.ProviderConnections?>()) {
+      return (data != null
+              ? _i26x095g.ProviderConnections.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_icznj04n.StoredProviderKey?>()) {
+      return (data != null ? _icznj04n.StoredProviderKey.fromJson(data) : null)
           as T;
     }
     if (t == _is.getType<_iq6t0htb.VisualMatch?>()) {
@@ -607,6 +699,9 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _ifw3khwt.MotionStanding.fromJson(data) : null)
           as T;
     }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
     if (t == List<_ikjqikef.CatalogRelation>) {
       return (data as List)
               .map((e) => deserialize<_ikjqikef.CatalogRelation>(e))
@@ -620,9 +715,6 @@ class Protocol extends _is.DatabaseSerializationManager
                     .toList()
               : null)
           as T;
-    }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == _is.getType<List<String>?>()) {
       return (data != null
@@ -725,6 +817,8 @@ class Protocol extends _is.DatabaseSerializationManager
     return switch (type) {
       _iedvxlxo.AccessRequest => 'AccessRequest',
       _i0y425vo.AssistFailure => 'AssistFailure',
+      _i26x095g.ProviderConnections => 'ProviderConnections',
+      _icznj04n.StoredProviderKey => 'StoredProviderKey',
       _iq6t0htb.VisualMatch => 'VisualMatch',
       _izw8z7ou.Greeting => 'Greeting',
       _iurfgstf.CatalogComponent => 'CatalogComponent',
@@ -766,6 +860,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'AccessRequest';
       case _i0y425vo.AssistFailure():
         return 'AssistFailure';
+      case _i26x095g.ProviderConnections():
+        return 'ProviderConnections';
+      case _icznj04n.StoredProviderKey():
+        return 'StoredProviderKey';
       case _iq6t0htb.VisualMatch():
         return 'VisualMatch';
       case _izw8z7ou.Greeting():
@@ -843,6 +941,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'AssistFailure') {
       return deserialize<_i0y425vo.AssistFailure>(data['data']);
+    }
+    if (dataClassName == 'ProviderConnections') {
+      return deserialize<_i26x095g.ProviderConnections>(data['data']);
+    }
+    if (dataClassName == 'StoredProviderKey') {
+      return deserialize<_icznj04n.StoredProviderKey>(data['data']);
     }
     if (dataClassName == 'VisualMatch') {
       return deserialize<_iq6t0htb.VisualMatch>(data['data']);
@@ -962,6 +1066,8 @@ class Protocol extends _is.DatabaseSerializationManager
     switch (t) {
       case _iedvxlxo.AccessRequest:
         return _iedvxlxo.AccessRequest.t;
+      case _icznj04n.StoredProviderKey:
+        return _icznj04n.StoredProviderKey.t;
       case _ilatskfu.StoredInspection:
         return _ilatskfu.StoredInspection.t;
       case _iijshpzi.MotionRun:

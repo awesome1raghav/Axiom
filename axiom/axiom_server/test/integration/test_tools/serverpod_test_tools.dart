@@ -14,6 +14,8 @@
 import 'dart:async' as _ida;
 import 'dart:io' as _idi;
 import 'dart:typed_data' as _idt;
+import 'package:axiom_server/src/generated/assist/provider_connections.dart'
+    as _ib6iz5oi;
 import 'package:axiom_server/src/generated/assist/visual_match.dart'
     as _io8pggkg;
 import 'package:axiom_server/src/generated/greetings/greeting.dart'
@@ -183,6 +185,8 @@ class TestEndpoints {
 
   late final _ScoreboardEndpoint scoreboard;
 
+  late final _ProviderConnectionEndpoint providerConnection;
+
   late final _GreetingEndpoint greeting;
 }
 
@@ -222,6 +226,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     scoreboard = _ScoreboardEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    providerConnection = _ProviderConnectionEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1301,6 +1309,144 @@ class _ScoreboardEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<List<_io7pfmtl.MotionStanding>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _ProviderConnectionEndpoint {
+  _ProviderConnectionEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ib6iz5oi.ProviderConnections> status(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'providerConnection',
+            method: 'status',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'providerConnection',
+          methodName: 'status',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ib6iz5oi.ProviderConnections>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ib6iz5oi.ProviderConnections> save(
+    _ist.TestSessionBuilder sessionBuilder,
+    String provider,
+    String key,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'providerConnection',
+            method: 'save',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'providerConnection',
+          methodName: 'save',
+          parameters: _ist.testObjectToJson({
+            'provider': provider,
+            'key': key,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ib6iz5oi.ProviderConnections>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ib6iz5oi.ProviderConnections> remove(
+    _ist.TestSessionBuilder sessionBuilder,
+    String provider,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'providerConnection',
+            method: 'remove',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'providerConnection',
+          methodName: 'remove',
+          parameters: _ist.testObjectToJson({'provider': provider}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ib6iz5oi.ProviderConnections>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ib6iz5oi.ProviderConnections> select(
+    _ist.TestSessionBuilder sessionBuilder,
+    String provider,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'providerConnection',
+            method: 'select',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'providerConnection',
+          methodName: 'select',
+          parameters: _ist.testObjectToJson({'provider': provider}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ib6iz5oi.ProviderConnections>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

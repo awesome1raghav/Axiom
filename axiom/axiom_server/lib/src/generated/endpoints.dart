@@ -24,6 +24,7 @@ import '../endpoints/access_endpoint.dart' as _ihssvuzb;
 import '../endpoints/assist_endpoint.dart' as _ipxuy2wf;
 import '../endpoints/inspection_endpoint.dart' as _iezvkxu9;
 import '../endpoints/motion_endpoint.dart' as _ingqaunp;
+import '../endpoints/provider_connection_endpoint.dart' as _i4dab0g1;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -85,6 +86,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'scoreboard',
+          null,
+        ),
+      'providerConnection': _i4dab0g1.ProviderConnectionEndpoint()
+        ..initialize(
+          server,
+          'providerConnection',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -790,6 +797,93 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['scoreboard'] as _ingqaunp.ScoreboardEndpoint).top(
                     session,
                   ),
+        ),
+      },
+    );
+    connectors['providerConnection'] = _is.EndpointConnector(
+      name: 'providerConnection',
+      endpoint: endpoints['providerConnection']!,
+      methodConnectors: {
+        'status': _is.MethodConnector(
+          name: 'status',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['providerConnection']
+                          as _i4dab0g1.ProviderConnectionEndpoint)
+                      .status(session),
+        ),
+        'save': _is.MethodConnector(
+          name: 'save',
+          params: {
+            'provider': _is.ParameterDescription(
+              name: 'provider',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'key': _is.ParameterDescription(
+              name: 'key',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['providerConnection']
+                          as _i4dab0g1.ProviderConnectionEndpoint)
+                      .save(
+                        session,
+                        params['provider'],
+                        params['key'],
+                      ),
+        ),
+        'remove': _is.MethodConnector(
+          name: 'remove',
+          params: {
+            'provider': _is.ParameterDescription(
+              name: 'provider',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['providerConnection']
+                          as _i4dab0g1.ProviderConnectionEndpoint)
+                      .remove(
+                        session,
+                        params['provider'],
+                      ),
+        ),
+        'select': _is.MethodConnector(
+          name: 'select',
+          params: {
+            'provider': _is.ParameterDescription(
+              name: 'provider',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['providerConnection']
+                          as _i4dab0g1.ProviderConnectionEndpoint)
+                      .select(
+                        session,
+                        params['provider'],
+                      ),
         ),
       },
     );

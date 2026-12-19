@@ -1,0 +1,13 @@
+class: StoredProviderKey
+serverOnly: true
+table: axiom_provider_key
+fields:
+  owner: String
+  provider: String
+  encryptedKey: String
+  updatedAt: DateTime
+  selectedAt: DateTime?
+indexes:
+  axiom_provider_key_owner_provider:
+    fields: owner, provider
+    unique: true

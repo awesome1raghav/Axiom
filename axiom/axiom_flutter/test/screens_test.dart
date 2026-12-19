@@ -252,7 +252,10 @@ void main() {
 
       await tester.tap(find.text('Higher contrast'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Nothing is saved yet'), findsOneWidget);
+      expect(
+        find.textContaining('Display preferences apply only to this run'),
+        findsOneWidget,
+      );
     });
   });
 

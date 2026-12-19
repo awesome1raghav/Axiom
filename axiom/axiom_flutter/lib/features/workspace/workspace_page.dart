@@ -438,7 +438,10 @@ class _Workspace extends ConsumerWidget {
           ),
           AskComposer(
             controller: state._ask,
-            busy: state._asking || state._recording,
+            busy:
+                state._asking ||
+                state._recording ||
+                ref.watch(answerServiceProvider).loading,
             voiceState: capabilities.voice,
             contextLabel: selected?.name,
             onVoice: state._dictate,
@@ -886,7 +889,8 @@ class _Turn extends StatelessWidget {
       '${capture.capturedAt.minute.toString().padLeft(2, '0')}';
   final hasVision =
       ref.watch(assistGatewayProvider) != null &&
-      (ref.watch(answerServiceProvider).keyFor(AnswerProvider.gemini) != null ||
+      (ref.watch(answerServiceProvider).credentialFor(AnswerProvider.gemini) !=
+              null ||
           ref.watch(inspectionAccountProvider) != null);
   if (held && !hasVision) {
     return (

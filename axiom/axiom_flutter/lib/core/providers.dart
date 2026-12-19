@@ -126,20 +126,34 @@ final answerRepositoryProvider = Provider<AnswerRepository>((ref) {
   final config = ref.watch(answerServiceProvider);
   final gateway = ref.watch(assistGatewayProvider);
   final signedIn = ref.watch(inspectionAccountProvider) != null;
-  final textProvider = config.keyFor(config.provider) != null
+  final textProvider = config.credentialFor(config.provider) != null
       ? config.provider
-      : config.keys.keys.where((p) => p.answersQuestions).firstOrNull ??
+      : config.connectedProviders
+                .where((p) => p.answersQuestions)
+                .firstOrNull ??
             AnswerProvider.gemini;
-  final textKey = config.keyFor(textProvider);
-  final photoKey = config.keyFor(AnswerProvider.gemini);
+  final textKey = config.credentialFor(textProvider);
+  final photoKey = config.credentialFor(AnswerProvider.gemini);
   if (gateway != null && (textKey != null || photoKey != null || signedIn)) {
     final photos = ref.watch(photoCacheProvider);
+    void ready() {
+      if (config.loading) {
+        throw const AxiomFailure(
+          'Wait for saved connections to finish restoring.',
+        );
+      }
+      if (config.loadError case final error?) throw AxiomFailure(error);
+    }
+
     return LlmAnswerRepository(
       references: ref.watch(referenceRepositoryProvider),
-      send: (context, question) =>
-          gateway.answer(textProvider, textKey ?? '', context, question),
+      send: (context, question) {
+        ready();
+        return gateway.answer(textProvider, textKey ?? '', context, question);
+      },
       photoFor: (session) => latestPhoto(session, photos),
       sendWithPhoto: (context, question, photo) {
+        ready();
         if (photoKey == null && !signedIn) {
           throw const AxiomFailure(
             'Connect Google Gemini in Settings to answer photo questions, or sign in to use the server connection. Your text provider remains available for text.',
@@ -368,4 +382,30 @@ Future<AttachedPhoto?> latestPhoto(
   final type = sniffImageType(bytes);
   if (type == null) return null;
   return AttachedPhoto(captureId: capture.id, bytes: bytes, mimeType: type);
+}
+
+/// One instance per signed-in account; changing account resets the controller.
+final accountConnectionStoreProvider = Provider<ConnectionStore?>((ref) {
+  final account = ref.watch(inspectionAccountProvider);
+  final gateway = ref.watch(assistGatewayProvider);
+  return account == null || gateway == null
+      ? null
+      : AccountConnectionStore(gateway, account);
+});
+
+class AccountConnectionStore implements ConnectionStore {
+  AccountConnectionStore(this.gateway, this.account);
+  final AssistGateway gateway;
+  final String account;
+  @override
+  Future<SavedConnections> load() => gateway.savedConnections();
+  @override
+  Future<SavedConnections> save(AnswerProvider provider, String key) =>
+      gateway.saveConnection(provider, key);
+  @override
+  Future<SavedConnections> remove(AnswerProvider provider) =>
+      gateway.removeConnection(provider);
+  @override
+  Future<SavedConnections> select(AnswerProvider provider) =>
+      gateway.selectConnection(provider);
 }

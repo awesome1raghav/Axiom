@@ -40,7 +40,9 @@ class _VisualSearchPanelState extends ConsumerState<VisualSearchPanel> {
 
   Future<void> _search() async {
     if (_searching) return;
-    final key = ref.read(answerServiceProvider).keyFor(AnswerProvider.serpApi);
+    final key = ref
+        .read(answerServiceProvider)
+        .credentialFor(AnswerProvider.serpApi);
     final gateway = ref.read(assistGatewayProvider);
     if (key == null || gateway == null) return;
     widget.onSelected?.call(null);
@@ -107,7 +109,10 @@ class _VisualSearchPanelState extends ConsumerState<VisualSearchPanel> {
   Widget build(BuildContext context) {
     final t = context.ax.text;
     final configured =
-        ref.watch(answerServiceProvider).keyFor(AnswerProvider.serpApi) != null;
+        ref
+            .watch(answerServiceProvider)
+            .credentialFor(AnswerProvider.serpApi) !=
+        null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

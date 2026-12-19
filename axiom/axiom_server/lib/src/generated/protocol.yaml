@@ -36,5 +36,10 @@ motion:
   - finish:
 scoreboard:
   - top:
+providerConnection:
+  - status:
+  - save:
+  - remove:
+  - select:
 greeting:
   - hello:

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/axiom_app.dart';
 import 'client.dart';
 import 'core/providers.dart';
+import 'core/answers/answer_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +21,9 @@ Future<void> main() async {
       overrides: [
         inspectionClientProvider.overrideWithValue(client),
         deviceInputsProvider.overrideWithValue(true),
+        credentialStoreProvider.overrideWith(
+          (ref) => ref.watch(accountConnectionStoreProvider),
+        ),
       ],
       child: const AxiomApp(),
     ),

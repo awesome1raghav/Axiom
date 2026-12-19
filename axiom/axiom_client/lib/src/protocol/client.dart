@@ -12,6 +12,8 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'dart:typed_data' as _idt;
+import 'package:axiom_client/src/protocol/assist/provider_connections.dart'
+    as _in1j36wn;
 import 'package:axiom_client/src/protocol/assist/visual_match.dart'
     as _i890xzye;
 import 'package:axiom_client/src/protocol/greetings/greeting.dart' as _i0pqr1hi;
@@ -384,8 +386,8 @@ class EndpointAccess extends _isc.EndpointRef {
   );
 }
 
-/// Every request uses its caller's key for a fixed provider. There are no
-/// shared credentials, saved credentials or upstream bodies in session logs.
+/// Resolves account credentials only on the server. Session logging is disabled
+/// so API keys, images and upstream bodies are never recorded in session logs.
 /// {@category Endpoint}
 class EndpointAssist extends _isc.EndpointRef {
   EndpointAssist(_isc.EndpointCaller caller) : super(caller);
@@ -423,7 +425,7 @@ class EndpointAssist extends _isc.EndpointRef {
 
   /// Answers a question about one photograph. The image bytes are sent to
   /// the provider as image data with the question. An empty [key] uses the
-  /// server's own `geminiApiKey` password, if one is configured.
+  /// signed-in account's saved key, then the configured Gemini fallback.
   _ida.Future<String> answerAboutPhoto(
     String provider,
     String key,
@@ -444,7 +446,7 @@ class EndpointAssist extends _isc.EndpointRef {
     },
   );
 
-  /// A single-use Gemini Live token made from the server's own key, so the
+  /// A single-use Gemini Live token made from the account or server key, so the
   /// long-lived key never reaches the app. Throws AssistFailure('key') when
   /// the server has no key configured.
   _ida.Future<String> liveToken() => caller.callServerEndpoint<String>(
@@ -588,6 +590,47 @@ class EndpointScoreboard extends _isc.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointProviderConnection extends _isc.EndpointRef {
+  EndpointProviderConnection(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'providerConnection';
+
+  _ida.Future<_in1j36wn.ProviderConnections> status() =>
+      caller.callServerEndpoint<_in1j36wn.ProviderConnections>(
+        'providerConnection',
+        'status',
+        {},
+      );
+
+  _ida.Future<_in1j36wn.ProviderConnections> save(
+    String provider,
+    String key,
+  ) => caller.callServerEndpoint<_in1j36wn.ProviderConnections>(
+    'providerConnection',
+    'save',
+    {
+      'provider': provider,
+      'key': key,
+    },
+  );
+
+  _ida.Future<_in1j36wn.ProviderConnections> remove(String provider) =>
+      caller.callServerEndpoint<_in1j36wn.ProviderConnections>(
+        'providerConnection',
+        'remove',
+        {'provider': provider},
+      );
+
+  _ida.Future<_in1j36wn.ProviderConnections> select(String provider) =>
+      caller.callServerEndpoint<_in1j36wn.ProviderConnections>(
+        'providerConnection',
+        'select',
+        {'provider': provider},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -661,6 +704,9 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointScoreboard scoreboard = EndpointScoreboard(this);
 
+  late final EndpointProviderConnection providerConnection =
+      EndpointProviderConnection(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final Modules modules = Modules(this);
@@ -675,6 +721,7 @@ class Client extends _isc.ServerpodClientShared {
     'inspection': inspection,
     'motion': motion,
     'scoreboard': scoreboard,
+    'providerConnection': providerConnection,
     'greeting': greeting,
   };
 

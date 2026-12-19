@@ -1,3 +1,4 @@
+import 'saved_connections_test.dart' show MemoryStore, restore;
 import 'dart:typed_data';
 import 'package:axiom/core/answers/answer_service.dart';
 import 'package:axiom/core/domain/domain.dart';
@@ -87,6 +88,37 @@ void main() {
         c.read(answerServiceProvider).keyFor(AnswerProvider.serpApi),
         'fixture-search',
       );
+    },
+  );
+  test(
+    'restored connection metadata routes photos without downloading the saved key',
+    () async {
+      final gateway = RoutedGateway();
+      final store = MemoryStore();
+      await store.save(AnswerProvider.gemini, 'fixture-server-gemini');
+      await store.save(AnswerProvider.groq, 'fixture-server-groq');
+      final c = ProviderContainer(
+        overrides: [
+          assistGatewayProvider.overrideWithValue(gateway),
+          credentialStoreProvider.overrideWithValue(store),
+        ],
+      );
+      addTearDown(c.dispose);
+      await restore(c);
+      c
+          .read(photoCacheProvider)
+          .keep('image', Uint8List.fromList([255, 216, 255, 224, 1, 2, 3, 4]));
+      await c
+          .read(answerRepositoryProvider)
+          .ask(session: session(true), question: 'Photo?');
+      expect(gateway.used, AnswerProvider.gemini);
+      expect(gateway.usedKey, '');
+      expect(c.read(answerServiceProvider).keys, isEmpty);
+      await c
+          .read(answerRepositoryProvider)
+          .ask(session: session(false), question: 'Text?');
+      expect(gateway.used, AnswerProvider.groq);
+      expect(gateway.usedKey, '');
     },
   );
   test('Groq alone cannot accidentally receive photo pixels', () async {
