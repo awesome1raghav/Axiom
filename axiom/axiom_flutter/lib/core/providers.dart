@@ -125,21 +125,34 @@ final sessionRepositoryProvider = Provider<SessionRepository>(
 final answerRepositoryProvider = Provider<AnswerRepository>((ref) {
   final config = ref.watch(answerServiceProvider);
   final gateway = ref.watch(assistGatewayProvider);
-  final key = config.keyFor(config.provider);
-  if (gateway != null && key != null) {
+  final signedIn = ref.watch(inspectionAccountProvider) != null;
+  final textProvider = config.keyFor(config.provider) != null
+      ? config.provider
+      : config.keys.keys.where((p) => p.answersQuestions).firstOrNull ??
+            AnswerProvider.gemini;
+  final textKey = config.keyFor(textProvider);
+  final photoKey = config.keyFor(AnswerProvider.gemini);
+  if (gateway != null && (textKey != null || photoKey != null || signedIn)) {
     final photos = ref.watch(photoCacheProvider);
     return LlmAnswerRepository(
       references: ref.watch(referenceRepositoryProvider),
       send: (context, question) =>
-          gateway.answer(config.provider, key, context, question),
+          gateway.answer(textProvider, textKey ?? '', context, question),
       photoFor: (session) => latestPhoto(session, photos),
-      sendWithPhoto: (context, question, photo) => gateway.answerAboutPhoto(
-        config.provider,
-        key,
-        context,
-        question,
-        photo,
-      ),
+      sendWithPhoto: (context, question, photo) {
+        if (photoKey == null && !signedIn) {
+          throw const AxiomFailure(
+            'Connect Google Gemini in Settings to answer photo questions, or sign in to use the server connection. Your text provider remains available for text.',
+          );
+        }
+        return gateway.answerAboutPhoto(
+          AnswerProvider.gemini,
+          photoKey ?? '',
+          context,
+          question,
+          photo,
+        );
+      },
     );
   }
   final repository = ref.watch(_accountSessionsProvider);

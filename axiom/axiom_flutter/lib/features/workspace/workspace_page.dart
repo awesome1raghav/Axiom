@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import '../../core/answers/answer_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routes.dart';
@@ -348,6 +349,8 @@ class _Workspace extends ConsumerWidget {
       topBar: AxiomTopBar(
         eyebrow: session.isIdentified
             ? 'Reference selected · ${session.revisionStatus.label}'
+            : session.approvedWebReference != null
+            ? 'Web reference selected · exact model unverified'
             : 'No reference · ${session.revisionStatus.label}',
         title: session.title,
         onBack: () => Navigator.of(context).maybePop(),
@@ -417,6 +420,19 @@ class _Workspace extends ConsumerWidget {
                 filter: state._evidenceFilter,
                 onFilter: state.setEvidenceFilter,
                 onAdd: () => state._addObservation(session, selected?.name),
+                onRetry:
+                    !state._asking &&
+                        session.conversation.lastOrNull?.status ==
+                            TurnStatus.failed &&
+                        session.conversation.any((t) => t.isFromPerson)
+                    ? () => state._send(
+                        session,
+                        session.conversation
+                            .where((t) => t.isFromPerson)
+                            .last
+                            .text,
+                      )
+                    : null,
               ),
             },
           ),
@@ -708,6 +724,7 @@ class _EvidenceView extends StatelessWidget {
     required this.filter,
     required this.onFilter,
     required this.onAdd,
+    this.onRetry,
   });
 
   final InspectionSession session;
@@ -716,13 +733,20 @@ class _EvidenceView extends StatelessWidget {
   final EvidenceKind? filter;
   final ValueChanged<EvidenceKind?> onFilter;
   final VoidCallback onAdd;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
     final t = context.ax.text;
     final gutter = AxiomSpace.readableInset(MediaQuery.sizeOf(context).width);
     final items = session.evidence
-        .where((e) => filter == null || e.kind == filter)
+        .where(
+          (e) =>
+              filter == null ||
+              e.kind == filter ||
+              (filter == EvidenceKind.reference &&
+                  e.id.startsWith('ev-web-reference-')),
+        )
         .toList();
     final turns = session.conversation;
 
@@ -742,7 +766,9 @@ class _EvidenceView extends StatelessWidget {
         const SizedBox(height: AxiomSpace.xl),
         SectionHeader(
           title: 'Record',
-          caption: '${session.evidence.length} item(s) in this session',
+          caption: filter == null
+              ? '${items.length} records in this session'
+              : '${items.length} matching records',
           trailing: TextAction(label: 'Add', onPressed: onAdd, flushEnd: true),
         ),
         if (items.isEmpty)
@@ -765,14 +791,17 @@ class _EvidenceView extends StatelessWidget {
                       .where((x) => x.id == item.componentId)
                       .map((x) => x.name)
                       .firstOrNull,
-                  source: sources
-                      .where((s) => s.id == item.sourceId)
-                      .firstOrNull,
+                  source:
+                      sources.where((s) => s.id == item.sourceId).firstOrNull ??
+                      webEvidenceSource(item),
                 ),
               ),
               behavior: HitTestBehavior.opaque,
               child: EvidenceRow(
                 item: item,
+                suppressLimitations:
+                    item.kind == EvidenceKind.observed &&
+                    session.approvedWebReference != null,
                 componentName: components
                     .where((x) => x.id == item.componentId)
                     .map((x) => x.name)
@@ -780,7 +809,12 @@ class _EvidenceView extends StatelessWidget {
               ),
             ),
         const SizedBox(height: AxiomSpace.xxl),
-        const SectionHeader(title: 'Questions'),
+        SectionHeader(
+          title: 'Questions',
+          trailing: onRetry == null
+              ? null
+              : TextAction(label: 'Retry last question', onPressed: onRetry),
+        ),
         if (turns.isEmpty)
           Text('You have not asked anything yet.', style: t.bodyMuted)
         else
@@ -850,10 +884,20 @@ class _Turn extends StatelessWidget {
   final time =
       '${capture.capturedAt.hour.toString().padLeft(2, '0')}:'
       '${capture.capturedAt.minute.toString().padLeft(2, '0')}';
+  final hasVision =
+      ref.watch(assistGatewayProvider) != null &&
+      (ref.watch(answerServiceProvider).keyFor(AnswerProvider.gemini) != null ||
+          ref.watch(inspectionAccountProvider) != null);
+  if (held && !hasVision) {
+    return (
+      sends: false,
+      text: 'Photo available · connect Gemini in Settings to ask about it',
+    );
+  }
   return held
       ? (
           sends: true,
-          text: 'Your latest photo ($time) is sent with each question',
+          text: 'Photo from $time will be attached to your Gemini request',
         )
       : (
           sends: false,
@@ -915,6 +959,14 @@ class _ChatView extends StatelessWidget {
         ),
       ] else
         for (final turn in turns) _ChatTurn(turn: turn),
+      if (!asking &&
+          turns.lastOrNull?.status == TurnStatus.failed &&
+          turns.any((t) => t.isFromPerson))
+        SecondaryAction(
+          label: 'Retry last question',
+          onPressed: () =>
+              onSuggest(turns.where((t) => t.isFromPerson).last.text),
+        ),
       if (asking) const _Typing(),
     ];
 

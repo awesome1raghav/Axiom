@@ -17,8 +17,24 @@ VisualMatch? suggestVisualReference(List<VisualMatch> matches) {
     r'\b(case|cover|protector|replacement|compatible with|for vivo|for oppo|for iphone)\b',
     caseSensitive: false,
   );
-  return usable
-          .where((match) => !accessory.hasMatch(match.title))
-          .firstOrNull ??
-      usable.firstOrNull;
+  int score(VisualMatch match) {
+    final host = Uri.parse(match.url).host.toLowerCase();
+    final social = RegExp(
+      r'(^|\.)(instagram\.com|facebook\.com|tiktok\.com|youtube\.com|youtu\.be|pinterest\.com)$',
+    ).hasMatch(host);
+    return (accessory.hasMatch(match.title) ? -100 : 0) +
+        (social ? -30 : 0) +
+        (RegExp(
+              r'\b(review|just launched|unboxing)\b',
+              caseSensitive: false,
+            ).hasMatch(match.title)
+            ? -10
+            : 0);
+  }
+
+  VisualMatch? best;
+  for (final match in usable) {
+    if (best == null || score(match) > score(best)) best = match;
+  }
+  return best;
 }

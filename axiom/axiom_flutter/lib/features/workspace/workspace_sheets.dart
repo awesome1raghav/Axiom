@@ -219,7 +219,10 @@ class EvidenceDetailSheet extends StatelessWidget {
           tint: source == null ? c.caution : null,
         ),
         const SizedBox(height: AxiomSpace.lg),
-        if (source != null) SourceCard(source: source!),
+        if (source != null) ...[
+          SourceCard(source: source!),
+          if (source!.url case final url?) EvidenceSourceLink(url: url),
+        ],
         const SizedBox(height: AxiomSpace.lg),
         const SectionHeader(title: 'What this cannot tell you'),
         Text(

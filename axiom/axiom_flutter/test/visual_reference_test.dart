@@ -54,6 +54,14 @@ void main() {
       expect(suggestVisualReference([]), isNull);
     },
   );
+  test('prefers a product listing over social reviews', () {
+    final social = VisualMatch(
+      title: 'The all new Vivo just launched! Review',
+      url: 'https://www.instagram.com/reel/example',
+      source: 'Instagram',
+    );
+    expect(suggestVisualReference([social, accessory, phone]), same(phone));
+  });
   test('ignores unsafe or empty source results', () {
     expect(
       suggestVisualReference([

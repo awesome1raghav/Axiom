@@ -315,7 +315,7 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
         const SectionHeader(
           title: 'AI services',
           caption:
-              'Gemini and Groq answer questions. Google Lens finds similar images.',
+              'Photo questions use Gemini automatically. Choose Gemini or Groq for text. Google Lens finds similar images.',
         ),
         AxiomChoiceChips(
           options: AnswerProvider.values.map((p) => p.label).toList(),
@@ -336,10 +336,10 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
         const SizedBox(height: AxiomSpace.md),
         if (config.isConfigured)
           StatusBanner(
-            title: 'Ask uses ${config.provider.label}',
+            title: 'Text answers use ${config.provider.label}',
             tone: BannerTone.accent,
             message:
-                'Sending a question shares its text, reference details and recorded evidence with this provider.',
+                'Text questions use this provider. Photo questions send the image and question to your Gemini connection.',
           ),
         if (config.isConfigured) const SizedBox(height: AxiomSpace.md),
         if (connected) ...[
@@ -347,7 +347,7 @@ class _AnswerServicePanelState extends ConsumerState<_AnswerServicePanel> {
           const SizedBox(height: AxiomSpace.md),
           if (_selected.answersQuestions && config.provider != _selected) ...[
             PrimaryAction(
-              label: 'Use for answers',
+              label: 'Use for text answers',
               expand: true,
               onPressed: () => controller.use(_selected),
             ),

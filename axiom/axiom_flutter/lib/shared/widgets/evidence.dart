@@ -1,3 +1,5 @@
+import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../app/tokens.dart';
@@ -137,17 +139,48 @@ class SourceCard extends StatelessWidget {
 }
 
 /// One recorded piece of evidence, with its badge and its limitations.
+SourceReference? webEvidenceSource(EvidenceItem item) {
+  final uri = Uri.tryParse(item.sourceId ?? '');
+  if (uri == null ||
+      !{'https', 'http'}.contains(uri.scheme) ||
+      uri.host.isEmpty ||
+      uri.userInfo.isNotEmpty) {
+    return null;
+  }
+  return SourceReference(
+    id: item.sourceId!,
+    title: uri.host,
+    status: SourceStatus.unverified,
+    url: uri.toString(),
+  );
+}
+
 class EvidenceRow extends StatelessWidget {
-  const EvidenceRow({super.key, required this.item, this.componentName});
+  const EvidenceRow({
+    super.key,
+    required this.item,
+    this.componentName,
+    this.suppressLimitations = false,
+  });
 
   final EvidenceItem item;
   final String? componentName;
+  final bool suppressLimitations;
 
   @override
   Widget build(BuildContext context) {
     final c = context.ax.colors;
     final t = context.ax.text;
 
+    final webSource = webEvidenceSource(item);
+    final approved =
+        item.id.startsWith('ev-web-reference-') && webSource != null;
+    final summary = approved
+        ? item.summary
+              .split('\nSource:')
+              .first
+              .replaceFirst('You approved a suggested web reference: ', '')
+        : item.summary;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AxiomSpace.md),
       child: Column(
@@ -155,12 +188,13 @@ class EvidenceRow extends StatelessWidget {
         children: [
           EvidenceBadge(kind: item.kind, isSample: item.isSample),
           const SizedBox(height: AxiomSpace.sm),
-          Text(item.summary, style: t.body),
+          Text(summary, style: t.body),
+          if (webSource != null) EvidenceSourceLink(url: webSource.url!),
           if (componentName != null) ...[
             const SizedBox(height: AxiomSpace.xs),
             Text(componentName!, style: t.bodySmall),
           ],
-          if (item.limitations != null) ...[
+          if (!suppressLimitations && item.limitations != null) ...[
             const SizedBox(height: AxiomSpace.sm),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,7 +211,9 @@ class EvidenceRow extends StatelessWidget {
                 const SizedBox(width: AxiomSpace.sm),
                 Expanded(
                   child: Text(
-                    item.limitations!,
+                    approved
+                        ? 'Reference approved for discussion. Exact model and revision are unverified.'
+                        : item.limitations!,
                     style: t.bodySmall.copyWith(color: c.caution),
                   ),
                 ),
@@ -186,6 +222,60 @@ class EvidenceRow extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Opening a source does not certify its content. Failed launches expose a
+/// copyable URL rather than silently doing nothing.
+class EvidenceSourceLink extends StatefulWidget {
+  const EvidenceSourceLink({super.key, required this.url});
+  final String url;
+  @override
+  State<EvidenceSourceLink> createState() => _EvidenceSourceLinkState();
+}
+
+class _EvidenceSourceLinkState extends State<EvidenceSourceLink> {
+  bool failed = false;
+  bool copied = false;
+  @override
+  Widget build(BuildContext context) {
+    final uri = Uri.tryParse(widget.url);
+    if (uri == null ||
+        !{'https', 'http'}.contains(uri.scheme) ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextAction(
+          label: 'Open source · ${uri.host}',
+          onPressed: () async {
+            bool opened = false;
+            try {
+              opened = await launchUrl(uri, webOnlyWindowName: '_blank');
+            } catch (_) {
+              opened = false;
+            }
+            if (mounted) setState(() => failed = !opened);
+          },
+        ),
+        if (failed)
+          Text(
+            'Could not open source: ${widget.url}',
+            style: context.ax.text.bodySmall,
+          ),
+        if (failed)
+          TextAction(
+            label: copied ? 'Link copied' : 'Copy source link',
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: widget.url));
+              if (mounted) setState(() => copied = true);
+            },
+          ),
+      ],
     );
   }
 }
