@@ -1,8 +1,12 @@
 # AXIOM — Serverpod Cloud demo release
 
-## Next publish: scan to Serverpod (step 1)
+## Published scan-to-server release (step 1)
 
-Not yet on Cloud. Publishing must apply migration **`20261219220806248-scan_registry`** (four new tables; nothing existing is changed). Keep migrations enabled in **Publish to Cloud**. No new passwords or secrets are needed. Demo records are created automatically on the first scan after publishing.
+Published commit **`a04aa33`** in deployment **`0c0df50a-ebe2-4f0d-91ff-0ee6bdeda65e`**. Build and rollout succeeded with migration **`20261219220806248-scan_registry`** included (four new tables; nothing existing is dropped). No new passwords or secrets were needed. Demo records are created automatically on the first authenticated scan.
+
+Verified: 169 Flutter tests and 45 backend tests; public Web HTTP 200, matching release bundle, correct HTTPS API configuration, a working database-backed API, and HTTP 401 for signed-out scan resolution and confirmation. The signed-in production scanner opens. Camera-driven authenticated resolution/duplicate/confirmation checks are still pending a presented demo code. Physical-phone and real GS1-label tests remain pending. Evidence: `.local/verification/scan-release-cloud-smoke.json`.
+
+The next-phase prompt is [STEP_2_IMPLEMENTATION_PROMPT.md](docs/STEP_2_IMPLEMENTATION_PROMPT.md). Step 2 code has not been started.
 
 After publishing, check on a phone:
 
@@ -34,9 +38,9 @@ Published successfully in deployment `e7d60b7e-0df8-4066-9f92-7650fedfad87` from
 - Project: **axiomla**
 - Web: https://axiomla.serverpod.space/
 - API: https://axiomla.api.serverpod.space/
-- Deployment: `e7d60b7e-0df8-4066-9f92-7650fedfad87`
+- Deployment: `0c0df50a-ebe2-4f0d-91ff-0ee6bdeda65e`
 - Cloud build and rollout succeeded on December 20, 2026. Starter trial ends January 19, 2027.
-- Public smoke checks passed: Web HTTP 200, runtime configuration points to the HTTPS Cloud API, published JavaScript SHA-256 matches the built release, and `access.status` successfully reads PostgreSQL. A browser visual check was unavailable in this session; real AI and camera/voice checks remain pending.
+- Public smoke checks passed: Web HTTP 200, runtime configuration points to the HTTPS Cloud API, published JavaScript SHA-256 matches the built release, and `access.status` successfully reads PostgreSQL. The production browser restored the signed-in account and opened the live scanner. Authenticated scan resolution/confirmation, real AI and physical-phone camera/voice checks remain pending.
 - `axiom_server/scloud.yaml` links this checkout to the project and pins Dart 3.14.3. Cloud has `SERVERPOD_MAX_REQUEST_SIZE=10485760`.
 - Users can save their own Gemini key in AXIOM Settings while signed in. `geminiApiKey` in Cloud passwords is an optional shared fallback, separate from private saved account keys.
 
@@ -65,10 +69,10 @@ App Studio's Publish button is the normal update path. This first Cloud deployme
 
 ## Technical release checks
 
-- Flutter analyzer: clean.
+- Flutter analyzer: no errors; five existing style notices remain.
 - Serverpod analyzer: clean.
-- Flutter tests: **158 passed**.
-- Serverpod tests: **19 passed**, including PostgreSQL persistence, private credential ownership and refused unsigned-in access.
+- Flutter tests: **169 passed**.
+- Serverpod tests: **45 passed**, including scan resolution, request idempotency, lot/date rules, owner-only confirmation and private provider credentials.
 - Flutter web release build: succeeded and staged in `axiom_server/web/app`. The served `main.dart.js` SHA-256 matches the staged release. The local Web page and generated API configuration returned HTTP 200 after the Serverpod hot restart; recent server and Flutter logs showed no errors.
 - The server's 10 MiB request limit accommodates the existing 7 MiB photo payload limit plus base64/JSON overhead. If Cloud environment settings override `SERVERPOD_MAX_REQUEST_SIZE`, retain a sufficient limit there too.
 - The optional Docker build now uses Dart **3.14.4**, consistent with the lockfile's minimum Dart 3.14 requirement. A Docker image build was not run locally.
