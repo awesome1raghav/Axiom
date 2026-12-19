@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="AXIOM is a spatial inspection preview for exploring physical objects, their parts, and the evidence behind them.">
+  <meta name="theme-color" content="#F2F0EB">
+  <title>AXIOM — Spatial inspection preview</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23101010'/%3E%3Crect x='4' y='4' width='16' height='16' fill='none' stroke='%23F2F0EB' stroke-width='1.4'/%3E%3Crect x='8.6' y='8.6' width='6.8' height='6.8' transform='rotate(45 12 12)' fill='%23F2F0EB'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="sculpture/stage.css">
+
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
+  </script>
+  <link rel="modulepreload" href="https://unpkg.com/three@0.169.0/build/three.module.js" crossorigin>
+  <script type="module" src="sculpture/adapter.js"></script>
+
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+    /* The stage is the page surface; Flutter paints its interface above it. */
+    flutter-view, flt-glass-pane { background: transparent !important; }
+  </style>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+# AXIOM — Serverpod Cloud demo release
+
+## Published deployment
+
+- Project: **axiomla**
+- Web: https://axiomla.serverpod.space/
+- API: https://axiomla.api.serverpod.space/
+- Deployment: `661b50e3-79d7-4f81-a9f0-d839759c704c`
+- Cloud build and rollout succeeded on December 20, 2026. Starter trial ends January 19, 2027.
+- Public smoke checks passed: Web HTTP 200, runtime configuration points to the HTTPS Cloud API, published JavaScript SHA-256 matches the built release, and `access.status` successfully reads PostgreSQL. A browser visual check was unavailable in this session; real AI and camera/voice checks remain pending.
+- `axiom_server/scloud.yaml` links this checkout to the project and pins Dart 3.14.3. Cloud has `SERVERPOD_MAX_REQUEST_SIZE=10485760`.
+- **`geminiApiKey` was absent from Cloud at deployment.** Add it in the project's Cloud passwords settings and restart the deployed server before testing shared AI answers or spoken guidance.
+
+Open the **`axiom` workspace** in Serverpod App Studio. Publish from that workspace, not the parent static HTML project.
+
+## Publish
+
+1. In App Studio, choose **Publish to Cloud**.
+2. Complete Cloud sign-in and select/create the AXIOM project with PostgreSQL enabled.
+3. Keep the Flutter web build and generated database migrations enabled.
+4. In the Cloud project's passwords/secrets settings, configure **`geminiApiKey`** for spoken guidance. A local development password is not automatically a Cloud password. Never put the key in Flutter assets or source control.
+5. Open the published **Web** address and sign in before using the server-configured AI service. The public landing page and local barcode labels do not require that shared AI key.
+
+App Studio's Publish button is the normal update path. This first Cloud deployment was performed through the local deployment tool at the user's explicit request after the Cloud project was created.
+
+## First checks on the published app
+
+- Confirm `/assets/assets/config.json` contains the published HTTPS API address, not localhost or an example hostname. The server generates this route from its API configuration.
+- Open **Try AXIOM → Live guidance**, or `/#/scan/live`.
+- Grant camera and microphone access in a supported browser. Camera guidance observes a **second device**; desktop Screen guidance uses the browser's explicit sharing picker.
+- Verify barcode labels move in both axes and continue without spoken guidance.
+- Start voice, set **open WhatsApp**, and point at the second phone. Open YouTube, then WhatsApp. Confirm correction and completion using real observations. This real-model/device demonstration remains a release verification task, not something mocked tests prove.
+- Pause, resume, mute, stop, deny permission and disconnect/reconnect. Check that stopped or stale media cannot continue a goal.
+- Take a photograph and ask about a visible feature in Chat. Confirm a valid provider reply; a refused-key test does not prove image understanding.
+- For saved inspections, create an account and check reopening. Photographs are still temporary in-memory images; only capture metadata is persisted by the current implementation.
+
+## Technical release checks
+
+- Flutter analyzer: clean.
+- Serverpod analyzer: clean.
+- Flutter tests: **146 passed**.
+- Serverpod tests: **16 passed**, including PostgreSQL persistence and signed-out access to shared Live credentials.
+- Flutter web release build: succeeded and staged in `axiom_server/web/app`. The served `main.dart.js` SHA-256 matches the staged release. The local Web page and generated API configuration returned HTTP 200 after the Serverpod hot restart; recent server and Flutter logs showed no errors.
+- The server's 10 MiB request limit accommodates the existing 7 MiB photo payload limit plus base64/JSON overhead. If Cloud environment settings override `SERVERPOD_MAX_REQUEST_SIZE`, retain a sufficient limit there too.
+- The optional Docker build now uses Dart **3.14.4**, consistent with the lockfile's minimum Dart 3.14 requirement. A Docker image build was not run locally.
+- The Docker context excludes local passwords, environment files, database runtime files and App Studio metadata.
+- No database schema changes were made in this release, so no new migration is required.
+
+## Scope and remaining verification
+
+This is a **demo release**, not completion of every capability in the master prompt.
+
+| Capability | Current scope |
+|---|---|
+| Live coaching | Implemented controller and Live transport; race, stale-result and incorrect-completion regressions covered by automated tests. Real Google/device demonstration pending. |
+| Camera / labels | Existing capture and barcode tracking preserved; physical hardware verification remains required. |
+| Answers | Existing typed text/photo endpoints; photo-load errors now produce a visible failed answer. Real valid-key photo response pending. |
+| Voice | Existing microphone/playback and Live session code; Stop/Start races and pause behavior hardened. |
+| Library | Sample catalog; user-authored catalog workflow remains unimplemented. |
+| Saved sessions | Account-owned PostgreSQL metadata. Durable photo uploads remain unimplemented. |
+| Recognition | Barcode parsing and configured visual-search candidates; no general equipment recognizer or printed-date OCR. |
+| 3D inspection | No component-model viewer yet; the landing sculpture is separate. |
+| Measurements | Not implemented. |
+| Cloud sync | Account-backed metadata after deployment; no durable photo sync or offline outbox. |
+| Collaboration | Not implemented. |
+
+Same-device Android screen guidance is still an unsupported stub. Native camera-to-model sampling also needs physical-device verification. Do not advertise verified Android assembly guidance from the web build alone.
+
+The valid Gemini key, real hardware checks, Cloud account selection and final published URL must be supplied/verified in the deployment environment. Automated model observations and audio in tests are simulations, not live-provider evidence.

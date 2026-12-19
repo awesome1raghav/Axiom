@@ -1,0 +1,15 @@
+class: InspectionContent
+fields:
+  title: String
+  referenceId: String?
+  revisionStatus: String
+  match: InspectionMatch?
+  captures: List<InspectionCapture>
+  selectedComponentId: String?
+  conversation: List<InspectionTurn>
+  evidence: List<InspectionEvidence>
+  measurements: List<InspectionMeasurement>
+  activeGuideId: String?
+  guideStepIndex: int?
+  isReferenceOnly: bool
+  isSample: bool

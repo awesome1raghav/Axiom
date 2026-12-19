@@ -1,0 +1,12 @@
+.git
+**/.dart_tool
+**/.serverpod
+**/.scloud
+**/.appstudio
+**/.local
+**/build
+**/config/passwords.yaml
+**/config/firebase_service_account_key.json
+**/.env
+**/.env.*
+**/*.log

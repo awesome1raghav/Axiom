@@ -1,0 +1,8 @@
+class: CatalogStep
+fields:
+  id: String
+  instruction: String
+  prerequisite: String?
+  componentId: String?
+  checkpoint: String?
+  limitation: String?

@@ -1,0 +1,8 @@
+class: InspectionMatch
+fields:
+  referenceId: String
+  basis: String
+  confidence: double?
+  observedEvidenceIds: List<String>
+  revisionStatus: String
+  limitations: String?

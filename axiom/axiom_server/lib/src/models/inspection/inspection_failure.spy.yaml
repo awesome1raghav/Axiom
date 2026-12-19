@@ -1,0 +1,3 @@
+exception: InspectionFailure
+fields:
+  code: String

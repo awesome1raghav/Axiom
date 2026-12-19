@@ -1,0 +1,35 @@
+/* AXIOM stage layer. Styles ONLY what lives inside the Flutter platform view:
+   the WebGL canvas and the projected connector overlay. The page surface, the
+   dark cross-fade and the grain are painted by Flutter, so the stage stays
+   transparent and never covers the application UI. */
+
+:root { --paper: #F2F0EB; --accent: #315D87; }
+html.ax-dark { --paper: #0B0D10; --accent: #7FA8D2; }
+
+.ax-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.stage__canvas {
+  position: absolute; inset: 0;
+  z-index: 4;
+  display: block;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity .45s cubic-bezier(.22,.61,.36,1);
+}
+.ax-stage.is-live .stage__canvas { opacity: 1; }
+
+.connections { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
+.connections__path { fill: none; stroke: var(--accent); stroke-width: 1.1; stroke-opacity: .55; opacity: 0; }
+.connections__dot { fill: var(--paper); stroke: var(--accent); stroke-width: 1; opacity: 0; }
+.connections__label {
+  fill: var(--accent);
+  font: 500 10px "Inter", system-ui, sans-serif;
+  letter-spacing: .08em;
+  opacity: 0;
+}

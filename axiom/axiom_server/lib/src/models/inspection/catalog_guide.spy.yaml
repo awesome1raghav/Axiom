@@ -1,0 +1,11 @@
+class: CatalogGuide
+fields:
+  id: String
+  referenceId: String
+  title: String
+  steps: List<CatalogStep>
+  summary: String?
+  sourceIds: List<String>?
+  prerequisites: List<String>?
+  isApproved: bool
+  isSample: bool

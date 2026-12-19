@@ -1,0 +1,11 @@
+class: InspectionMeasurement
+fields:
+  measurementId: String
+  quantity: String
+  value: double
+  unit: String
+  origin: String
+  recordedAt: DateTime
+  componentId: String?
+  conditions: String?
+  instrumentName: String?

@@ -1,0 +1,15 @@
+.local/
+__pycache__/
+.playwright-cli/
+axiom/.appstudio/
+axiom/.config/
+tools/check-inbox.py
+**/.env
+**/.env.*
+**/key.properties
+**/*.jks
+**/*.keystore
+axiom/frontend/build/
+axiom/frontend/.dart_tool/
+axiom/backend/.dart_tool/
+axiom/backend/server.log

@@ -1,0 +1,40 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+access:
+  - status:
+  - request:
+assist:
+  - check:
+  - answer:
+  - answerAboutPhoto:
+  - liveToken:
+  - searchPhoto:
+referenceCatalog:
+  - read:
+inspection:
+  - list:
+  - read:
+  - create:
+  - save:
+  - delete:
+  - referenceAnswer:
+motion:
+  - start:
+  - finish:
+scoreboard:
+  - top:
+greeting:
+  - hello:

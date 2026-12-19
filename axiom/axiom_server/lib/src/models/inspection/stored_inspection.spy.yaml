@@ -1,0 +1,16 @@
+class: StoredInspection
+serverOnly: true
+table: axiom_inspection
+fields:
+  owner: String
+  sessionKey: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  version: int
+  contentJson: String
+indexes:
+  axiom_inspection_key:
+    fields: sessionKey
+    unique: true
+  axiom_inspection_owner_updated:
+    fields: owner, updatedAt

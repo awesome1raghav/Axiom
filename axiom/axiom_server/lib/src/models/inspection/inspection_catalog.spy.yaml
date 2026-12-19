@@ -1,0 +1,6 @@
+class: InspectionCatalog
+fields:
+  references: List<CatalogReference>
+  components: List<CatalogComponent>
+  sources: List<CatalogSource>
+  guides: List<CatalogGuide>

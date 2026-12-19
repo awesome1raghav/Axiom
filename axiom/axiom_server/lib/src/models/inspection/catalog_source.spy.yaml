@@ -1,0 +1,10 @@
+class: CatalogSource
+fields:
+  id: String
+  title: String
+  status: String
+  url: String?
+  assetPath: String?
+  revision: String?
+  license: String?
+  isSample: bool

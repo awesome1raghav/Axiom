@@ -1,0 +1,6 @@
+class: InspectionAnswer
+fields:
+  text: String
+  componentId: String
+  sourceIds: List<String>
+  isSample: bool

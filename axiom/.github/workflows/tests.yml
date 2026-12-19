@@ -1,0 +1,38 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: axiom_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 8090:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d axiom_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SERVERPOD_PASSWORD_database: ci-loopback-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+      - run: flutter pub get
+      - name: Run PostgreSQL integration tests
+        working-directory: axiom_server
+        run: dart test
+      - name: Run Flutter widget tests
+        working-directory: axiom_flutter
+        run: flutter test --no-pub

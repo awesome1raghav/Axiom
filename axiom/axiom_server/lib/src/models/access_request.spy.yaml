@@ -1,0 +1,9 @@
+class: AccessRequest
+table: axiom_access_request
+fields:
+  email: String
+  createdAt: DateTime
+indexes:
+  axiom_access_request_email:
+    fields: email
+    unique: true

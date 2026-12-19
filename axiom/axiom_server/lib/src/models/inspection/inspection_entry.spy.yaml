@@ -1,0 +1,7 @@
+class: InspectionEntry
+fields:
+  sessionKey: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  version: int
+  content: InspectionContent

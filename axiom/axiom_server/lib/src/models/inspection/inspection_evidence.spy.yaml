@@ -1,0 +1,11 @@
+class: InspectionEvidence
+fields:
+  evidenceId: String
+  kind: String
+  summary: String
+  createdAt: DateTime
+  sourceId: String?
+  captureId: String?
+  componentId: String?
+  limitations: String?
+  isSample: bool

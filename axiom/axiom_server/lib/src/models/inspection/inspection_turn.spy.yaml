@@ -1,0 +1,10 @@
+class: InspectionTurn
+fields:
+  turnId: String
+  role: String
+  text: String
+  status: String
+  createdAt: DateTime
+  componentId: String?
+  evidenceIds: List<String>
+  isSample: bool

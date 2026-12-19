@@ -1,0 +1,5 @@
+class: MotionStanding
+fields:
+  runId: int
+  points: int
+  completedAt: DateTime

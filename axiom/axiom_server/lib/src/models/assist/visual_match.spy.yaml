@@ -1,0 +1,5 @@
+class: VisualMatch
+fields:
+  title: String
+  url: String
+  source: String

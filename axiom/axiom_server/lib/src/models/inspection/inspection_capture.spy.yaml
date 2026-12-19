@@ -1,0 +1,8 @@
+class: InspectionCapture
+fields:
+  captureId: String
+  origin: String
+  capturedAt: DateTime
+  sampleAsset: String?
+  redactionState: String
+  note: String?

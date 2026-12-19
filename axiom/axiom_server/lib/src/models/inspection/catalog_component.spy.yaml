@@ -1,0 +1,9 @@
+class: CatalogComponent
+fields:
+  id: String
+  referenceId: String
+  name: String
+  description: String?
+  modelNodeName: String?
+  relations: List<CatalogRelation>?
+  sourceIds: List<String>?

@@ -1,0 +1,16 @@
+class: CatalogReference
+fields:
+  id: String
+  name: String
+  availability: String
+  summary: String
+  category: String
+  manufacturer: String?
+  model: String?
+  revision: String?
+  previewAsset: String?
+  modelAsset: String?
+  componentIds: List<String>?
+  sourceIds: List<String>?
+  guideIds: List<String>?
+  isSample: bool

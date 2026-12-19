@@ -1,0 +1,4 @@
+class: CatalogRelation
+fields:
+  kind: String
+  componentId: String

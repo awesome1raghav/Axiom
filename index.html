@@ -10,11 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preload" as="image" href="assets/img/continuum-wide.webp" media="(min-width: 901px)">
-  <link rel="preload" as="image" href="assets/img/continuum-compact.webp" media="(max-width: 900px)">
+  <link rel="preload" as="image" href="assets/img/continuum-composed-wide.webp" media="(min-width: 901px)">
+  <link rel="preload" as="image" href="assets/img/continuum-composed-compact.webp" media="(max-width: 900px)">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=13">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=25">
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
   </script>
@@ -23,14 +22,15 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Stage: backdrop, dark veil, static fallback, live canvas -->
+  <!-- Stage: backdrop, dark veil, live canvas and projected connections -->
   <div class="stage" aria-hidden="true">
     <div class="stage__veil"></div>
-    <picture class="stage__fallback">
-      <source media="(max-width: 900px)" srcset="assets/img/continuum-compact.webp">
-      <img src="assets/img/continuum-wide.webp" alt="" decoding="async">
-    </picture>
     <canvas class="stage__canvas" id="scene"></canvas>
+    <svg class="connections" aria-hidden="true" width="100%" height="100%">
+      <path class="connections__path"/><path class="connections__path"/><path class="connections__path"/>
+      <circle class="connections__dot" r="3"/><circle class="connections__dot" r="3"/><circle class="connections__dot" r="3"/>
+      <text class="connections__label">01</text><text class="connections__label">02</text><text class="connections__label">03</text>
+    </svg>
   </div>
 
   <header class="site-header" id="top">
@@ -67,7 +67,12 @@
           </h1>
         </div>
 
-        <div class="slot hero__slot" data-slot aria-hidden="true"></div>
+        <div class="slot hero__slot" data-slot aria-hidden="true">
+          <picture class="slot__fallback">
+            <source media="(max-width: 900px)" srcset="assets/img/continuum-composed-compact.webp">
+            <img src="assets/img/continuum-composed-wide.webp" alt="" decoding="async" fetchpriority="high">
+          </picture>
+        </div>
 
         <div class="hero__meta">
           <p class="lede">Intelligence built for enterprise.</p>
@@ -106,15 +111,20 @@
     <!-- 02 · Connected systems -->
     <section class="section systems" id="systems" aria-labelledby="systems-title">
       <div class="wrap systems__wrap">
-        <div class="slot systems__slot" data-slot aria-hidden="true"></div>
+        <div class="slot systems__slot" data-slot aria-hidden="true">
+          <picture class="slot__fallback">
+            <source media="(max-width: 900px)" srcset="assets/img/continuum-open-compact.webp">
+            <img src="assets/img/continuum-open-wide.webp" alt="" decoding="async" loading="lazy">
+          </picture>
+        </div>
         <div class="systems__copy panel">
           <p class="label reveal"><span class="label__num">02</span>Systems</p>
           <h2 class="display display--lg reveal" id="systems-title" style="--d:.06s">Your estate,<br>resolved.</h2>
           <p class="lede reveal" style="--d:.14s">Hundreds of systems. One behaviour.</p>
           <ol class="strata reveal" style="--d:.22s" aria-label="System layers">
-            <li><span>Record</span><i></i><span>Ledgers, stores, archives</span></li>
-            <li><span>Motion</span><i></i><span>Queues, events, workflows</span></li>
-            <li><span>Decision</span><i></i><span>People and models, in context</span></li>
+            <li><span><small class="strata__num">01</small>Record</span><i></i><span>Ledgers, stores, archives</span></li>
+            <li><span><small class="strata__num">02</small>Motion</span><i></i><span>Queues, events, workflows</span></li>
+            <li><span><small class="strata__num">03</small>Decision</span><i></i><span>People and models, in context</span></li>
           </ol>
         </div>
         <p class="micro systems__fig" aria-hidden="true">Fig. 02 — Three channels, one form</p>
@@ -124,43 +134,48 @@
     <!-- 03 · Capabilities -->
     <section class="section caps" id="capabilities" aria-labelledby="caps-title">
       <div class="wrap caps__wrap">
-        <div class="slot caps__slot" data-slot aria-hidden="true"></div>
+        <div class="slot caps__slot" data-slot aria-hidden="true">
+          <picture class="slot__fallback">
+            <source media="(max-width: 900px)" srcset="assets/img/continuum-unify-compact.webp">
+            <img src="assets/img/continuum-unify-wide.webp" alt="" decoding="async" loading="lazy">
+          </picture>
+        </div>
         <div class="caps__copy panel">
           <p class="label reveal"><span class="label__num">03</span>Capabilities</p>
           <h2 class="display display--lg reveal" id="caps-title" style="--d:.06s">Order,<br>by design.</h2>
 
           <ul class="ledger reveal" style="--d:.16s">
             <li class="ledger__item">
-              <button class="ledger__btn" type="button" aria-expanded="false" aria-controls="cap-unify" data-cap="0">
+              <button class="ledger__btn" type="button" aria-expanded="true" aria-controls="cap-unify" data-cap="0">
                 <span class="ledger__num">01</span>
                 <span class="ledger__name">Unify</span>
                 <span class="ledger__hint">Every system, one substrate.</span>
                 <span class="ledger__sign" aria-hidden="true"></span>
               </button>
               <div class="ledger__body" id="cap-unify" role="region" aria-label="Unify">
-                <p>Databases, queues and legacy estates become a single addressable surface — without migration.</p>
+                <div class="ledger__clip"><p>Databases, queues and legacy estates become a single addressable surface — without migration.</p></div>
               </div>
             </li>
             <li class="ledger__item">
-              <button class="ledger__btn" type="button" aria-expanded="false" aria-controls="cap-reason" data-cap="1">
+              <button class="ledger__btn" type="button" aria-expanded="true" aria-controls="cap-reason" data-cap="1">
                 <span class="ledger__num">02</span>
                 <span class="ledger__name">Reason</span>
                 <span class="ledger__hint">Models that hold your context.</span>
                 <span class="ledger__sign" aria-hidden="true"></span>
               </button>
               <div class="ledger__body" id="cap-reason" role="region" aria-label="Reason">
-                <p>Intelligence that operates on live state, not last quarter's export.</p>
+                <div class="ledger__clip"><p>Intelligence that operates on live state, not last quarter's export.</p></div>
               </div>
             </li>
             <li class="ledger__item">
-              <button class="ledger__btn" type="button" aria-expanded="false" aria-controls="cap-govern" data-cap="2">
+              <button class="ledger__btn" type="button" aria-expanded="true" aria-controls="cap-govern" data-cap="2">
                 <span class="ledger__num">03</span>
                 <span class="ledger__name">Govern</span>
                 <span class="ledger__hint">Control that survives audit.</span>
                 <span class="ledger__sign" aria-hidden="true"></span>
               </button>
               <div class="ledger__body" id="cap-govern" role="region" aria-label="Govern">
-                <p>Every action attributable, reversible and recorded at the substrate.</p>
+                <div class="ledger__clip"><p>Every action attributable, reversible and recorded at the substrate.</p></div>
               </div>
             </li>
           </ul>
@@ -173,16 +188,21 @@
     <section class="section begin" id="begin" aria-labelledby="begin-title">
       <div class="wrap begin__wrap">
         <p class="label reveal"><span class="label__num">04</span>Begin</p>
-        <div class="slot begin__slot" data-slot aria-hidden="true"></div>
+        <div class="slot begin__slot" data-slot aria-hidden="true">
+          <picture class="slot__fallback">
+            <source media="(max-width: 900px)" srcset="assets/img/continuum-resolved-compact.webp">
+            <img src="assets/img/continuum-resolved-wide.webp" alt="" decoding="async" loading="lazy">
+          </picture>
+        </div>
         <div class="begin__row">
           <h2 class="display display--xxl reveal" id="begin-title" style="--d:.06s">Begin.</h2>
           <div class="begin__side reveal" style="--d:.16s">
             <p class="lede">We start with one system.</p>
             <form class="access" id="access-form" novalidate>
-              <label class="u-sr" for="email">Work email</label>
-              <input class="access__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Work email" required>
-              <button class="btn btn--solid access__submit" type="submit">Request access <span class="btn__arrow" aria-hidden="true"></span></button>
-              <p class="access__note" id="access-note" role="status" aria-live="polite"></p>
+              <label class="access__label" for="email">Work email</label>
+              <input class="access__input" id="email" aria-describedby="access-note" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
+              <button class="btn btn--solid access__submit" type="submit" disabled>Request access <span class="btn__arrow" aria-hidden="true"></span></button>
+              <p class="access__note" id="access-note" role="status" aria-live="polite">Connect an access endpoint to enable requests.</p>
             </form>
           </div>
         </div>
@@ -205,6 +225,6 @@
     </section>
   </main>
 
-  <script type="module" src="assets/js/main.js?v=10"></script>
+  <script type="module" src="assets/js/main.js?v=25"></script>
 </body>
 </html>

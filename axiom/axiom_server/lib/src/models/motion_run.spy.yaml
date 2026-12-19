@@ -1,0 +1,13 @@
+class: MotionRun
+table: axiom_motion_run
+fields:
+  owner: String
+  targets: List<int>
+  startedAt: DateTime
+  completedAt: DateTime?
+  points: int?
+indexes:
+  axiom_motion_run_rank:
+    fields: points, completedAt
+  axiom_motion_run_owner:
+    fields: owner, startedAt

@@ -1,0 +1,6 @@
+class: MotionChallenge
+fields:
+  runId: int
+  targets: List<int>
+  sampleIntervalMs: int
+  samplesPerTarget: int

@@ -1,0 +1,15 @@
+# Optional alternative to a locally installed PostgreSQL service.
+services:
+  postgres:
+    image: postgres:17
+    ports:
+      - "127.0.0.1:8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: axiom
+      POSTGRES_PASSWORD: "${SERVERPOD_PASSWORD_database:?Set a local database password}"
+    volumes:
+      - axiom_data:/var/lib/postgresql/data
+
+volumes:
+  axiom_data:
