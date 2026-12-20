@@ -21,6 +21,7 @@ class SpatialModelController extends ChangeNotifier {
     required this.components,
     required this.loadAsset,
     this.onTap,
+    this.generated = false,
   }) {
     if (!host.supported) {
       phase = ModelPhase.unsupported;
@@ -31,6 +32,7 @@ class SpatialModelController extends ChangeNotifier {
   }
 
   final ModelViewerHost host;
+  final bool generated;
   final String modelAsset;
   final List<ComponentRef> components;
   final Future<ByteData> Function(String asset) loadAsset;
@@ -80,13 +82,15 @@ class SpatialModelController extends ChangeNotifier {
         _nodes = {...(msg['parts'] as List? ?? const []).whereType<String>()};
         modelVersion = msg['modelVersion'] as String?;
         missing = components.where((c) => !inModel(c)).toList();
-        phase = _nodes.isEmpty ? ModelPhase.failed : ModelPhase.ready;
-        message = _nodes.isEmpty
-            ? 'The model file contains no named parts.'
-            : null;
+        final valid = generated
+            ? (msg['meshCount'] as int? ?? 0) > 0
+            : _nodes.isNotEmpty;
+        phase = valid ? ModelPhase.ready : ModelPhase.failed;
+        message = !valid ? 'The model file contains no named parts.' : null;
         _sync();
         _notify();
       case 'tap':
+        if (generated) return;
         final node = msg['id'] as String?;
         final hit = node == null
             ? null
@@ -108,6 +112,7 @@ class SpatialModelController extends ChangeNotifier {
       final bytes = await loadAsset(modelAsset);
       host.send({
         'type': 'load',
+        'generated': generated,
         'glb': base64Encode(
           bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
         ),
@@ -128,6 +133,7 @@ class SpatialModelController extends ChangeNotifier {
   }
 
   void setExploded(bool on) {
+    if (generated) return;
     exploded = on;
     host.send({'type': 'explode', 'on': on});
     _notify();
@@ -136,7 +142,7 @@ class SpatialModelController extends ChangeNotifier {
   void resetView() => host.send({'type': 'reset'});
 
   void _sync() {
-    if (phase != ModelPhase.ready) return;
+    if (phase != ModelPhase.ready || generated) return;
     final part = components.where((c) => c.id == selectedId).firstOrNull;
     host.send({
       'type': 'select',

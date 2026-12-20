@@ -21,6 +21,7 @@ import 'ask_composer.dart';
 import 'dictation_sheet.dart';
 import 'session_voice_bar.dart';
 import 'spatial_model_panel.dart';
+import 'generated_model_panel.dart';
 import 'workspace_sheets.dart';
 
 /// F05 — the object workspace.
@@ -668,16 +669,8 @@ class _SpatialView extends StatelessWidget {
 
     if (loading) return const LoadingState(label: 'Reading the reference');
 
-    if (!session.isIdentified) {
-      return EmptyState(
-        glyph: AxiomGlyph.cube,
-        title: session.approvedWebReference != null
-            ? 'Web reference has no 3D model'
-            : 'No reference chosen',
-        body:
-            'Documented parts and models require a catalogue reference. '
-            'so there is nothing to explore in three dimensions.',
-      );
+    if (!session.isIdentified || !hasModel || modelAsset == null) {
+      return GeneratedModelPanel(session: session);
     }
 
     return ListView(

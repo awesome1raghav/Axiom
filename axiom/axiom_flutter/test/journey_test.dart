@@ -162,7 +162,7 @@ void main() {
     // 3D has nothing to show, and says why rather than faking a viewer.
     await tester.tap(find.text('3D'));
     await settle(tester);
-    expect(find.text('No reference chosen'), findsOneWidget);
+    expect(find.text('AI-generated approximation'), findsOneWidget);
   });
 
   testWidgets('share states exactly what cannot leave the device', (

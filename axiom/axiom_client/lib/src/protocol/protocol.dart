@@ -50,6 +50,8 @@ import 'motion_challenge.dart' as _ijagob8n;
 import 'motion_rejected.dart' as _i2dfe1yp;
 import 'motion_run.dart' as _iijshpzi;
 import 'motion_standing.dart' as _ifw3khwt;
+import 'reconstruction/reconstruction_failure.dart' as _isor8b8y;
+import 'reconstruction/reconstruction_job.dart' as _izqa0ebx;
 import 'scan/equipment_record.dart' as _iapimher;
 import 'scan/product_lot.dart' as _i0hf1cok;
 import 'scan/scan_evidence.dart' as _io2s7vu4;
@@ -90,6 +92,8 @@ export 'motion_challenge.dart';
 export 'motion_rejected.dart';
 export 'motion_run.dart';
 export 'motion_standing.dart';
+export 'reconstruction/reconstruction_failure.dart';
+export 'reconstruction/reconstruction_job.dart';
 export 'scan/equipment_record.dart';
 export 'scan/product_lot.dart';
 export 'scan/scan_evidence.dart';
@@ -145,6 +149,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i2dfe1yp.MotionRejected>,
           _isc.getType<_iijshpzi.MotionRun>,
           _isc.getType<_ifw3khwt.MotionStanding>,
+          _isc.getType<_isor8b8y.ReconstructionFailure>,
+          _isc.getType<_izqa0ebx.ReconstructionJob>,
           _isc.getType<_iapimher.EquipmentRecord>,
           _isc.getType<_i0hf1cok.ProductLot>,
           _isc.getType<_io2s7vu4.ScanEvidence>,
@@ -185,6 +191,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i2dfe1yp.MotionRejected?>,
           _isc.getType<_iijshpzi.MotionRun?>,
           _isc.getType<_ifw3khwt.MotionStanding?>,
+          _isc.getType<_isor8b8y.ReconstructionFailure?>,
+          _isc.getType<_izqa0ebx.ReconstructionJob?>,
           _isc.getType<_iapimher.EquipmentRecord?>,
           _isc.getType<_i0hf1cok.ProductLot?>,
           _isc.getType<_io2s7vu4.ScanEvidence?>,
@@ -255,6 +263,8 @@ class Protocol extends _isc.SerializationManager
           'MotionRejected',
           'MotionRun',
           'MotionStanding',
+          'ReconstructionFailure',
+          'ReconstructionJob',
           'EquipmentRecord',
           'ProductLot',
           'ScanEvidence',
@@ -371,6 +381,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _ifw3khwt.MotionStanding) {
       return _ifw3khwt.MotionStanding.fromJson(data) as T;
+    }
+    if (t == _isor8b8y.ReconstructionFailure) {
+      return _isor8b8y.ReconstructionFailure.fromJson(data) as T;
+    }
+    if (t == _izqa0ebx.ReconstructionJob) {
+      return _izqa0ebx.ReconstructionJob.fromJson(data) as T;
     }
     if (t == _iapimher.EquipmentRecord) {
       return _iapimher.EquipmentRecord.fromJson(data) as T;
@@ -514,6 +530,16 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_ifw3khwt.MotionStanding?>()) {
       return (data != null ? _ifw3khwt.MotionStanding.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_isor8b8y.ReconstructionFailure?>()) {
+      return (data != null
+              ? _isor8b8y.ReconstructionFailure.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_izqa0ebx.ReconstructionJob?>()) {
+      return (data != null ? _izqa0ebx.ReconstructionJob.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_iapimher.EquipmentRecord?>()) {
@@ -750,6 +776,8 @@ class Protocol extends _isc.SerializationManager
       _i2dfe1yp.MotionRejected => 'MotionRejected',
       _iijshpzi.MotionRun => 'MotionRun',
       _ifw3khwt.MotionStanding => 'MotionStanding',
+      _isor8b8y.ReconstructionFailure => 'ReconstructionFailure',
+      _izqa0ebx.ReconstructionJob => 'ReconstructionJob',
       _iapimher.EquipmentRecord => 'EquipmentRecord',
       _i0hf1cok.ProductLot => 'ProductLot',
       _io2s7vu4.ScanEvidence => 'ScanEvidence',
@@ -829,6 +857,10 @@ class Protocol extends _isc.SerializationManager
         return 'MotionRun';
       case _ifw3khwt.MotionStanding():
         return 'MotionStanding';
+      case _isor8b8y.ReconstructionFailure():
+        return 'ReconstructionFailure';
+      case _izqa0ebx.ReconstructionJob():
+        return 'ReconstructionJob';
       case _iapimher.EquipmentRecord():
         return 'EquipmentRecord';
       case _i0hf1cok.ProductLot():
@@ -955,6 +987,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'MotionStanding') {
       return deserialize<_ifw3khwt.MotionStanding>(data['data']);
+    }
+    if (dataClassName == 'ReconstructionFailure') {
+      return deserialize<_isor8b8y.ReconstructionFailure>(data['data']);
+    }
+    if (dataClassName == 'ReconstructionJob') {
+      return deserialize<_izqa0ebx.ReconstructionJob>(data['data']);
     }
     if (dataClassName == 'EquipmentRecord') {
       return deserialize<_iapimher.EquipmentRecord>(data['data']);

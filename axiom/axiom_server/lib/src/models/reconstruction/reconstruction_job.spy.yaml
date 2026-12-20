@@ -1,0 +1,20 @@
+### Private local photo-to-3D approximation. Never a verified reference model.
+class: ReconstructionJob
+table: axiom_reconstruction_job
+fields:
+  owner: String
+  sessionKey: String
+  requestId: String
+  workerId: String
+  inputDigest: String
+  createdAt: DateTime
+  status: String
+  message: String
+  modelPath: String?
+  triangles: int?
+indexes:
+  axiom_reconstruction_request:
+    fields: owner, requestId
+    unique: true
+  axiom_reconstruction_session:
+    fields: owner, sessionKey

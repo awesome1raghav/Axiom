@@ -46,6 +46,33 @@ final ta1 = AxiomFixtures.components
 Future<void> pump() => Future<void>.delayed(Duration.zero);
 
 void main() {
+  test(
+    'generated unnamed meshes render without catalogue part controls',
+    () async {
+      final host = FakeHost();
+      final model = SpatialModelController(
+        host: host,
+        modelAsset: 'generated',
+        components: const [],
+        loadAsset: (_) async => ByteData(24),
+        generated: true,
+        onTap: (_) => fail('Generated meshes must not select catalogue parts'),
+      );
+      addTearDown(model.dispose);
+      host.emit({'type': 'ready'});
+      await pump();
+      host.emit({'type': 'loaded', 'meshCount': 1, 'parts': []});
+      await pump();
+      expect(model.phase, ModelPhase.ready);
+      model.setExploded(true);
+      expect(model.exploded, isFalse);
+      host.emit({'type': 'tap', 'id': 'invented-part'});
+      await pump();
+      host.emit({'type': 'loaded', 'meshCount': 0, 'parts': []});
+      await pump();
+      expect(model.phase, ModelPhase.failed);
+    },
+  );
   test('every TA-1 model node is a catalogue part with an explode offset', () {
     final nodes = (glbJson()['nodes'] as List).cast<Map<String, Object?>>();
     final named = {

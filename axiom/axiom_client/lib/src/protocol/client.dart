@@ -27,6 +27,8 @@ import 'package:axiom_client/src/protocol/inspection/inspection_entry.dart'
     as _ijzi94vn;
 import 'package:axiom_client/src/protocol/motion_challenge.dart' as _iek02b69;
 import 'package:axiom_client/src/protocol/motion_standing.dart' as _iwyp36nw;
+import 'package:axiom_client/src/protocol/reconstruction/reconstruction_job.dart'
+    as _i98h0ksx;
 import 'package:axiom_client/src/protocol/scan/scan_resolution.dart'
     as _i8e486nk;
 import 'package:axiom_client/src/protocol/voice/lot_expiry_answer.dart'
@@ -773,6 +775,49 @@ class EndpointProviderConnection extends _isc.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointReconstruction extends _isc.EndpointRef {
+  EndpointReconstruction(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'reconstruction';
+
+  _ida.Future<_i98h0ksx.ReconstructionJob?> latest(String sessionKey) =>
+      caller.callServerEndpoint<_i98h0ksx.ReconstructionJob?>(
+        'reconstruction',
+        'latest',
+        {'sessionKey': sessionKey},
+      );
+
+  _ida.Future<_i98h0ksx.ReconstructionJob> start(
+    String sessionKey,
+    String requestId,
+    _idt.ByteData image,
+  ) => caller.callServerEndpoint<_i98h0ksx.ReconstructionJob>(
+    'reconstruction',
+    'start',
+    {
+      'sessionKey': sessionKey,
+      'requestId': requestId,
+      'image': image,
+    },
+  );
+
+  _ida.Future<_i98h0ksx.ReconstructionJob> status(int jobId) =>
+      caller.callServerEndpoint<_i98h0ksx.ReconstructionJob>(
+        'reconstruction',
+        'status',
+        {'jobId': jobId},
+      );
+
+  _ida.Future<_idt.ByteData> model(int jobId) =>
+      caller.callServerEndpoint<_idt.ByteData>(
+        'reconstruction',
+        'model',
+        {'jobId': jobId},
+      );
+}
+
 /// Resolves scanned codes against AXIOM's registry and keeps each scan as an
 /// observation owned by the account that sent it.
 ///
@@ -948,6 +993,10 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointProviderConnection providerConnection =
       EndpointProviderConnection(this);
 
+  late final EndpointReconstruction reconstruction = EndpointReconstruction(
+    this,
+  );
+
   late final EndpointScan scan = EndpointScan(this);
 
   late final EndpointWorkspaces workspaces = EndpointWorkspaces(this);
@@ -969,6 +1018,7 @@ class Client extends _isc.ServerpodClientShared {
     'scoreboard': scoreboard,
     'package': package,
     'providerConnection': providerConnection,
+    'reconstruction': reconstruction,
     'scan': scan,
     'workspaces': workspaces,
     'greeting': greeting,

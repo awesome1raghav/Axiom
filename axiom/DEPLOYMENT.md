@@ -1,5 +1,11 @@
 # AXIOM — Serverpod Cloud demo release
 
+## Current publication candidate
+
+The user authorized publishing the reviewed steps 2–4 and local TripoSR integration on December 20, 2026. Required additive migrations: `20261219231552487-workspace_packages` and `20261220003403238-local_reconstruction`. The release includes the sample catalogue GLB viewer and voice tools. Manual real-phone, OCR, real Gemini and signed-in reconstruction checks remain pending.
+
+TripoSR inference runs on the developer PC only. Production disables its loopback worker adapter, and the Cloud UI refuses generation uploads. Publishing this app does not create a GPU generation service. Private local files, model weights, Python environment, test credentials and worker token must never enter the source commit or deployment archive. No Cloud GPU provisioning is included in this release.
+
 ## Local review boundary
 
 Steps 2–4 are local only. The user deferred deployment until all implementation steps are ready. Do not publish or push as part of this review. The Cloud release recorded below remains unchanged. Local review passed 70 backend tests and a web release build; the latest app test totals are in HANDOFF.md. Real-provider and real-phone checks remain pending.

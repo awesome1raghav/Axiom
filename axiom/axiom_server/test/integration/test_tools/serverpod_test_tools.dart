@@ -30,6 +30,8 @@ import 'package:axiom_server/src/generated/inspection/inspection_entry.dart'
     as _igsuebqk;
 import 'package:axiom_server/src/generated/motion_challenge.dart' as _ipsyrzjc;
 import 'package:axiom_server/src/generated/motion_standing.dart' as _io7pfmtl;
+import 'package:axiom_server/src/generated/reconstruction/reconstruction_job.dart'
+    as _ign01spl;
 import 'package:axiom_server/src/generated/scan/scan_resolution.dart'
     as _idqk86dj;
 import 'package:axiom_server/src/generated/voice/lot_expiry_answer.dart'
@@ -203,6 +205,8 @@ class TestEndpoints {
 
   late final _ProviderConnectionEndpoint providerConnection;
 
+  late final _ReconstructionEndpoint reconstruction;
+
   late final _ScanEndpoint scan;
 
   late final _WorkspacesEndpoint workspaces;
@@ -258,6 +262,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     providerConnection = _ProviderConnectionEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    reconstruction = _ReconstructionEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1762,6 +1770,147 @@ class _ProviderConnectionEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ib6iz5oi.ProviderConnections>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _ReconstructionEndpoint {
+  _ReconstructionEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ign01spl.ReconstructionJob?> latest(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionKey,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reconstruction',
+            method: 'latest',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reconstruction',
+          methodName: 'latest',
+          parameters: _ist.testObjectToJson({'sessionKey': sessionKey}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ign01spl.ReconstructionJob?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ign01spl.ReconstructionJob> start(
+    _ist.TestSessionBuilder sessionBuilder,
+    String sessionKey,
+    String requestId,
+    _idt.ByteData image,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reconstruction',
+            method: 'start',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reconstruction',
+          methodName: 'start',
+          parameters: _ist.testObjectToJson({
+            'sessionKey': sessionKey,
+            'requestId': requestId,
+            'image': image,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ign01spl.ReconstructionJob>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ign01spl.ReconstructionJob> status(
+    _ist.TestSessionBuilder sessionBuilder,
+    int jobId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reconstruction',
+            method: 'status',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reconstruction',
+          methodName: 'status',
+          parameters: _ist.testObjectToJson({'jobId': jobId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ign01spl.ReconstructionJob>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_idt.ByteData> model(
+    _ist.TestSessionBuilder sessionBuilder,
+    int jobId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'reconstruction',
+            method: 'model',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'reconstruction',
+          methodName: 'model',
+          parameters: _ist.testObjectToJson({'jobId': jobId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_idt.ByteData>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

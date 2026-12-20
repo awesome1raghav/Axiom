@@ -53,6 +53,8 @@ import 'motion_challenge.dart' as _ijagob8n;
 import 'motion_rejected.dart' as _i2dfe1yp;
 import 'motion_run.dart' as _iijshpzi;
 import 'motion_standing.dart' as _ifw3khwt;
+import 'reconstruction/reconstruction_failure.dart' as _isor8b8y;
+import 'reconstruction/reconstruction_job.dart' as _izqa0ebx;
 import 'scan/equipment_record.dart' as _iapimher;
 import 'scan/product_lot.dart' as _i0hf1cok;
 import 'scan/scan_evidence.dart' as _io2s7vu4;
@@ -98,6 +100,8 @@ export 'motion_challenge.dart';
 export 'motion_rejected.dart';
 export 'motion_run.dart';
 export 'motion_standing.dart';
+export 'reconstruction/reconstruction_failure.dart';
+export 'reconstruction/reconstruction_job.dart';
 export 'scan/equipment_record.dart';
 export 'scan/product_lot.dart';
 export 'scan/scan_evidence.dart';
@@ -157,6 +161,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i2dfe1yp.MotionRejected>,
           _is.getType<_iijshpzi.MotionRun>,
           _is.getType<_ifw3khwt.MotionStanding>,
+          _is.getType<_isor8b8y.ReconstructionFailure>,
+          _is.getType<_izqa0ebx.ReconstructionJob>,
           _is.getType<_iapimher.EquipmentRecord>,
           _is.getType<_i0hf1cok.ProductLot>,
           _is.getType<_io2s7vu4.ScanEvidence>,
@@ -202,6 +208,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i2dfe1yp.MotionRejected?>,
           _is.getType<_iijshpzi.MotionRun?>,
           _is.getType<_ifw3khwt.MotionStanding?>,
+          _is.getType<_isor8b8y.ReconstructionFailure?>,
+          _is.getType<_izqa0ebx.ReconstructionJob?>,
           _is.getType<_iapimher.EquipmentRecord?>,
           _is.getType<_i0hf1cok.ProductLot?>,
           _is.getType<_io2s7vu4.ScanEvidence?>,
@@ -278,6 +286,8 @@ class Protocol extends _is.DatabaseSerializationManager
           'MotionRejected',
           'MotionRun',
           'MotionStanding',
+          'ReconstructionFailure',
+          'ReconstructionJob',
           'EquipmentRecord',
           'ProductLot',
           'ScanEvidence',
@@ -1027,6 +1037,119 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'axiom_reconstruction_job',
+      dartName: 'ReconstructionJob',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'owner',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'sessionKey',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'requestId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'workerId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'inputDigest',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'message',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'modelPath',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'triangles',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_reconstruction_request',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'owner',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'requestId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'axiom_reconstruction_session',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'owner',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'sessionKey',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'axiom_scan_observation',
       dartName: 'ScanObservation',
       schema: 'public',
@@ -1459,6 +1582,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ifw3khwt.MotionStanding) {
       return _ifw3khwt.MotionStanding.fromJson(data) as T;
     }
+    if (t == _isor8b8y.ReconstructionFailure) {
+      return _isor8b8y.ReconstructionFailure.fromJson(data) as T;
+    }
+    if (t == _izqa0ebx.ReconstructionJob) {
+      return _izqa0ebx.ReconstructionJob.fromJson(data) as T;
+    }
     if (t == _iapimher.EquipmentRecord) {
       return _iapimher.EquipmentRecord.fromJson(data) as T;
     }
@@ -1618,6 +1747,16 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_ifw3khwt.MotionStanding?>()) {
       return (data != null ? _ifw3khwt.MotionStanding.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_isor8b8y.ReconstructionFailure?>()) {
+      return (data != null
+              ? _isor8b8y.ReconstructionFailure.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_izqa0ebx.ReconstructionJob?>()) {
+      return (data != null ? _izqa0ebx.ReconstructionJob.fromJson(data) : null)
           as T;
     }
     if (t == _is.getType<_iapimher.EquipmentRecord?>()) {
@@ -1868,6 +2007,8 @@ class Protocol extends _is.DatabaseSerializationManager
       _i2dfe1yp.MotionRejected => 'MotionRejected',
       _iijshpzi.MotionRun => 'MotionRun',
       _ifw3khwt.MotionStanding => 'MotionStanding',
+      _isor8b8y.ReconstructionFailure => 'ReconstructionFailure',
+      _izqa0ebx.ReconstructionJob => 'ReconstructionJob',
       _iapimher.EquipmentRecord => 'EquipmentRecord',
       _i0hf1cok.ProductLot => 'ProductLot',
       _io2s7vu4.ScanEvidence => 'ScanEvidence',
@@ -1954,6 +2095,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'MotionRun';
       case _ifw3khwt.MotionStanding():
         return 'MotionStanding';
+      case _isor8b8y.ReconstructionFailure():
+        return 'ReconstructionFailure';
+      case _izqa0ebx.ReconstructionJob():
+        return 'ReconstructionJob';
       case _iapimher.EquipmentRecord():
         return 'EquipmentRecord';
       case _i0hf1cok.ProductLot():
@@ -2097,6 +2242,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'MotionStanding') {
       return deserialize<_ifw3khwt.MotionStanding>(data['data']);
     }
+    if (dataClassName == 'ReconstructionFailure') {
+      return deserialize<_isor8b8y.ReconstructionFailure>(data['data']);
+    }
+    if (dataClassName == 'ReconstructionJob') {
+      return deserialize<_izqa0ebx.ReconstructionJob>(data['data']);
+    }
     if (dataClassName == 'EquipmentRecord') {
       return deserialize<_iapimher.EquipmentRecord>(data['data']);
     }
@@ -2206,6 +2357,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return _ilatskfu.StoredInspection.t;
       case _iijshpzi.MotionRun:
         return _iijshpzi.MotionRun.t;
+      case _izqa0ebx.ReconstructionJob:
+        return _izqa0ebx.ReconstructionJob.t;
       case _iapimher.EquipmentRecord:
         return _iapimher.EquipmentRecord.t;
       case _i0hf1cok.ProductLot:

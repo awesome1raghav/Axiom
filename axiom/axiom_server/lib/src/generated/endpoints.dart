@@ -27,6 +27,7 @@ import '../endpoints/lots_endpoint.dart' as _i3sln5y5;
 import '../endpoints/motion_endpoint.dart' as _ingqaunp;
 import '../endpoints/package_endpoint.dart' as _i09orams;
 import '../endpoints/provider_connection_endpoint.dart' as _i4dab0g1;
+import '../endpoints/reconstruction_endpoint.dart' as _isdtdsar;
 import '../endpoints/scan_endpoint.dart' as _i5jlder5;
 import '../endpoints/workspaces_endpoint.dart' as _imss87eg;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
@@ -108,6 +109,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'providerConnection',
+          null,
+        ),
+      'reconstruction': _isdtdsar.ReconstructionEndpoint()
+        ..initialize(
+          server,
+          'reconstruction',
           null,
         ),
       'scan': _i5jlder5.ScanEndpoint()
@@ -1148,6 +1155,108 @@ class Endpoints extends _is.EndpointDispatch {
                       .select(
                         session,
                         params['provider'],
+                      ),
+        ),
+      },
+    );
+    connectors['reconstruction'] = _is.EndpointConnector(
+      name: 'reconstruction',
+      endpoint: endpoints['reconstruction']!,
+      methodConnectors: {
+        'latest': _is.MethodConnector(
+          name: 'latest',
+          params: {
+            'sessionKey': _is.ParameterDescription(
+              name: 'sessionKey',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['reconstruction']
+                          as _isdtdsar.ReconstructionEndpoint)
+                      .latest(
+                        session,
+                        params['sessionKey'],
+                      ),
+        ),
+        'start': _is.MethodConnector(
+          name: 'start',
+          params: {
+            'sessionKey': _is.ParameterDescription(
+              name: 'sessionKey',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'requestId': _is.ParameterDescription(
+              name: 'requestId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'image': _is.ParameterDescription(
+              name: 'image',
+              type: _is.getType<_idt.ByteData>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['reconstruction']
+                          as _isdtdsar.ReconstructionEndpoint)
+                      .start(
+                        session,
+                        params['sessionKey'],
+                        params['requestId'],
+                        params['image'],
+                      ),
+        ),
+        'status': _is.MethodConnector(
+          name: 'status',
+          params: {
+            'jobId': _is.ParameterDescription(
+              name: 'jobId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['reconstruction']
+                          as _isdtdsar.ReconstructionEndpoint)
+                      .status(
+                        session,
+                        params['jobId'],
+                      ),
+        ),
+        'model': _is.MethodConnector(
+          name: 'model',
+          params: {
+            'jobId': _is.ParameterDescription(
+              name: 'jobId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['reconstruction']
+                          as _isdtdsar.ReconstructionEndpoint)
+                      .model(
+                        session,
+                        params['jobId'],
                       ),
         ),
       },

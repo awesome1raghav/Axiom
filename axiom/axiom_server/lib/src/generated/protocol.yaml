@@ -50,6 +50,11 @@ providerConnection:
   - save:
   - remove:
   - select:
+reconstruction:
+  - latest:
+  - start:
+  - status:
+  - model:
 scan:
   - resolveScan:
   - confirmObservation:
