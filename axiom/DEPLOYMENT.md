@@ -1,12 +1,58 @@
 # AXIOM — Serverpod Cloud demo release
 
+## Local review boundary
+
+Steps 2–4 are local only. The user deferred deployment until all implementation steps are ready. Do not publish or push as part of this review. The Cloud release recorded below remains unchanged. Local review passed 70 backend tests and a web release build; the latest app test totals are in HANDOFF.md. Real-provider and real-phone checks remain pending.
+
+Before final acceptance, address the shared form's typed-barcode workflow, retention of original OCR text after edits, and reopening private crops in the evidence UI. Existing authorized crop read APIs do not by themselves complete that UI workflow. App Studio's Flutter preview needs restarting after its earlier dev-compiler crash; automated tests and a release build do not prove the current preview is running correctly.
+
+## Step 4 (local, unpublished): push-to-talk voice tools
+
+Publishing it adds the `lots` endpoint. There is no migration and no new password. Voice needs a Gemini key, either saved to the account in Settings or the server's `geminiApiKey`.
+
+After publishing, check on a phone, signed in:
+
+1. Scan the demo EAN (code 1 on `docs/demo-scan-codes.png`) in Live guidance.
+2. Open the TA-1 session and tap **Start voice**. When it reads VOICE READY, hold **Hold to talk**, say "Which lot expires first?", then release.
+3. The spoken answer must match the on-screen **STORED LOT RECORDS** text: DEMO-A1, 2027-03-31, demo data. If you confirmed an earlier package date in a shared workspace, that package comes first.
+4. Hold and say "Show what the coupling connects to": the 3D tab opens, the coupling is blue and the drive shaft amber, and the voice names the drive shaft and the assembly drawing.
+5. While not holding the button, talking must get no reply (the mic is muted).
+6. Note how many seconds pass between releasing the button and the reply.
+
+## Step 3 (local, unpublished): 3D reference model
+
+Publishing it adds no migration and no passwords. It adds the bundled `ta1-rev-a.glb` and the viewer page. The page loads Three.js 0.169.0 from unpkg, as the website does.
+
+After publishing, check on a phone and on a computer:
+
+1. **Library → Training Assembly TA-1** reads "Reference complete". Choose **Open a session**, then the **3D** tab.
+2. The model appears within a few seconds, with the "revision is not confirmed" caution. Drag to orbit and pinch to zoom.
+3. **Explode parts**: the five parts move apart. **Assemble** brings them back.
+4. Tap the orange coupling: its sheet shows "Connects to · Drive shaft" and the assembly-drawing source. Close it: the coupling is blue, the shaft amber, the rest faded.
+5. Tap the empty background: nothing opens.
+6. With the phone offline and the app freshly opened, the 3D tab shows "The 3D model did not load" with **Try again**, not an endless spinner.
+
+## Step 2 (local, unpublished): shared packages and printed dates
+
+Publishing it adds migration `20261219231552487-workspace_packages` (four new tables; nothing dropped) and two endpoints (`workspaces`, `package`). No new passwords. Close-up photos go to the existing `private` storage. That is the database fallback unless a Cloud storage bucket is configured, so keep the 2 MB cap.
+
+After publishing, check with two phones (or a phone and a computer) signed in to **different** AXIOM accounts:
+
+1. Account A: **Home → Shared packages** → create a workspace → **Create a join code**.
+2. Account B: enter the code → **Join workspace**. A third account must not see anything of A's workspace.
+3. On A, tap **New package**, enter barcode `2001234000017`, take a close-up of a printed date and save. On Android, check the text is marked as recognised by ML Kit, then correct it if needed. In a browser, the page says recognition is unavailable; type the date.
+4. A second **New package** with the same barcode and a different date: two separate cards.
+5. B's list updates by itself. B confirms one date; A sees **CONFIRMED** after reloading or live.
+6. Type `USE BY 03/04/2027`: both readings are flagged and nothing is proposed until a person chooses.
+7. Turn on airplane mode, tap Save: an error appears. Turn it off and retry: still one card.
+
 ## Published scan-to-server release (step 1)
 
 Published commit **`a04aa33`** in deployment **`0c0df50a-ebe2-4f0d-91ff-0ee6bdeda65e`**. Build and rollout succeeded with migration **`20261219220806248-scan_registry`** included (four new tables; nothing existing is dropped). No new passwords or secrets were needed. Demo records are created automatically on the first authenticated scan.
 
 Verified: 169 Flutter tests and 45 backend tests; public Web HTTP 200, matching release bundle, correct HTTPS API configuration, a working database-backed API, and HTTP 401 for signed-out scan resolution and confirmation. The signed-in production scanner opens. Camera-driven authenticated resolution/duplicate/confirmation checks are still pending a presented demo code. Physical-phone and real GS1-label tests remain pending. Evidence: `.local/verification/scan-release-cloud-smoke.json`.
 
-The next-phase prompt is [STEP_2_IMPLEMENTATION_PROMPT.md](docs/STEP_2_IMPLEMENTATION_PROMPT.md). Step 2 code has not been started.
+Step 2 is implemented locally and not yet published; see **Step 2 (local, unpublished)** below.
 
 After publishing, check on a phone:
 

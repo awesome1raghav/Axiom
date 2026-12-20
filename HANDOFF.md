@@ -1,6 +1,153 @@
 # AXIOM release handoff — current deployment candidate
 
-Release review: inspected the step 1 models, resolver, ownership checks, duplicate request handling, scanner integration and additive migration. Re-ran **169 Flutter tests and 45 backend tests**, all passed. Backend analysis is clean; Flutter reports five existing style notices and no errors. Local test-account details remain only in ignored `.local/verification/`; passwords and App Studio credentials are excluded from Git. Corrected the claim that a barcode prefix guarantees a fixture cannot collide with a real product; demo records remain explicitly labelled. The next-phase prompt is `axiom/docs/STEP_2_IMPLEMENTATION_PROMPT.md`; step 2 has not been implemented. Cloud publication succeeded; authenticated camera-driven acceptance checks remain pending as detailed below.
+## Local review of steps 2–4 (2026-12-20)
+
+User requested local commits only: **do not push, deploy, change Cloud configuration or use real provider keys**. The live release remains step 1 (`a04aa33`); the work below is local. Steps 2–4 and the session-loading fix are committed together as `380b321` because they share generated API and dependency files. The user's edited Step 2 prompt is separate commit `410fda4`. Both are local on `codex/publish-axiom`, not pushed.
+
+Review fixes:
+- Session lookup failures no longer automatically retry indefinitely. Missing deep links show a signed-out/not-found explanation, Back to sessions and Sign in / Try again. Tests exercise these states and explicit retry.
+- Renamed the workspace endpoint file to `workspaces_endpoint.dart` to match `WorkspacesEndpoint`. Regeneration otherwise silently dropped `workspaces` from the client and server. Regenerated APIs now include it; generated code was not hand-edited.
+- Added row locks to single-use invitation redemption, date review and crop attachment. Crop attachment cannot overwrite a concurrent review using a stale row. Multi-process contention still needs a dedicated stress check.
+- Shared package page state is recreated on account change, clearing cached workspace names, invitations and drafts. Added a sign-out privacy regression. Late camera/save callbacks now check that the page is still mounted.
+- Malformed part-tool arguments return an error rather than throwing a cast exception.
+
+Verification: 70 backend tests passed; **191 app tests passed**. Web release build succeeded. Backend analysis has two string-interpolation style notices; Flutter has five pre-existing style notices, no errors. Local passwords, App Studio credentials, private verification files and rebuilt `axiom_server/web/app` are ignored and untracked. The credential scan found no matches in the proposed source changes. Plugin registrant sources and generated Serverpod APIs are required source files and are included.
+
+Architecture gaps retained explicitly: the shared package form currently accepts barcode text instead of receiving a scan directly; edited OCR text is saved as manual text without separately retaining the original OCR output; saved crop bytes have a member-authorized read endpoint, but cards currently only show that a crop is stored and do not reopen the image. These are implementation gaps, not completed acceptance checks. The GLB is an authored sample, not licensed CAD or proof of a real machine's revision.
+
+Still unverified: real ML Kit recognition and camera picker on a phone; crop upload through the UI; two live account browsers receiving workspace updates; native WebView touch picking/offline handling; real Gemini recognition, tool choice, spoken output, push-to-talk and latency; and Cloud acceptance for steps 2–4. No real provider calls were made during this review. App Studio hot restart returned success, but the Flutter DTD is empty and recent logs retain the earlier dev-compiler crash, so no new preview interaction is claimed. Restart the Flutter preview in App Studio before manual checks; the runner was not stopped.
+
+Release review: inspected the step 1 models, resolver, ownership checks, duplicate request handling, scanner integration and additive migration. Re-ran **169 Flutter tests and 45 backend tests**, all passed. Backend analysis is clean; Flutter reports five existing style notices and no errors. Local test-account details remain only in ignored `.local/verification/`; passwords and App Studio credentials are excluded from Git. Corrected the claim that a barcode prefix guarantees a fixture cannot collide with a real product; demo records remain explicitly labelled. Step 2 (shared workspaces and printed-date evidence) is now implemented locally, committed locally as `380b321` and not published; see the step 2 section below. Cloud publication succeeded; authenticated camera-driven acceptance checks remain pending as detailed below.
+
+## Step 4: push-to-talk voice tools (local only; commit `380b321`, not published)
+
+**Status (2026-12-20):** implemented and checked with automated tests and a local UI check. **No live Gemini speech was tested:** no real key was used, as the user previously chose to skip live-provider tests. Committed locally as `380b321`; not deployed, no database change.
+
+- **Server:** new `LotsEndpoint` (`lots.expiryOrder(gtin?)`, sign-in required; `lib/src/endpoints/lots_endpoint.dart`), with wire models `LotExpiryAnswer` and `LotExpiryEntry` (`lib/src/models/voice/`).
+  - Without a GTIN it uses the caller's most recently scanned product (step 1 observations).
+  - It orders registry lots (marked demo where they are) plus package dates that a member of one of the caller's workspaces **confirmed** (step 2). Pending reviews, other people's workspaces and manufacturing dates are excluded.
+  - Month-only dates sort from the 1st, and an order involving one in the same month is called uncertain.
+  - It returns a fixed `statement` that always ends by saying these are stored records, not proof of what the user holds.
+- **App:** `core/voice/session_voice_tools.dart` declares two Gemini Live function tools and handles them.
+  - `which_lot_expires_first` calls the server and returns its statement, which the instruction says to read word for word; the model never computes dates.
+  - `show_part_connections` resolves a part by ID or name (or "this" means the selected part), selects it, switches to the **3D** tab (which highlights documented `connectsTo` links), and returns connections and sources from the catalogue.
+  - `LiveVoiceSession.endUserTurn()` sends `realtimeInput.audioStreamEnd` on button release.
+- **UI:** `features/workspace/session_voice_bar.dart` sits under the tab switch in identified sessions.
+  - **Start voice** connects using the same credential path as live guidance: a server token from the saved or server Gemini key, or the development key.
+  - Then **Hold to talk**: the microphone is muted except while held, and pressing it interrupts any speech in progress.
+  - It shows what was heard and spoken. Lot answers also appear on screen as **STORED LOT RECORDS**, with each entry, its source and any issues. A part request shows "Showing … in 3D".
+
+Automated checks:
+- **70 server tests**, including 6 new: nothing scanned; demo lots in order from the last scan; member-confirmed package dates included and pending ones excluded; outsider workspaces excluded; month-precision uncertainty; unknown and unreadable product numbers.
+- **187 Flutter tests**, including 6 new: verbatim lot statement and on-screen record; sign-in and server failures; coupling → Drive shaft with sources; "this" uses the selected part; unknown parts refused; instruction content; push-to-talk sends no audio while muted and ends the turn on release; a model tool call round-trips through the session. These use fakes and do not prove Gemini picks the tools for real speech.
+- The journey test briefly failed because the full-height idle bar pushed content off screen; the idle bar is now one compact row.
+
+Local browser check (signed out, sample TA-1 session): the compact voice bar appears under the tabs and the 3D model still renders below it. Signed-out `lots.expiryOrder` returns HTTP 401. **Start voice was not pressed** (it would use a real key).
+
+**Not verified:** real Gemini Live recognition, tool choice and spoken answers; microphone push-to-talk on a phone; latency.
+
+The previously reported endless session spinner is fixed by the local review above.
+
+## Step 3: 3D reference model with explode and connections (local only; commit `380b321`, not published)
+
+**Status (2026-12-20):** implemented and checked in the local web build against the local server. Committed locally as `380b321`; not deployed. No database change.
+
+- **Model:** `axiom_flutter/assets/models/ta1-rev-a.glb` (28 KB) is a simplified model of the sample Training Assembly TA-1, revision A.
+  - It was authored for AXIOM from the catalogue description by `axiom/tools/models/make_ta1_glb.py`, which is deterministic (rerunning it gives identical bytes). There is no third-party content, and it is not CAD.
+  - Each mesh node is named with its catalogue component ID and carries its authored exploded offset in `extras.explode`. `asset.extras.modelVersion` is `ta1-rev-a-1`.
+- **Catalogue:** server `inspection_catalog_data.dart` and the signed-out fixtures now mark TA-1 `complete`, with `modelAsset: assets/models/ta1-rev-a.glb` and `modelNodeName` on each of the five parts. Connections and sources still come only from the catalogue's documented relations and sources, never from the geometry.
+- **Viewer:** `assets/viewer/viewer.html` uses Three.js 0.169.0 (`GLTFLoader`, `OrbitControls`). It loads the same pinned CDN build as the website, so the first view needs internet; the model itself is bundled.
+  - Host: an iframe on web (`core/spatial/model_viewer_host_web.dart`; only messages from that iframe are accepted) and `webview_flutter` on Android/iOS (`model_viewer_host_io.dart`). Desktop builds say the viewer is unavailable.
+  - Dart sends the GLB bytes to the page, so no file URLs are needed on phones. The page reports `ready`, `loaded` (node names, model version), `tap` and `error`. A 15 s timeout reports an unreachable library instead of spinning.
+- **Controller:** `core/spatial/spatial_model_controller.dart`. A part is selectable in 3D only if the loaded file has a node matching the catalogue's `modelNodeName`. Catalogue parts missing from the model are listed. Taps on unknown nodes or empty space open nothing. The highlight shows documented `connectsTo` relations in both directions.
+- **UI:** in a session's **3D** tab, `features/workspace/spatial_model_panel.dart`:
+  - Orbit and zoom; **Explode parts** / **Assemble**; **Reset view**.
+  - Tapping a part selects it everywhere and opens the existing part sheet (relations and sources from the server). The part turns blue and its documented connections amber, with a caption saying so.
+  - Without a confirmed revision, a caution says the rev A model is for orientation only. A model credit says it is simplified and not for measurements. Load failures show **Try again**.
+
+Automated checks: **181 Flutter tests**, including 5 new:
+- The committed GLB's nodes match every TA-1 catalogue part and have non-zero explode offsets.
+- `ready` sends the model, and `loaded` is checked against the catalogue.
+- Selecting the coupling highlights only the shaft.
+- Unknown and empty taps are ignored.
+- Viewer errors, a missing file and an unsupported host are reported.
+
+One screen test was updated: TA-1 now reads "Reference complete". **64 server tests** pass.
+
+Local browser check (web release bundle on `:8082`, signed-in test account):
+- Library → TA-1 shows "Reference complete"; opened a session; in the **3D** tab the GLB rendered with the revision caution.
+- **Explode parts** separated all five parts along their authored offsets.
+- Tapping the coupling in the exploded view opened its record: "Connects to · Drive shaft", source "Training Assembly TA-1 — assembly drawing (sample)", unverified, rev A.
+- After closing the sheet, the coupling was blue, the shaft amber and the other parts faded, and the composer read "About coupling".
+- No browser console errors; no server errors.
+
+**Not verified:** Android/iOS WebView rendering and touch picking, offline behaviour on a device, and anything on Cloud.
+
+## Step 2: shared workspaces and printed-date evidence (local only; commit `380b321`, not published)
+
+**Status (2026-12-20):** implemented and checked against the local server and database. Committed locally as `380b321`; not deployed, no Cloud migration. Scope: `axiom/docs/STEP_2_IMPLEMENTATION_PROMPT.md`.
+
+- **Models** (`axiom_server/lib/src/models/workspace/`):
+  - `Workspace`.
+  - Server-only `WorkspaceMember` (owner/member, unique workspace+user).
+  - Server-only `WorkspaceInvite` (single use, 48 h, only a SHA-256 hash of the 10-character code is stored).
+  - `PackageObservation`: workspace, app-generated package ID (unique per workspace), author, capture/receipt times, barcode/GTIN/lot (barcode only), barcode date, original printed text, source `ocr`/`manual`/`barcode_only`, OCR engine, all `DateCandidate`s, server proposal (kind, precision), issues, `pending_review`/`confirmed`, confirmed kind/date/precision, reviewer, version, private crop path.
+  - `WorkspaceEvent` for the stream, and the `WorkspaceFailure` exception.
+- **Migration** `20261219231552487-workspace_packages`: additive only (four tables plus indexes). Created and applied locally through the MCP tools.
+- **Endpoints:**
+  - `workspaces`: create, mine, createInvite (owner only), join, removeMember.
+  - `package`: submitDateObservation, reviewDateObservation, uploadCrop, readCrop, list, watch.
+  - Every call checks membership on the server. A non-member gets `not_found`, so cannot tell whether a workspace exists. Personal sessions and step 1 scan observations are unchanged and stay owner-private.
+  - The endpoint class is `WorkspacesEndpoint` in `workspaces_endpoint.dart`; the matching filename is necessary for reliable API generation.
+- **Dates** (`lib/src/scan/printed_date.dart`):
+  - Kinds come from cues: EXP/EXPIRY → expiry; USE BY → use_by; BEST BEFORE/BBE/BB → best_before; MFG/MFD/PROD/PKD → manufactured. A cue on the line above also counts. No cue → `unknown`, never proposed.
+  - Formats: year-first, day+month-name, month-name+year, numeric d/m/y, and m/y.
+  - `03/04/2027` keeps both readings and gets no value.
+  - Month/year stays month precision. Impossible dates (31/04, 29/02 outside leap years) are dropped.
+  - The proposal is made only when there is one unambiguous use date.
+  - Barcode, registry and printed dates that disagree are all kept, with an issue for each.
+  - Nothing is confirmed without `reviewDateObservation`, which needs the current version: a stale edit is refused, and a repeated identical review is harmless. Confirming never changes product-wide or lot-wide data.
+- **Retries:** a retry with the same package ID returns the stored record. The same ID with different evidence or a different author is refused. Two packages with the same GTIN stay separate.
+- **Crops:** stored with `session.storage` in the existing **private** storage (database-backed fallback locally). JPEG/PNG/WebP only, checked by magic bytes, at most 2 MB. Author only, once. Members read through `readCrop`. No base64 in rows; no public URL.
+- **Stream:** `package.watch` checks membership when you subscribe and again before every event. A removed member receives `revoked` and the stream ends.
+- **App:**
+  - **Home → Shared packages** (`/shared`, `features/shared/shared_evidence_page.dart`): create or join a workspace; the owner creates a join code and hands it over in person (AXIOM sends nothing).
+  - **New package** starts a fresh package ID. Optional barcode and format; **Take a close-up of the date** (image_picker); printed text.
+  - **Save for review**: retrying keeps the same ID, and the photo is attached at most once.
+  - A live evidence list where each card shows the original text, proposal, issues and lot as "unknown" when the barcode has none, with **I checked the package — confirm this date** / **Correct the confirmed date**.
+  - Text recognition is behind `core/ocr/text_recognizer.dart`. On Android/iOS it uses Google ML Kit on-device Latin recognition (`google_mlkit_text_recognition`). In the browser and on desktop it plainly says recognition is unavailable and asks for the date to be typed. Recognised text is recorded as `ocr` only while unedited.
+
+Automated checks (not device evidence):
+
+- **64 server tests**, including 19 new.
+  - Date rules: cues, ambiguity, month precision, month names, leap days, MFG vs EXP, line-above cue, conflicting expiries, reviewed-date validation.
+  - Acceptance: one GTIN, two packages, two different confirmed dates; both visible to a second member, refused for a third account (list, review, submit).
+  - Retry replay and conflicts; duplicate and stale reviews.
+  - Ambiguous, partial and missing dates; barcode/registry/printed conflicts.
+  - Crop rules (author-only, type check, member read, outsider refused); owner-only single-use invites; member removal.
+  - The member stream delivers events; outsiders are refused.
+  - Personal scans stay private.
+- **176 Flutter tests**, including 7 new: retry reuses the package ID, New package makes a new ID, photo upload retried without resubmitting, OCR-vs-manual source, stale review reloads, live upsert and revoke, honest unsupported recogniser. Analysis is clean for all new code.
+
+Local browser check (web release bundle on `:8082`, real local server and database, local test account):
+
+- Signed out: a sign-in prompt.
+- Created a workspace and a single-use join code.
+- Saved demo EAN `2001234000017` with typed `USE BY 03/04/2027`: product resolved, lot "unknown", both readings flagged, no date proposed.
+- Confirmed as Use by 2027-04-03: the card turned CONFIRMED, and the original text and the ambiguity note stayed.
+- No server errors.
+
+**Not verified:**
+
+- ML Kit recognition on a real phone.
+- The camera picker on a device.
+- Crop upload from the UI. The server path is covered by tests.
+- Two live browsers watching the same workspace. Covered by the integration stream test only.
+- Anything on Cloud.
+
+Note: during development App Studio's Flutter dev compiler crashed on a half-written file. Hot restarts after that did not reload the app; restart the Flutter app in App Studio before using its preview. The staged release bundle in `axiom_server/web/app` is current.
+
+Before publishing step 2: Cloud applies the new migration on deploy. The private storage uses the database fallback unless a Cloud bucket is configured. Then run the phone checks in `axiom/DEPLOYMENT.md` (Step 2 section).
 
 ## Step 1 of the architecture plan: scan to Serverpod (published; Cloud acceptance checks pending)
 
@@ -20,7 +167,7 @@ Automated checks (not device evidence): server analysis clean; **45 server tests
 
 Local browser check (synthetic camera feed, real decoder, real local server and database, a throwaway local test account): signed out → local label only, zero scan requests; signed in → demo EAN resolved with both lots and explicit unknown lot/expiry; ~10 s of continuous detection → exactly one request; lot A and lot B resolved to different registered expiries; confirmations sent only on button presses; equipment continued into a saved TA-1 session only after confirmation; with scan requests blocked → "SERVER UNREACHABLE", local label kept, Retry then resolved the unknown UPC as `00036000291452`. Server log showed no errors. **Not verified:** a physical phone camera, a printed or real GS1-128 label, and the full signed-in scan/confirmation sequence on Cloud. Cloud publication and public endpoint/access checks have since passed as recorded above.
 
-Remaining checks: present a demo code to the signed-in production scanner to verify Cloud resolution, duplicate handling and explicit confirmation, then run the physical-phone steps in `axiom/DEPLOYMENT.md`. Step 2 prompt: `axiom/docs/STEP_2_IMPLEMENTATION_PROMPT.md`. No step 2 implementation has started.
+Remaining checks: present a demo code to the signed-in production scanner to verify Cloud resolution, duplicate handling and explicit confirmation, then run the physical-phone steps in `axiom/DEPLOYMENT.md`. Step 2 is implemented locally; see below.
 
 
 **Secure persistence is live:** published commit `3409ef2` in Cloud deployment `e7d60b7e-0df8-4066-9f92-7650fedfad87`. Build and rollout succeeded. Public checks passed: Web HTTP 200, exact JavaScript bundle hash match, correct HTTPS API configuration, database-backed `access.status=true`, and anonymous `providerConnection.status` rejected with HTTP 401. Local server also remains available. Evidence: `.local/verification/vault-cloud-smoke.json`. User must sign in to an AXIOM app account and connect each key once; prior browser-memory keys cannot be recovered after refresh. No real user provider credentials were used for these checks.
