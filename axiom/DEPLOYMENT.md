@@ -1,5 +1,17 @@
 # AXIOM — Serverpod Cloud demo release
 
+## Latest published release — December 20, 2026
+
+- Commit: `7e19cbf419402c9c5b1be180b5973d15ec050377`, pushed to existing GitHub main without force.
+- Project: `axiomla`; deployment: `e3bc9255-f0f2-49e2-976d-cb17e30cc1a9`; build and rollout successful.
+- Website: https://axiomla.serverpod.space/.
+- Cloud startup applied `20261219231552487-workspace_packages` and `20261220003403238-local_reconstruction` with migrations enabled.
+- Public verification: matching release JavaScript, correct API configuration, functioning database-backed status, sample GLB/viewer assets available, and private workspace/package/lot/reconstruction/provider endpoints reject unsigned-in requests with 401.
+- Shared package evidence, sample 3D inspection and session voice tools are published. TripoSR inference is **local-PC only**; no Cloud GPU worker exists and generation uploads are disabled on the Cloud UI.
+- User accepted publishing before manual acceptance. Real-phone, real-provider, signed-in Cloud and own-photo reconstruction checks remain pending. See HANDOFF.md for implementation gaps and test evidence. Earlier local-only sections below are historical development notes.
+
+No user credentials, private captures, Python environment, model weights or local worker token were included. Smoke results: ignored `.local/verification/publish-axiom-smoke.json`.
+
 ## Current publication candidate
 
 The user authorized publishing the reviewed steps 2–4 and local TripoSR integration on December 20, 2026. Required additive migrations: `20261219231552487-workspace_packages` and `20261220003403238-local_reconstruction`. The release includes the sample catalogue GLB viewer and voice tools. Manual real-phone, OCR, real Gemini and signed-in reconstruction checks remain pending.

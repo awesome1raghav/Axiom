@@ -1,5 +1,17 @@
 # AXIOM release handoff — current deployment candidate
 
+## Published release (2026-12-20)
+
+**GitHub main:** `7e19cbf419402c9c5b1be180b5973d15ec050377` (includes previously local commits `380b321`, `410fda4`, `b9a44ef`). Normal fast-forward push; no force-push. **Cloud project:** `axiomla`. **Deployment:** `e3bc9255-f0f2-49e2-976d-cb17e30cc1a9`. Cloud build and rollout succeeded. Public site: https://axiomla.serverpod.space/.
+
+Cloud startup reported `applyMigrations: true` and applied `20261219231552487-workspace_packages` and `20261220003403238-local_reconstruction`. This release publishes shared package evidence, sample catalogue 3D viewer, voice tools and the local-generation UI/backend. **TripoSR inference still runs only on this PC. Cloud disables generation uploads and has no GPU worker.** No Cloud GPU provisioned or private local photographs uploaded.
+
+Public checks passed: Web/config HTTP 200, correct HTTPS Cloud API, exact served JavaScript SHA-256 match to the release bundle, sample TA-1 GLB HTTP 200 with valid header, viewer HTML HTTP 200 with generated-mesh mode, database-backed `access.status=true`, and HTTP 401 for anonymous `workspaces.mine`, `package.list`, `lots.expiryOrder`, `reconstruction.latest` and `providerConnection.status`.
+
+Uploaded archive reviewed: 265 entries, both migrations present, no local environment/weights/test-account files/passwords/private captures/worker token found. Evidence remains ignored in `.local/verification/`: `axiom-publish-7e19cbf.log`, `publish-axiom-archive-check.json`, `publish-axiom-runtime.json`, `publish-axiom-smoke.json`.
+
+The user explicitly accepted publishing before manual tests. **Not verified:** signed-in Cloud workflows, real phone OCR/camera/3D interaction, multi-user UI streaming, real Gemini speech/tool selection, or a user's photo through the signed-in reconstruction UI. Prior automated results: 192 Flutter tests, 78 backend tests; actual local chair generation measured separately. The implementation gaps listed below remain. Earlier “local only/not deployed” sections describe the earlier development state and are superseded by this publication record for code availability, not for verification claims.
+
 ## Publication requested (2026-12-20)
 
 User now explicitly authorized committing/pushing and deploying this current build despite pending manual tests; this supersedes earlier local-only publication instructions. Target remains GitHub `main` and existing Serverpod Cloud `axiomla`. Real provider keys, private captures, GPU weights/environment and worker token stay excluded. The Python reconstruction worker remains local only; the Cloud app disables generation uploads and explains that a local signed-in server is required. Do not describe Cloud 3D generation as working. Existing pending phone, OCR, Gemini and signed-in reconstruction checks remain pending. Release result and commit will be recorded here after rollout.
