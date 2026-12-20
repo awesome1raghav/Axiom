@@ -1,0 +1,16 @@
+### One account's membership of one workspace. Server only.
+class: WorkspaceMember
+serverOnly: true
+table: axiom_workspace_member
+fields:
+  workspaceId: int
+  userId: String
+  ### owner or member.
+  role: String
+  joinedAt: DateTime
+indexes:
+  axiom_workspace_member_unique:
+    fields: workspaceId, userId
+    unique: true
+  axiom_workspace_member_user:
+    fields: userId

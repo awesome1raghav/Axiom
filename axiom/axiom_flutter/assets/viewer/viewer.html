@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIOM 3D viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0f12; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script>
+  // Messages leave through a native channel when one exists, else to the
+  // embedding page. Defined before the module so load failures are reported.
+  window.axiomSend = function (msg) {
+    msg.source = 'axiom-viewer';
+    const text = JSON.stringify(msg);
+    if (window.AxiomViewer && window.AxiomViewer.postMessage) {
+      window.AxiomViewer.postMessage(text);
+    } else if (window.parent !== window) {
+      window.parent.postMessage(text, '*');
+    }
+  };
+  window.addEventListener('error', (e) => {
+    window.axiomSend({ type: 'error', message: 'Viewer script failed: ' + (e.message || 'unknown') });
+  });
+  // If the 3D library never arrives (offline), say so instead of spinning.
+  window.__axiomBoot = setTimeout(() => {
+    window.axiomSend({ type: 'error', message: 'The 3D library could not be downloaded. Check the connection and try again.' });
+  }, 15000);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+clearTimeout(window.__axiomBoot);
+const send = window.axiomSend;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setClearColor(0x0d0f12);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xdfe6f0, 0x202428, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+sun.position.set(3, 5, 4);
+scene.add(sun);
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+const parts = new Map(); // componentId -> { node, base, offset, material, colour }
+let root = null;
+let explodeTarget = 0, explodeNow = 0;
+let selected = null, linked = new Set();
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(h, 1);
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+function frame(object) {
+  const box = new THREE.Box3().setFromObject(object);
+  const size = box.getSize(new THREE.Vector3()).length();
+  const centre = box.getCenter(new THREE.Vector3());
+  controls.target.copy(centre);
+  camera.position.copy(centre).add(new THREE.Vector3(0.55, 0.45, 0.85).multiplyScalar(size * 1.1));
+  camera.near = size / 100; camera.far = size * 20;
+  camera.updateProjectionMatrix();
+}
+
+function paint() {
+  for (const [id, p] of parts) {
+    const m = p.material;
+    m.emissive.setHex(0x000000);
+    m.color.copy(p.colour);
+    const dim = selected && id !== selected && !linked.has(id);
+    m.transparent = dim;
+    m.opacity = dim ? 0.18 : 1;
+    m.depthWrite = !dim;
+    if (id === selected) m.emissive.setHex(0x2a6fdb);
+    else if (linked.has(id)) m.emissive.setHex(0xb86a10);
+  }
+}
+
+function load(base64) {
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  new GLTFLoader().parse(bytes.buffer, '', (gltf) => {
+    if (root) scene.remove(root);
+    parts.clear();
+    root = gltf.scene;
+    root.traverse((node) => {
+      const id = node.userData && node.userData.componentId;
+      if (!node.isMesh || !id) return;
+      const material = node.material.clone();
+      node.material = material;
+      const o = node.userData.explode || [0, 0, 0];
+      parts.set(id, {
+        node, material,
+        colour: material.color.clone(),
+        base: node.position.clone(),
+        offset: new THREE.Vector3(o[0], o[1], o[2]),
+      });
+    });
+    scene.add(root);
+    frame(root);
+    paint();
+    send({
+      type: 'loaded',
+      parts: [...parts.keys()],
+      modelVersion: (gltf.asset.extras || {}).modelVersion || null,
+    });
+  }, (err) => send({ type: 'error', message: 'The model could not be read: ' + (err && err.message || err) }));
+}
+
+function receive(msg) {
+  if (!msg || msg.target !== 'axiom-viewer') return;
+  switch (msg.type) {
+    case 'load': load(msg.glb); break;
+    case 'explode': explodeTarget = msg.on ? 1 : 0; break;
+    case 'select':
+      selected = parts.has(msg.id) ? msg.id : null;
+      linked = new Set((msg.linked || []).filter((id) => parts.has(id)));
+      paint();
+      break;
+    case 'reset': if (root) frame(root); break;
+  }
+}
+window.axiomReceive = (text) => receive(typeof text === 'string' ? JSON.parse(text) : text);
+window.addEventListener('message', (e) => {
+  if (e.source !== window.parent) return;
+  try { receive(typeof e.data === 'string' ? JSON.parse(e.data) : e.data); } catch (_) {}
+});
+
+// A tap (not a drag) picks the nearest named part.
+const ray = new THREE.Raycaster();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2(
+    ((e.clientX - r.left) / r.width) * 2 - 1,
+    -((e.clientY - r.top) / r.height) * 2 + 1,
+  ), camera);
+  const meshes = [...parts.values()].map((p) => p.node);
+  const hit = ray.intersectObjects(meshes, false)
+    .find((h) => !(h.object.material.transparent && h.object.material.opacity < 0.5));
+  send({ type: 'tap', id: hit ? hit.object.userData.componentId : null });
+});
+
+renderer.setAnimationLoop(() => {
+  explodeNow += (explodeTarget - explodeNow) * 0.12;
+  if (Math.abs(explodeTarget - explodeNow) < 0.001) explodeNow = explodeTarget;
+  for (const p of parts.values()) {
+    p.node.position.copy(p.base).addScaledVector(p.offset, explodeNow);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+
+send({ type: 'ready' });
+</script>
+</body>
+</html>

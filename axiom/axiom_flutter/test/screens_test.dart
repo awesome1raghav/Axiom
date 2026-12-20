@@ -132,14 +132,14 @@ void main() {
   });
 
   group('Reference detail', () {
-    testWidgets('a reference with no 3D asset says so and still opens', (
+    testWidgets('a reference with a bundled model says so and opens', (
       tester,
     ) async {
       final navigator = await pumpApp(tester);
       navigator.pushNamed('/library/ref-ta1');
       await tester.pumpAndSettle();
 
-      expect(find.text('3D model unavailable'), findsOneWidget);
+      expect(find.text('Reference complete'), findsWidgets);
       expect(find.byType(ComponentRow), findsNWidgets(5));
       expect(find.text('Open a session'), findsOneWidget);
 

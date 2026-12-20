@@ -31,11 +31,20 @@ inspection:
   - save:
   - delete:
   - referenceAnswer:
+lots:
+  - expiryOrder:
 motion:
   - start:
   - finish:
 scoreboard:
   - top:
+package:
+  - submitDateObservation:
+  - reviewDateObservation:
+  - uploadCrop:
+  - readCrop:
+  - list:
+  - watch:
 providerConnection:
   - status:
   - save:
@@ -44,5 +53,11 @@ providerConnection:
 scan:
   - resolveScan:
   - confirmObservation:
+workspaces:
+  - create:
+  - mine:
+  - createInvite:
+  - join:
+  - removeMember:
 greeting:
   - hello:

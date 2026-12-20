@@ -16,6 +16,10 @@ import 'package:axiom_client/src/protocol/assist/visual_match.dart'
 import 'package:axiom_client/src/protocol/inspection/inspection_entry.dart'
     as _ijzi94vn;
 import 'package:axiom_client/src/protocol/motion_standing.dart' as _iwyp36nw;
+import 'package:axiom_client/src/protocol/workspace/package_observation.dart'
+    as _i8fnj3lu;
+import 'package:axiom_client/src/protocol/workspace/workspace_summary.dart'
+    as _idmr1u5f;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
@@ -52,6 +56,15 @@ import 'scan/scan_evidence.dart' as _io2s7vu4;
 import 'scan/scan_failure.dart' as _ifrtf0xw;
 import 'scan/scan_product.dart' as _i94g6k52;
 import 'scan/scan_resolution.dart' as _igq7rj3r;
+import 'voice/lot_expiry_answer.dart' as _iprmmzzi;
+import 'voice/lot_expiry_entry.dart' as _i1s0ba0e;
+import 'workspace/date_candidate.dart' as _isypbpqw;
+import 'workspace/package_observation.dart' as _iknng8jy;
+import 'workspace/workspace.dart' as _izu1j8fh;
+import 'workspace/workspace_event.dart' as _i70pj6je;
+import 'workspace/workspace_failure.dart' as _izkarupd;
+import 'workspace/workspace_invite_code.dart' as _iry9igce;
+import 'workspace/workspace_summary.dart' as _ik8kt5z4;
 export 'access_request.dart';
 export 'assist/assist_failure.dart';
 export 'assist/provider_connections.dart';
@@ -83,6 +96,15 @@ export 'scan/scan_evidence.dart';
 export 'scan/scan_failure.dart';
 export 'scan/scan_product.dart';
 export 'scan/scan_resolution.dart';
+export 'voice/lot_expiry_answer.dart';
+export 'voice/lot_expiry_entry.dart';
+export 'workspace/date_candidate.dart';
+export 'workspace/package_observation.dart';
+export 'workspace/workspace.dart';
+export 'workspace/workspace_event.dart';
+export 'workspace/workspace_failure.dart';
+export 'workspace/workspace_invite_code.dart';
+export 'workspace/workspace_summary.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -129,6 +151,15 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ifrtf0xw.ScanFailure>,
           _isc.getType<_i94g6k52.ScanProduct>,
           _isc.getType<_igq7rj3r.ScanResolution>,
+          _isc.getType<_iprmmzzi.LotExpiryAnswer>,
+          _isc.getType<_i1s0ba0e.LotExpiryEntry>,
+          _isc.getType<_isypbpqw.DateCandidate>,
+          _isc.getType<_iknng8jy.PackageObservation>,
+          _isc.getType<_izu1j8fh.Workspace>,
+          _isc.getType<_i70pj6je.WorkspaceEvent>,
+          _isc.getType<_izkarupd.WorkspaceFailure>,
+          _isc.getType<_iry9igce.WorkspaceInviteCode>,
+          _isc.getType<_ik8kt5z4.WorkspaceSummary>,
           _isc.getType<_iedvxlxo.AccessRequest?>,
           _isc.getType<_i0y425vo.AssistFailure?>,
           _isc.getType<_i26x095g.ProviderConnections?>,
@@ -160,6 +191,15 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ifrtf0xw.ScanFailure?>,
           _isc.getType<_i94g6k52.ScanProduct?>,
           _isc.getType<_igq7rj3r.ScanResolution?>,
+          _isc.getType<_iprmmzzi.LotExpiryAnswer?>,
+          _isc.getType<_i1s0ba0e.LotExpiryEntry?>,
+          _isc.getType<_isypbpqw.DateCandidate?>,
+          _isc.getType<_iknng8jy.PackageObservation?>,
+          _isc.getType<_izu1j8fh.Workspace?>,
+          _isc.getType<_i70pj6je.WorkspaceEvent?>,
+          _isc.getType<_izkarupd.WorkspaceFailure?>,
+          _isc.getType<_iry9igce.WorkspaceInviteCode?>,
+          _isc.getType<_ik8kt5z4.WorkspaceSummary?>,
           _isc.getType<List<String>>,
           _isc.getType<List<_ikjqikef.CatalogRelation>>,
           _isc.getType<List<_ikjqikef.CatalogRelation>?>,
@@ -176,10 +216,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<int>>,
           _isc.getType<List<_i0hf1cok.ProductLot>>,
           _isc.getType<List<_io2s7vu4.ScanEvidence>>,
+          _isc.getType<List<_i1s0ba0e.LotExpiryEntry>>,
+          _isc.getType<List<_isypbpqw.DateCandidate>>,
           _isc.getType<List<_i890xzye.VisualMatch>>,
           _isc.getType<List<_ijzi94vn.InspectionEntry>>,
           _isc.getType<List<int>>,
           _isc.getType<List<_iwyp36nw.MotionStanding>>,
+          _isc.getType<List<_i8fnj3lu.PackageObservation>>,
+          _isc.getType<List<_idmr1u5f.WorkspaceSummary>>,
         ],
         modules: const [
           _iaic.Protocol.new,
@@ -217,6 +261,15 @@ class Protocol extends _isc.SerializationManager
           'ScanFailure',
           'ScanProduct',
           'ScanResolution',
+          'LotExpiryAnswer',
+          'LotExpiryEntry',
+          'DateCandidate',
+          'PackageObservation',
+          'Workspace',
+          'WorkspaceEvent',
+          'WorkspaceFailure',
+          'WorkspaceInviteCode',
+          'WorkspaceSummary',
         ],
       );
 
@@ -337,6 +390,33 @@ class Protocol extends _isc.SerializationManager
     if (t == _igq7rj3r.ScanResolution) {
       return _igq7rj3r.ScanResolution.fromJson(data) as T;
     }
+    if (t == _iprmmzzi.LotExpiryAnswer) {
+      return _iprmmzzi.LotExpiryAnswer.fromJson(data) as T;
+    }
+    if (t == _i1s0ba0e.LotExpiryEntry) {
+      return _i1s0ba0e.LotExpiryEntry.fromJson(data) as T;
+    }
+    if (t == _isypbpqw.DateCandidate) {
+      return _isypbpqw.DateCandidate.fromJson(data) as T;
+    }
+    if (t == _iknng8jy.PackageObservation) {
+      return _iknng8jy.PackageObservation.fromJson(data) as T;
+    }
+    if (t == _izu1j8fh.Workspace) {
+      return _izu1j8fh.Workspace.fromJson(data) as T;
+    }
+    if (t == _i70pj6je.WorkspaceEvent) {
+      return _i70pj6je.WorkspaceEvent.fromJson(data) as T;
+    }
+    if (t == _izkarupd.WorkspaceFailure) {
+      return _izkarupd.WorkspaceFailure.fromJson(data) as T;
+    }
+    if (t == _iry9igce.WorkspaceInviteCode) {
+      return _iry9igce.WorkspaceInviteCode.fromJson(data) as T;
+    }
+    if (t == _ik8kt5z4.WorkspaceSummary) {
+      return _ik8kt5z4.WorkspaceSummary.fromJson(data) as T;
+    }
     if (t == _isc.getType<_iedvxlxo.AccessRequest?>()) {
       return (data != null ? _iedvxlxo.AccessRequest.fromJson(data) : null)
           as T;
@@ -456,6 +536,43 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _igq7rj3r.ScanResolution.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_iprmmzzi.LotExpiryAnswer?>()) {
+      return (data != null ? _iprmmzzi.LotExpiryAnswer.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i1s0ba0e.LotExpiryEntry?>()) {
+      return (data != null ? _i1s0ba0e.LotExpiryEntry.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_isypbpqw.DateCandidate?>()) {
+      return (data != null ? _isypbpqw.DateCandidate.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iknng8jy.PackageObservation?>()) {
+      return (data != null ? _iknng8jy.PackageObservation.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_izu1j8fh.Workspace?>()) {
+      return (data != null ? _izu1j8fh.Workspace.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i70pj6je.WorkspaceEvent?>()) {
+      return (data != null ? _i70pj6je.WorkspaceEvent.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_izkarupd.WorkspaceFailure?>()) {
+      return (data != null ? _izkarupd.WorkspaceFailure.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iry9igce.WorkspaceInviteCode?>()) {
+      return (data != null
+              ? _iry9igce.WorkspaceInviteCode.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ik8kt5z4.WorkspaceSummary?>()) {
+      return (data != null ? _ik8kt5z4.WorkspaceSummary.fromJson(data) : null)
+          as T;
+    }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
@@ -548,6 +665,18 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_i1s0ba0e.LotExpiryEntry>) {
+      return (data as List)
+              .map((e) => deserialize<_i1s0ba0e.LotExpiryEntry>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_isypbpqw.DateCandidate>) {
+      return (data as List)
+              .map((e) => deserialize<_isypbpqw.DateCandidate>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i890xzye.VisualMatch>) {
       return (data as List)
               .map((e) => deserialize<_i890xzye.VisualMatch>(e))
@@ -566,6 +695,18 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_iwyp36nw.MotionStanding>) {
       return (data as List)
               .map((e) => deserialize<_iwyp36nw.MotionStanding>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i8fnj3lu.PackageObservation>) {
+      return (data as List)
+              .map((e) => deserialize<_i8fnj3lu.PackageObservation>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_idmr1u5f.WorkspaceSummary>) {
+      return (data as List)
+              .map((e) => deserialize<_idmr1u5f.WorkspaceSummary>(e))
               .toList()
           as T;
     }
@@ -615,6 +756,15 @@ class Protocol extends _isc.SerializationManager
       _ifrtf0xw.ScanFailure => 'ScanFailure',
       _i94g6k52.ScanProduct => 'ScanProduct',
       _igq7rj3r.ScanResolution => 'ScanResolution',
+      _iprmmzzi.LotExpiryAnswer => 'LotExpiryAnswer',
+      _i1s0ba0e.LotExpiryEntry => 'LotExpiryEntry',
+      _isypbpqw.DateCandidate => 'DateCandidate',
+      _iknng8jy.PackageObservation => 'PackageObservation',
+      _izu1j8fh.Workspace => 'Workspace',
+      _i70pj6je.WorkspaceEvent => 'WorkspaceEvent',
+      _izkarupd.WorkspaceFailure => 'WorkspaceFailure',
+      _iry9igce.WorkspaceInviteCode => 'WorkspaceInviteCode',
+      _ik8kt5z4.WorkspaceSummary => 'WorkspaceSummary',
       _ => null,
     };
   }
@@ -691,6 +841,24 @@ class Protocol extends _isc.SerializationManager
         return 'ScanProduct';
       case _igq7rj3r.ScanResolution():
         return 'ScanResolution';
+      case _iprmmzzi.LotExpiryAnswer():
+        return 'LotExpiryAnswer';
+      case _i1s0ba0e.LotExpiryEntry():
+        return 'LotExpiryEntry';
+      case _isypbpqw.DateCandidate():
+        return 'DateCandidate';
+      case _iknng8jy.PackageObservation():
+        return 'PackageObservation';
+      case _izu1j8fh.Workspace():
+        return 'Workspace';
+      case _i70pj6je.WorkspaceEvent():
+        return 'WorkspaceEvent';
+      case _izkarupd.WorkspaceFailure():
+        return 'WorkspaceFailure';
+      case _iry9igce.WorkspaceInviteCode():
+        return 'WorkspaceInviteCode';
+      case _ik8kt5z4.WorkspaceSummary():
+        return 'WorkspaceSummary';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -805,6 +973,33 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'ScanResolution') {
       return deserialize<_igq7rj3r.ScanResolution>(data['data']);
+    }
+    if (dataClassName == 'LotExpiryAnswer') {
+      return deserialize<_iprmmzzi.LotExpiryAnswer>(data['data']);
+    }
+    if (dataClassName == 'LotExpiryEntry') {
+      return deserialize<_i1s0ba0e.LotExpiryEntry>(data['data']);
+    }
+    if (dataClassName == 'DateCandidate') {
+      return deserialize<_isypbpqw.DateCandidate>(data['data']);
+    }
+    if (dataClassName == 'PackageObservation') {
+      return deserialize<_iknng8jy.PackageObservation>(data['data']);
+    }
+    if (dataClassName == 'Workspace') {
+      return deserialize<_izu1j8fh.Workspace>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceEvent') {
+      return deserialize<_i70pj6je.WorkspaceEvent>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceFailure') {
+      return deserialize<_izkarupd.WorkspaceFailure>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceInviteCode') {
+      return deserialize<_iry9igce.WorkspaceInviteCode>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceSummary') {
+      return deserialize<_ik8kt5z4.WorkspaceSummary>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

@@ -351,6 +351,15 @@ class LiveVoiceSession {
 
   void setMuted(bool muted) => _set(_now.copyWith(muted: muted));
 
+  /// Push-to-talk release: tells the model the user's audio has paused, so
+  /// it answers now instead of waiting for silence it will never hear.
+  void endUserTurn() {
+    if (_now.phase != VoicePhase.live) return;
+    _send({
+      'realtimeInput': {'audioStreamEnd': true},
+    });
+  }
+
   /// Offers the newest camera frame. Only the latest is kept; it is sent on
   /// the next tick if it is still fresh, and dropped otherwise.
   void offerFrame(String data, {DateTime? at, String mimeType = 'image/jpeg'}) {

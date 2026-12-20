@@ -29,6 +29,16 @@ import 'package:axiom_client/src/protocol/motion_challenge.dart' as _iek02b69;
 import 'package:axiom_client/src/protocol/motion_standing.dart' as _iwyp36nw;
 import 'package:axiom_client/src/protocol/scan/scan_resolution.dart'
     as _i8e486nk;
+import 'package:axiom_client/src/protocol/voice/lot_expiry_answer.dart'
+    as _i6j2n82j;
+import 'package:axiom_client/src/protocol/workspace/package_observation.dart'
+    as _i8fnj3lu;
+import 'package:axiom_client/src/protocol/workspace/workspace_event.dart'
+    as _ig3g16ho;
+import 'package:axiom_client/src/protocol/workspace/workspace_invite_code.dart'
+    as _i63ycyz3;
+import 'package:axiom_client/src/protocol/workspace/workspace_summary.dart'
+    as _idmr1u5f;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -550,6 +560,24 @@ class EndpointInspection extends _isc.EndpointRef {
   );
 }
 
+/// Answers "which lot expires first?" from stored records only: registry
+/// lots for the product, plus package dates a member of one of the
+/// caller's workspaces reviewed and confirmed. Nothing is estimated.
+/// {@category Endpoint}
+class EndpointLots extends _isc.EndpointRef {
+  EndpointLots(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'lots';
+
+  _ida.Future<_i6j2n82j.LotExpiryAnswer> expiryOrder(String? gtin) =>
+      caller.callServerEndpoint<_i6j2n82j.LotExpiryAnswer>(
+        'lots',
+        'expiryOrder',
+        {'gtin': gtin},
+      );
+}
+
 /// {@category Endpoint}
 class EndpointMotion extends _isc.EndpointRef {
   EndpointMotion(_isc.EndpointCaller caller) : super(caller);
@@ -588,6 +616,118 @@ class EndpointScoreboard extends _isc.EndpointRef {
       caller.callServerEndpoint<List<_iwyp36nw.MotionStanding>>(
         'scoreboard',
         'top',
+        {},
+      );
+}
+
+/// Physical packages and their printed-date evidence inside a workspace.
+///
+/// Every call checks membership on the server. A package is identified by
+/// the ID the app generated for it, so a retry after a lost response
+/// returns the stored record instead of a second package. Nothing here is
+/// confirmed except by [reviewDateObservation], an explicit user action;
+/// recognition confidence never approves a date.
+/// {@category Endpoint}
+class EndpointPackage extends _isc.EndpointRef {
+  EndpointPackage(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'package';
+
+  _ida.Future<_i8fnj3lu.PackageObservation> submitDateObservation(
+    int workspaceId,
+    String packageId,
+    DateTime capturedAt,
+    String? rawBarcode,
+    String? barcodeFormat,
+    String? printedText,
+    String sourceType,
+    String? ocrEngine,
+  ) => caller.callServerEndpoint<_i8fnj3lu.PackageObservation>(
+    'package',
+    'submitDateObservation',
+    {
+      'workspaceId': workspaceId,
+      'packageId': packageId,
+      'capturedAt': capturedAt,
+      'rawBarcode': rawBarcode,
+      'barcodeFormat': barcodeFormat,
+      'printedText': printedText,
+      'sourceType': sourceType,
+      'ocrEngine': ocrEngine,
+    },
+  );
+
+  /// The only way a date becomes confirmed. [expectedVersion] must match,
+  /// so an edit made from an outdated screen is refused. Repeating the same
+  /// review is harmless. The original text and candidates are never
+  /// changed, and no product-wide or lot-wide date is touched.
+  _ida.Future<_i8fnj3lu.PackageObservation> reviewDateObservation(
+    int workspaceId,
+    int observationId,
+    int expectedVersion,
+    String dateKind,
+    String date,
+    String precision,
+  ) => caller.callServerEndpoint<_i8fnj3lu.PackageObservation>(
+    'package',
+    'reviewDateObservation',
+    {
+      'workspaceId': workspaceId,
+      'observationId': observationId,
+      'expectedVersion': expectedVersion,
+      'dateKind': dateKind,
+      'date': date,
+      'precision': precision,
+    },
+  );
+
+  /// Stores the close-up in private storage. Only its author may attach it,
+  /// once; members read it through [readCrop].
+  _ida.Future<_i8fnj3lu.PackageObservation> uploadCrop(
+    int workspaceId,
+    int observationId,
+    _idt.ByteData image,
+  ) => caller.callServerEndpoint<_i8fnj3lu.PackageObservation>(
+    'package',
+    'uploadCrop',
+    {
+      'workspaceId': workspaceId,
+      'observationId': observationId,
+      'image': image,
+    },
+  );
+
+  _ida.Future<_idt.ByteData?> readCrop(
+    int workspaceId,
+    int observationId,
+  ) => caller.callServerEndpoint<_idt.ByteData?>(
+    'package',
+    'readCrop',
+    {
+      'workspaceId': workspaceId,
+      'observationId': observationId,
+    },
+  );
+
+  _ida.Future<List<_i8fnj3lu.PackageObservation>> list(int workspaceId) =>
+      caller.callServerEndpoint<List<_i8fnj3lu.PackageObservation>>(
+        'package',
+        'list',
+        {'workspaceId': workspaceId},
+      );
+
+  /// Live changes for members. Membership is checked on subscribe and again
+  /// before every event; a removed member receives `revoked` and the stream
+  /// ends.
+  _ida.Stream<_ig3g16ho.WorkspaceEvent> watch(int workspaceId) =>
+      caller.callStreamingServerEndpoint<
+        _ida.Stream<_ig3g16ho.WorkspaceEvent>,
+        _ig3g16ho.WorkspaceEvent
+      >(
+        'package',
+        'watch',
+        {'workspaceId': workspaceId},
         {},
       );
 }
@@ -674,6 +814,60 @@ class EndpointScan extends _isc.EndpointRef {
       );
 }
 
+/// Creating a workspace, inviting a second account by a code the owner
+/// hands over in person, and joining. Nothing is ever sent automatically.
+/// {@category Endpoint}
+class EndpointWorkspaces extends _isc.EndpointRef {
+  EndpointWorkspaces(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'workspaces';
+
+  _ida.Future<_idmr1u5f.WorkspaceSummary> create(String name) =>
+      caller.callServerEndpoint<_idmr1u5f.WorkspaceSummary>(
+        'workspaces',
+        'create',
+        {'name': name},
+      );
+
+  _ida.Future<List<_idmr1u5f.WorkspaceSummary>> mine() =>
+      caller.callServerEndpoint<List<_idmr1u5f.WorkspaceSummary>>(
+        'workspaces',
+        'mine',
+        {},
+      );
+
+  /// A single-use code, valid for 48 hours. Owner only. The code is shown
+  /// once; only its hash is stored.
+  _ida.Future<_i63ycyz3.WorkspaceInviteCode> createInvite(int workspaceId) =>
+      caller.callServerEndpoint<_i63ycyz3.WorkspaceInviteCode>(
+        'workspaces',
+        'createInvite',
+        {'workspaceId': workspaceId},
+      );
+
+  _ida.Future<_idmr1u5f.WorkspaceSummary> join(String code) =>
+      caller.callServerEndpoint<_idmr1u5f.WorkspaceSummary>(
+        'workspaces',
+        'join',
+        {'code': code},
+      );
+
+  /// Owner removes a member, or a member leaves. Open streams of the
+  /// removed account end with a `revoked` event.
+  _ida.Future<void> removeMember(
+    int workspaceId,
+    String userId,
+  ) => caller.callServerEndpoint<void>(
+    'workspaces',
+    'removeMember',
+    {
+      'workspaceId': workspaceId,
+      'userId': userId,
+    },
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -743,14 +937,20 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointInspection inspection = EndpointInspection(this);
 
+  late final EndpointLots lots = EndpointLots(this);
+
   late final EndpointMotion motion = EndpointMotion(this);
 
   late final EndpointScoreboard scoreboard = EndpointScoreboard(this);
+
+  late final EndpointPackage package = EndpointPackage(this);
 
   late final EndpointProviderConnection providerConnection =
       EndpointProviderConnection(this);
 
   late final EndpointScan scan = EndpointScan(this);
+
+  late final EndpointWorkspaces workspaces = EndpointWorkspaces(this);
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
@@ -764,10 +964,13 @@ class Client extends _isc.ServerpodClientShared {
     'assist': assist,
     'referenceCatalog': referenceCatalog,
     'inspection': inspection,
+    'lots': lots,
     'motion': motion,
     'scoreboard': scoreboard,
+    'package': package,
     'providerConnection': providerConnection,
     'scan': scan,
+    'workspaces': workspaces,
     'greeting': greeting,
   };
 

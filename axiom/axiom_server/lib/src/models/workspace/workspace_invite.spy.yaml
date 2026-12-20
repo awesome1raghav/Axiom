@@ -1,0 +1,15 @@
+### A single-use join code created by the owner. Only a hash is stored.
+class: WorkspaceInvite
+serverOnly: true
+table: axiom_workspace_invite
+fields:
+  workspaceId: int
+  codeHash: String
+  createdBy: String
+  expiresAt: DateTime
+  usedBy: String?
+  usedAt: DateTime?
+indexes:
+  axiom_workspace_invite_hash:
+    fields: codeHash
+    unique: true

@@ -23,9 +23,12 @@ import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../endpoints/access_endpoint.dart' as _ihssvuzb;
 import '../endpoints/assist_endpoint.dart' as _ipxuy2wf;
 import '../endpoints/inspection_endpoint.dart' as _iezvkxu9;
+import '../endpoints/lots_endpoint.dart' as _i3sln5y5;
 import '../endpoints/motion_endpoint.dart' as _ingqaunp;
+import '../endpoints/package_endpoint.dart' as _i09orams;
 import '../endpoints/provider_connection_endpoint.dart' as _i4dab0g1;
 import '../endpoints/scan_endpoint.dart' as _i5jlder5;
+import '../endpoints/workspaces_endpoint.dart' as _imss87eg;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -77,6 +80,12 @@ class Endpoints extends _is.EndpointDispatch {
           'inspection',
           null,
         ),
+      'lots': _i3sln5y5.LotsEndpoint()
+        ..initialize(
+          server,
+          'lots',
+          null,
+        ),
       'motion': _ingqaunp.MotionEndpoint()
         ..initialize(
           server,
@@ -89,6 +98,12 @@ class Endpoints extends _is.EndpointDispatch {
           'scoreboard',
           null,
         ),
+      'package': _i09orams.PackageEndpoint()
+        ..initialize(
+          server,
+          'package',
+          null,
+        ),
       'providerConnection': _i4dab0g1.ProviderConnectionEndpoint()
         ..initialize(
           server,
@@ -99,6 +114,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'scan',
+          null,
+        ),
+      'workspaces': _imss87eg.WorkspacesEndpoint()
+        ..initialize(
+          server,
+          'workspaces',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -748,6 +769,31 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['lots'] = _is.EndpointConnector(
+      name: 'lots',
+      endpoint: endpoints['lots']!,
+      methodConnectors: {
+        'expiryOrder': _is.MethodConnector(
+          name: 'expiryOrder',
+          params: {
+            'gtin': _is.ParameterDescription(
+              name: 'gtin',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['lots'] as _i3sln5y5.LotsEndpoint).expiryOrder(
+                    session,
+                    params['gtin'],
+                  ),
+        ),
+      },
+    );
     connectors['motion'] = _is.EndpointConnector(
       name: 'motion',
       endpoint: endpoints['motion']!,
@@ -804,6 +850,218 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['scoreboard'] as _ingqaunp.ScoreboardEndpoint).top(
                     session,
                   ),
+        ),
+      },
+    );
+    connectors['package'] = _is.EndpointConnector(
+      name: 'package',
+      endpoint: endpoints['package']!,
+      methodConnectors: {
+        'submitDateObservation': _is.MethodConnector(
+          name: 'submitDateObservation',
+          params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'packageId': _is.ParameterDescription(
+              name: 'packageId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'capturedAt': _is.ParameterDescription(
+              name: 'capturedAt',
+              type: _is.getType<DateTime>(),
+              nullable: false,
+            ),
+            'rawBarcode': _is.ParameterDescription(
+              name: 'rawBarcode',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'barcodeFormat': _is.ParameterDescription(
+              name: 'barcodeFormat',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'printedText': _is.ParameterDescription(
+              name: 'printedText',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'sourceType': _is.ParameterDescription(
+              name: 'sourceType',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'ocrEngine': _is.ParameterDescription(
+              name: 'ocrEngine',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['package'] as _i09orams.PackageEndpoint)
+                  .submitDateObservation(
+                    session,
+                    params['workspaceId'],
+                    params['packageId'],
+                    params['capturedAt'],
+                    params['rawBarcode'],
+                    params['barcodeFormat'],
+                    params['printedText'],
+                    params['sourceType'],
+                    params['ocrEngine'],
+                  ),
+        ),
+        'reviewDateObservation': _is.MethodConnector(
+          name: 'reviewDateObservation',
+          params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'observationId': _is.ParameterDescription(
+              name: 'observationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'expectedVersion': _is.ParameterDescription(
+              name: 'expectedVersion',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'dateKind': _is.ParameterDescription(
+              name: 'dateKind',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'date': _is.ParameterDescription(
+              name: 'date',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'precision': _is.ParameterDescription(
+              name: 'precision',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['package'] as _i09orams.PackageEndpoint)
+                  .reviewDateObservation(
+                    session,
+                    params['workspaceId'],
+                    params['observationId'],
+                    params['expectedVersion'],
+                    params['dateKind'],
+                    params['date'],
+                    params['precision'],
+                  ),
+        ),
+        'uploadCrop': _is.MethodConnector(
+          name: 'uploadCrop',
+          params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'observationId': _is.ParameterDescription(
+              name: 'observationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'image': _is.ParameterDescription(
+              name: 'image',
+              type: _is.getType<_idt.ByteData>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['package'] as _i09orams.PackageEndpoint)
+                  .uploadCrop(
+                    session,
+                    params['workspaceId'],
+                    params['observationId'],
+                    params['image'],
+                  ),
+        ),
+        'readCrop': _is.MethodConnector(
+          name: 'readCrop',
+          params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'observationId': _is.ParameterDescription(
+              name: 'observationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['package'] as _i09orams.PackageEndpoint).readCrop(
+                    session,
+                    params['workspaceId'],
+                    params['observationId'],
+                  ),
+        ),
+        'list': _is.MethodConnector(
+          name: 'list',
+          params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['package'] as _i09orams.PackageEndpoint).list(
+                    session,
+                    params['workspaceId'],
+                  ),
+        ),
+        'watch': _is.MethodStreamConnector(
+          name: 'watch',
+          params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          streamParams: {},
+          returnType: _is.MethodStreamReturnType.streamType,
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) => (endpoints['package'] as _i09orams.PackageEndpoint).watch(
+                session,
+                params['workspaceId'],
+              ),
         ),
       },
     );
@@ -953,6 +1211,109 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['observationId'],
                   ),
+        ),
+      },
+    );
+    connectors['workspaces'] = _is.EndpointConnector(
+      name: 'workspaces',
+      endpoint: endpoints['workspaces']!,
+      methodConnectors: {
+        'create': _is.MethodConnector(
+          name: 'create',
+          params: {
+            'name': _is.ParameterDescription(
+              name: 'name',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['workspaces'] as _imss87eg.WorkspacesEndpoint)
+                      .create(
+                        session,
+                        params['name'],
+                      ),
+        ),
+        'mine': _is.MethodConnector(
+          name: 'mine',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['workspaces'] as _imss87eg.WorkspacesEndpoint)
+                      .mine(session),
+        ),
+        'createInvite': _is.MethodConnector(
+          name: 'createInvite',
+          params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['workspaces'] as _imss87eg.WorkspacesEndpoint)
+                      .createInvite(
+                        session,
+                        params['workspaceId'],
+                      ),
+        ),
+        'join': _is.MethodConnector(
+          name: 'join',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['workspaces'] as _imss87eg.WorkspacesEndpoint)
+                      .join(
+                        session,
+                        params['code'],
+                      ),
+        ),
+        'removeMember': _is.MethodConnector(
+          name: 'removeMember',
+          params: {
+            'workspaceId': _is.ParameterDescription(
+              name: 'workspaceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['workspaces'] as _imss87eg.WorkspacesEndpoint)
+                      .removeMember(
+                        session,
+                        params['workspaceId'],
+                        params['userId'],
+                      ),
         ),
       },
     );

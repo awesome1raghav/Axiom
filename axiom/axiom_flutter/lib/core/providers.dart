@@ -10,6 +10,8 @@ import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import 'answers/answer_service.dart';
+import 'voice/session_voice_tools.dart';
+import 'workspace/workspace_gateway.dart';
 import 'scan/scan_lookup.dart';
 import 'answers/server_routes.dart';
 import 'domain/domain.dart';
@@ -95,6 +97,38 @@ final scanLookupProvider = Provider<ScanLookup>((ref) {
   ref.onDispose(lookup.dispose);
   return lookup;
 });
+
+final lotsGatewayProvider = Provider<LotsGateway?>((ref) {
+  final client = ref.watch(inspectionClientProvider);
+  final account = ref.watch(inspectionAccountProvider);
+  return client == null || account == null
+      ? null
+      : ServerpodLotsGateway(client);
+});
+
+final workspaceGatewayProvider = Provider<WorkspaceGateway?>((ref) {
+  final client = ref.watch(inspectionClientProvider);
+  final account = ref.watch(inspectionAccountProvider);
+  return client == null || account == null
+      ? null
+      : ServerpodWorkspaceGateway(client);
+});
+
+/// The workspace new packages go to, per account and app run.
+final activeWorkspaceProvider =
+    NotifierProvider<ActiveWorkspace, api.WorkspaceSummary?>(
+      ActiveWorkspace.new,
+    );
+
+class ActiveWorkspace extends Notifier<api.WorkspaceSummary?> {
+  @override
+  api.WorkspaceSummary? build() {
+    ref.watch(inspectionAccountProvider);
+    return null;
+  }
+
+  void choose(api.WorkspaceSummary? workspace) => state = workspace;
+}
 
 final inspectionAccountProvider = NotifierProvider<InspectionAccount, String?>(
   InspectionAccount.new,
@@ -368,7 +402,7 @@ final sessionProvider = FutureProvider.autoDispose
       // session that has since been edited or deleted.
       ref.watch(sessionsProvider);
       return ref.watch(sessionRepositoryProvider).session(id);
-    });
+    }, retry: (_, _) => null);
 
 final sessionSyncProvider = FutureProvider.autoDispose
     .family<ShareState, String>((

@@ -1,0 +1,5 @@
+### A freshly created join code, shown once to the owner.
+class: WorkspaceInviteCode
+fields:
+  code: String
+  expiresAt: DateTime

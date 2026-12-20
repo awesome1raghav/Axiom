@@ -1,0 +1,7 @@
+### A shared space whose members see each other's package evidence.
+class: Workspace
+table: axiom_workspace
+fields:
+  name: String
+  ownerId: String
+  createdAt: DateTime

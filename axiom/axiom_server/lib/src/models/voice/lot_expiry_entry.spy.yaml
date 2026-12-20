@@ -1,0 +1,14 @@
+### One dated lot or package, in the order it expires.
+class: LotExpiryEntry
+fields:
+  ### Null when the package's batch is not known.
+  lotCode: String?
+  ### YYYY-MM-DD, or YYYY-MM for month precision.
+  date: String
+  ### day or month.
+  precision: String
+  ### expiry, use_by or best_before.
+  kind: String
+  ### registry, demo_registry or package_review.
+  source: String
+  detail: String

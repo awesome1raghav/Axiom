@@ -6,6 +6,7 @@ import '../../app/routes.dart';
 import '../../app/tokens.dart';
 import '../../core/domain/domain.dart';
 import '../../core/providers.dart';
+import '../../core/ports/ports.dart';
 import '../../shared/failure_text.dart';
 import '../../shared/widgets/actions.dart';
 import '../../shared/widgets/axiom_icons.dart';
@@ -18,6 +19,8 @@ import '../../shared/widgets/sheets.dart';
 import '../../shared/widgets/states.dart';
 import 'ask_composer.dart';
 import 'dictation_sheet.dart';
+import 'session_voice_bar.dart';
+import 'spatial_model_panel.dart';
 import 'workspace_sheets.dart';
 
 /// F05 — the object workspace.
@@ -59,6 +62,13 @@ class _WorkspacePageState extends ConsumerState<WorkspacePage> {
   void toggleComponent(String id) => setState(() {
     _selectionModified = true;
     _selectedComponentId = _selectedComponentId == id ? null : id;
+  });
+
+  /// Voice "show the connector": select the part and show it in 3D.
+  void showPart(ComponentRef part) => setState(() {
+    _selectionModified = true;
+    _selectedComponentId = part.id;
+    _mode = ViewMode.spatial;
   });
 
   void setEvidenceFilter(EvidenceKind? kind) =>
@@ -304,11 +314,32 @@ class _WorkspacePageState extends ConsumerState<WorkspacePage> {
       AsyncError(:final error) => AxiomScaffold(
         topBar: AxiomTopBar(
           title: 'Session',
-          onBack: () => Navigator.of(context).maybePop(),
+          onBack: () =>
+              Navigator.of(context).pushReplacementNamed(AxiomRoutes.sessions),
         ),
-        body: InlineError(
-          message: messageFor(error),
-          onRetry: () => ref.invalidate(sessionProvider(widget.sessionId)),
+        body: EmptyState(
+          title: error is AxiomFailure && error.kind == FailureKind.notFound
+              ? ref.watch(inspectionAccountProvider) == null
+                    ? 'Session unavailable while signed out'
+                    : 'Session not found'
+              : 'Session unavailable',
+          body: error is AxiomFailure && error.kind == FailureKind.notFound
+              ? 'This session may belong to another account or may have been '
+                    'removed. Temporary sessions do not survive closing the app.'
+              : messageFor(error),
+          actionLabel: 'Back to sessions',
+          onAction: () =>
+              Navigator.of(context).pushReplacementNamed(AxiomRoutes.sessions),
+          secondaryLabel: ref.watch(inspectionAccountProvider) == null
+              ? 'Sign in'
+              : 'Try again',
+          onSecondary: () {
+            if (ref.read(inspectionAccountProvider) == null) {
+              Navigator.of(context).pushNamed(AxiomRoutes.settings);
+            } else {
+              ref.invalidate(sessionProvider(widget.sessionId));
+            }
+          },
         ),
       ),
       AsyncLoading() => const AxiomScaffold(
@@ -368,6 +399,21 @@ class _Workspace extends ConsumerWidget {
             mode: state._mode,
             onSelect: state.selectMode,
           ),
+          if (session.isIdentified)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AxiomSpace.lg,
+                AxiomSpace.sm,
+                AxiomSpace.lg,
+                0,
+              ),
+              child: SessionVoiceBar(
+                parts: components,
+                sources: sources,
+                selectedId: state._selectedComponentId,
+                onShowPart: state.showPart,
+              ),
+            ),
           if (state._notice != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(
@@ -400,6 +446,7 @@ class _Workspace extends ConsumerWidget {
                 components: components,
                 selectedId: state._selectedComponentId,
                 hasModel: hasModel,
+                modelAsset: detail?.value?.reference.modelAsset,
                 loading: detail?.isLoading ?? false,
                 onSelect: state.toggleComponent,
                 onOpenPart: (component) => showAxiomSheet(
@@ -598,10 +645,13 @@ class _SpatialView extends StatelessWidget {
     required this.components,
     required this.selectedId,
     required this.hasModel,
+    required this.modelAsset,
     required this.loading,
     required this.onSelect,
     required this.onOpenPart,
   });
+
+  final String? modelAsset;
 
   final InspectionSession session;
   final List<ComponentRef> components;
@@ -633,7 +683,19 @@ class _SpatialView extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(gutter, AxiomSpace.lg, gutter, gutter),
       children: [
-        ModelFallback(available: hasModel),
+        if (hasModel && modelAsset != null)
+          SpatialModelPanel(
+            modelAsset: modelAsset!,
+            components: components,
+            selectedId: selectedId,
+            revisionStatus: session.revisionStatus,
+            onTapPart: (part) {
+              if (part.id != selectedId) onSelect(part.id);
+              onOpenPart(part);
+            },
+          )
+        else
+          ModelFallback(available: hasModel),
         const SizedBox(height: AxiomSpace.xl),
         SectionHeader(
           title: 'Documented parts',

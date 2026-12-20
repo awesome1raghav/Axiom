@@ -32,6 +32,16 @@ import 'package:axiom_server/src/generated/motion_challenge.dart' as _ipsyrzjc;
 import 'package:axiom_server/src/generated/motion_standing.dart' as _io7pfmtl;
 import 'package:axiom_server/src/generated/scan/scan_resolution.dart'
     as _idqk86dj;
+import 'package:axiom_server/src/generated/voice/lot_expiry_answer.dart'
+    as _i8iax4hf;
+import 'package:axiom_server/src/generated/workspace/package_observation.dart'
+    as _iipd8ntn;
+import 'package:axiom_server/src/generated/workspace/workspace_event.dart'
+    as _i5prlp01;
+import 'package:axiom_server/src/generated/workspace/workspace_invite_code.dart'
+    as _ius766x1;
+import 'package:axiom_server/src/generated/workspace/workspace_summary.dart'
+    as _i121ap83;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -183,13 +193,19 @@ class TestEndpoints {
 
   late final _InspectionEndpoint inspection;
 
+  late final _LotsEndpoint lots;
+
   late final _MotionEndpoint motion;
 
   late final _ScoreboardEndpoint scoreboard;
 
+  late final _PackageEndpoint package;
+
   late final _ProviderConnectionEndpoint providerConnection;
 
   late final _ScanEndpoint scan;
+
+  late final _WorkspacesEndpoint workspaces;
 
   late final _GreetingEndpoint greeting;
 }
@@ -225,6 +241,10 @@ class _InternalTestEndpoints extends TestEndpoints
       endpoints,
       serializationManager,
     );
+    lots = _LotsEndpoint(
+      endpoints,
+      serializationManager,
+    );
     motion = _MotionEndpoint(
       endpoints,
       serializationManager,
@@ -233,11 +253,19 @@ class _InternalTestEndpoints extends TestEndpoints
       endpoints,
       serializationManager,
     );
+    package = _PackageEndpoint(
+      endpoints,
+      serializationManager,
+    );
     providerConnection = _ProviderConnectionEndpoint(
       endpoints,
       serializationManager,
     );
     scan = _ScanEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    workspaces = _WorkspacesEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1208,6 +1236,48 @@ class _InspectionEndpoint {
   }
 }
 
+class _LotsEndpoint {
+  _LotsEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i8iax4hf.LotExpiryAnswer> expiryOrder(
+    _ist.TestSessionBuilder sessionBuilder,
+    String? gtin,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'lots',
+            method: 'expiryOrder',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'lots',
+          methodName: 'expiryOrder',
+          parameters: _ist.testObjectToJson({'gtin': gtin}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i8iax4hf.LotExpiryAnswer>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _MotionEndpoint {
   _MotionEndpoint(
     this._endpointDispatch,
@@ -1322,6 +1392,243 @@ class _ScoreboardEndpoint {
         await _localUniqueSession.close();
       }
     });
+  }
+}
+
+class _PackageEndpoint {
+  _PackageEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iipd8ntn.PackageObservation> submitDateObservation(
+    _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
+    String packageId,
+    DateTime capturedAt,
+    String? rawBarcode,
+    String? barcodeFormat,
+    String? printedText,
+    String sourceType,
+    String? ocrEngine,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'package',
+            method: 'submitDateObservation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'package',
+          methodName: 'submitDateObservation',
+          parameters: _ist.testObjectToJson({
+            'workspaceId': workspaceId,
+            'packageId': packageId,
+            'capturedAt': capturedAt,
+            'rawBarcode': rawBarcode,
+            'barcodeFormat': barcodeFormat,
+            'printedText': printedText,
+            'sourceType': sourceType,
+            'ocrEngine': ocrEngine,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iipd8ntn.PackageObservation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iipd8ntn.PackageObservation> reviewDateObservation(
+    _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
+    int observationId,
+    int expectedVersion,
+    String dateKind,
+    String date,
+    String precision,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'package',
+            method: 'reviewDateObservation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'package',
+          methodName: 'reviewDateObservation',
+          parameters: _ist.testObjectToJson({
+            'workspaceId': workspaceId,
+            'observationId': observationId,
+            'expectedVersion': expectedVersion,
+            'dateKind': dateKind,
+            'date': date,
+            'precision': precision,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iipd8ntn.PackageObservation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iipd8ntn.PackageObservation> uploadCrop(
+    _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
+    int observationId,
+    _idt.ByteData image,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'package',
+            method: 'uploadCrop',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'package',
+          methodName: 'uploadCrop',
+          parameters: _ist.testObjectToJson({
+            'workspaceId': workspaceId,
+            'observationId': observationId,
+            'image': image,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iipd8ntn.PackageObservation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_idt.ByteData?> readCrop(
+    _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
+    int observationId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'package',
+            method: 'readCrop',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'package',
+          methodName: 'readCrop',
+          parameters: _ist.testObjectToJson({
+            'workspaceId': workspaceId,
+            'observationId': observationId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_idt.ByteData?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_iipd8ntn.PackageObservation>> list(
+    _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'package',
+            method: 'list',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'package',
+          methodName: 'list',
+          parameters: _ist.testObjectToJson({'workspaceId': workspaceId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iipd8ntn.PackageObservation>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Stream<_i5prlp01.WorkspaceEvent> watch(
+    _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
+  ) {
+    var _localTestStreamManager =
+        _ist.TestStreamManager<_i5prlp01.WorkspaceEvent>();
+    _ist.callStreamFunctionAndHandleExceptions(
+      () async {
+        var _localUniqueSession =
+            (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+              endpoint: 'package',
+              method: 'watch',
+            );
+        var _localCallContext = await _endpointDispatch
+            .getMethodStreamCallContext(
+              createSessionCallback: (_) => _localUniqueSession,
+              endpointPath: 'package',
+              methodName: 'watch',
+              arguments: {'workspaceId': workspaceId},
+              requestedInputStreams: [],
+              serializationManager: _serializationManager,
+            );
+        await _localTestStreamManager.callStreamMethod(
+          _localCallContext,
+          _localUniqueSession,
+          {},
+        );
+      },
+      _localTestStreamManager.outputStreamController,
+    );
+    return _localTestStreamManager.outputStreamController.stream;
   }
 }
 
@@ -1536,6 +1843,175 @@ class _ScanEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_idqk86dj.ScanResolution>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _WorkspacesEndpoint {
+  _WorkspacesEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i121ap83.WorkspaceSummary> create(
+    _ist.TestSessionBuilder sessionBuilder,
+    String name,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'workspaces',
+            method: 'create',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'workspaces',
+          methodName: 'create',
+          parameters: _ist.testObjectToJson({'name': name}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i121ap83.WorkspaceSummary>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i121ap83.WorkspaceSummary>> mine(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'workspaces',
+            method: 'mine',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'workspaces',
+          methodName: 'mine',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i121ap83.WorkspaceSummary>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ius766x1.WorkspaceInviteCode> createInvite(
+    _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'workspaces',
+            method: 'createInvite',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'workspaces',
+          methodName: 'createInvite',
+          parameters: _ist.testObjectToJson({'workspaceId': workspaceId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ius766x1.WorkspaceInviteCode>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i121ap83.WorkspaceSummary> join(
+    _ist.TestSessionBuilder sessionBuilder,
+    String code,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'workspaces',
+            method: 'join',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'workspaces',
+          methodName: 'join',
+          parameters: _ist.testObjectToJson({'code': code}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i121ap83.WorkspaceSummary>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<void> removeMember(
+    _ist.TestSessionBuilder sessionBuilder,
+    int workspaceId,
+    String userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'workspaces',
+            method: 'removeMember',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'workspaces',
+          methodName: 'removeMember',
+          parameters: _ist.testObjectToJson({
+            'workspaceId': workspaceId,
+            'userId': userId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<void>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

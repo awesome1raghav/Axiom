@@ -47,6 +47,7 @@ abstract final class InspectionCatalogData {
     CatalogComponent(
       id: 'cmp-ta1-housing',
       referenceId: 'ref-ta1',
+      modelNodeName: 'cmp-ta1-housing',
       name: 'Housing',
       description:
           'Open frame that carries the shaft supports. Unpowered on this '
@@ -60,6 +61,7 @@ abstract final class InspectionCatalogData {
     CatalogComponent(
       id: 'cmp-ta1-shaft',
       referenceId: 'ref-ta1',
+      modelNodeName: 'cmp-ta1-shaft',
       name: 'Drive shaft',
       description: 'Hand-turned shaft, 12 mm, running between two supports.',
       relations: [
@@ -71,6 +73,7 @@ abstract final class InspectionCatalogData {
     CatalogComponent(
       id: 'cmp-ta1-bearing',
       referenceId: 'ref-ta1',
+      modelNodeName: 'cmp-ta1-bearing',
       name: 'Bearing block',
       description: 'Split block holding the shaft at the drive end.',
       relations: [
@@ -82,6 +85,7 @@ abstract final class InspectionCatalogData {
     CatalogComponent(
       id: 'cmp-ta1-coupling',
       referenceId: 'ref-ta1',
+      modelNodeName: 'cmp-ta1-coupling',
       name: 'Coupling',
       description: 'Jaw coupling at the free end. Removed on some units.',
       relations: [
@@ -92,6 +96,7 @@ abstract final class InspectionCatalogData {
     CatalogComponent(
       id: 'cmp-ta1-sensor-mount',
       referenceId: 'ref-ta1',
+      modelNodeName: 'cmp-ta1-sensor-mount',
       name: 'Sensor mount',
       description:
           'Bracket for an optional sensor. Nothing is fitted on the sample.',
@@ -130,7 +135,8 @@ abstract final class InspectionCatalogData {
   static final CatalogReference trainingAssemblyOne = CatalogReference(
     id: 'ref-ta1',
     name: 'Training Assembly TA-1 (sample)',
-    availability: 'modelUnavailable',
+    availability: 'complete',
+    modelAsset: 'assets/models/ta1-rev-a.glb',
     summary:
         'An unpowered teaching rig: an open frame, a hand-turned shaft and a '
         'split bearing block. Used here to exercise the interface without '

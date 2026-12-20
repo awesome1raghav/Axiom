@@ -17,6 +17,7 @@ abstract final class AxiomRoutes {
 
   // The preserved accelerometer demo from the scaffold.
   static const String pocket = '/pocket';
+  static const String shared = '/shared';
 
   static String session(String id) => '/sessions/$id';
   static String sessionGuide(String id) => '/sessions/$id/guide';
@@ -64,6 +65,7 @@ enum AxiomRouteKind {
   guide,
   settings,
   pocket,
+  shared,
   unknown,
 }
 
@@ -114,6 +116,8 @@ class AxiomRouteMatch {
         return at(AxiomRouteKind.settings);
       case 'pocket':
         return at(AxiomRouteKind.pocket);
+      case 'shared':
+        return at(AxiomRouteKind.shared);
       case 'scan':
         if (parts.length == 1) return at(AxiomRouteKind.scan);
         if (parts[1] == 'review') return at(AxiomRouteKind.scanReview);

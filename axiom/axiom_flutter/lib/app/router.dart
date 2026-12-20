@@ -1,3 +1,4 @@
+import '../features/shared/shared_evidence_page.dart';
 import 'package:flutter/widgets.dart';
 
 import '../features/library/reference_page.dart';
@@ -37,6 +38,7 @@ abstract final class AxiomRouter {
       ),
       AxiomRouteKind.settings => _page(settings, const SettingsPage()),
       AxiomRouteKind.pocket => _page(settings, const PocketScreen()),
+      AxiomRouteKind.shared => _page(settings, const SharedEvidencePage()),
 
       AxiomRouteKind.scanLive => _page(
         settings,

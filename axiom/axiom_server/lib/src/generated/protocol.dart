@@ -16,6 +16,10 @@ import 'package:axiom_server/src/generated/assist/visual_match.dart'
 import 'package:axiom_server/src/generated/inspection/inspection_entry.dart'
     as _igsuebqk;
 import 'package:axiom_server/src/generated/motion_standing.dart' as _io7pfmtl;
+import 'package:axiom_server/src/generated/workspace/package_observation.dart'
+    as _iipd8ntn;
+import 'package:axiom_server/src/generated/workspace/workspace_summary.dart'
+    as _i121ap83;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
@@ -56,6 +60,17 @@ import 'scan/scan_failure.dart' as _ifrtf0xw;
 import 'scan/scan_observation.dart' as _iaz617m6;
 import 'scan/scan_product.dart' as _i94g6k52;
 import 'scan/scan_resolution.dart' as _igq7rj3r;
+import 'voice/lot_expiry_answer.dart' as _iprmmzzi;
+import 'voice/lot_expiry_entry.dart' as _i1s0ba0e;
+import 'workspace/date_candidate.dart' as _isypbpqw;
+import 'workspace/package_observation.dart' as _iknng8jy;
+import 'workspace/workspace.dart' as _izu1j8fh;
+import 'workspace/workspace_event.dart' as _i70pj6je;
+import 'workspace/workspace_failure.dart' as _izkarupd;
+import 'workspace/workspace_invite.dart' as _iwkqn114;
+import 'workspace/workspace_invite_code.dart' as _iry9igce;
+import 'workspace/workspace_member.dart' as _iphtjmkt;
+import 'workspace/workspace_summary.dart' as _ik8kt5z4;
 export 'access_request.dart';
 export 'assist/assist_failure.dart';
 export 'assist/provider_connections.dart';
@@ -90,6 +105,17 @@ export 'scan/scan_failure.dart';
 export 'scan/scan_observation.dart';
 export 'scan/scan_product.dart';
 export 'scan/scan_resolution.dart';
+export 'voice/lot_expiry_answer.dart';
+export 'voice/lot_expiry_entry.dart';
+export 'workspace/date_candidate.dart';
+export 'workspace/package_observation.dart';
+export 'workspace/workspace.dart';
+export 'workspace/workspace_event.dart';
+export 'workspace/workspace_failure.dart';
+export 'workspace/workspace_invite.dart';
+export 'workspace/workspace_invite_code.dart';
+export 'workspace/workspace_member.dart';
+export 'workspace/workspace_summary.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -138,6 +164,17 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iaz617m6.ScanObservation>,
           _is.getType<_i94g6k52.ScanProduct>,
           _is.getType<_igq7rj3r.ScanResolution>,
+          _is.getType<_iprmmzzi.LotExpiryAnswer>,
+          _is.getType<_i1s0ba0e.LotExpiryEntry>,
+          _is.getType<_isypbpqw.DateCandidate>,
+          _is.getType<_iknng8jy.PackageObservation>,
+          _is.getType<_izu1j8fh.Workspace>,
+          _is.getType<_i70pj6je.WorkspaceEvent>,
+          _is.getType<_izkarupd.WorkspaceFailure>,
+          _is.getType<_iwkqn114.WorkspaceInvite>,
+          _is.getType<_iry9igce.WorkspaceInviteCode>,
+          _is.getType<_iphtjmkt.WorkspaceMember>,
+          _is.getType<_ik8kt5z4.WorkspaceSummary>,
           _is.getType<_iedvxlxo.AccessRequest?>,
           _is.getType<_i0y425vo.AssistFailure?>,
           _is.getType<_i26x095g.ProviderConnections?>,
@@ -172,6 +209,17 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iaz617m6.ScanObservation?>,
           _is.getType<_i94g6k52.ScanProduct?>,
           _is.getType<_igq7rj3r.ScanResolution?>,
+          _is.getType<_iprmmzzi.LotExpiryAnswer?>,
+          _is.getType<_i1s0ba0e.LotExpiryEntry?>,
+          _is.getType<_isypbpqw.DateCandidate?>,
+          _is.getType<_iknng8jy.PackageObservation?>,
+          _is.getType<_izu1j8fh.Workspace?>,
+          _is.getType<_i70pj6je.WorkspaceEvent?>,
+          _is.getType<_izkarupd.WorkspaceFailure?>,
+          _is.getType<_iwkqn114.WorkspaceInvite?>,
+          _is.getType<_iry9igce.WorkspaceInviteCode?>,
+          _is.getType<_iphtjmkt.WorkspaceMember?>,
+          _is.getType<_ik8kt5z4.WorkspaceSummary?>,
           _is.getType<List<String>>,
           _is.getType<List<_ikjqikef.CatalogRelation>>,
           _is.getType<List<_ikjqikef.CatalogRelation>?>,
@@ -188,10 +236,14 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<int>>,
           _is.getType<List<_i0hf1cok.ProductLot>>,
           _is.getType<List<_io2s7vu4.ScanEvidence>>,
+          _is.getType<List<_i1s0ba0e.LotExpiryEntry>>,
+          _is.getType<List<_isypbpqw.DateCandidate>>,
           _is.getType<List<_io8pggkg.VisualMatch>>,
           _is.getType<List<_igsuebqk.InspectionEntry>>,
           _is.getType<List<int>>,
           _is.getType<List<_io7pfmtl.MotionStanding>>,
+          _is.getType<List<_iipd8ntn.PackageObservation>>,
+          _is.getType<List<_i121ap83.WorkspaceSummary>>,
         ],
         modules: const [
           _iais.Protocol.new,
@@ -233,6 +285,17 @@ class Protocol extends _is.DatabaseSerializationManager
           'ScanObservation',
           'ScanProduct',
           'ScanResolution',
+          'LotExpiryAnswer',
+          'LotExpiryEntry',
+          'DateCandidate',
+          'PackageObservation',
+          'Workspace',
+          'WorkspaceEvent',
+          'WorkspaceFailure',
+          'WorkspaceInvite',
+          'WorkspaceInviteCode',
+          'WorkspaceMember',
+          'WorkspaceSummary',
         ],
       );
 
@@ -521,6 +584,233 @@ class Protocol extends _is.DatabaseSerializationManager
             _isp.IndexElementDefinition(
               type: _isp.IndexElementDefinitionType.column,
               definition: 'startedAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'axiom_package_observation',
+      dartName: 'PackageObservation',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'workspaceId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'packageId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'authorId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'capturedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'receivedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'rawBarcode',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'barcodeFormat',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gtin',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lotCode',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lotId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'productName',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'barcodeDate',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'printedText',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'sourceType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'ocrEngine',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'candidates',
+          columnType: _isp.ColumnType.json,
+          isNullable: false,
+          dartType: 'List<protocol:DateCandidate>',
+        ),
+        _isp.ColumnDefinition(
+          name: 'candidateDate',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'candidateKind',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'candidatePrecision',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'issues',
+          columnType: _isp.ColumnType.json,
+          isNullable: false,
+          dartType: 'List<String>',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'confirmedDate',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'confirmedKind',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'confirmedPrecision',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'reviewedBy',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'reviewedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'version',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'cropPath',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'cropMime',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_package_obs_unique',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'packageId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'axiom_package_obs_workspace',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'capturedAt',
             ),
           ],
           type: 'btree',
@@ -885,6 +1175,183 @@ class Protocol extends _is.DatabaseSerializationManager
       ],
       managed: true,
     ),
+    _isp.TableDefinition(
+      name: 'axiom_workspace',
+      dartName: 'Workspace',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'name',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'ownerId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'axiom_workspace_invite',
+      dartName: 'WorkspaceInvite',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'workspaceId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'codeHash',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdBy',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'expiresAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'usedBy',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'usedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_workspace_invite_hash',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'codeHash',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'axiom_workspace_member',
+      dartName: 'WorkspaceMember',
+      schema: 'public',
+      module: 'axiom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'workspaceId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'userId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'role',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'joinedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'axiom_workspace_member_unique',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'axiom_workspace_member_user',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
   ];
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -1012,6 +1479,39 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _igq7rj3r.ScanResolution) {
       return _igq7rj3r.ScanResolution.fromJson(data) as T;
+    }
+    if (t == _iprmmzzi.LotExpiryAnswer) {
+      return _iprmmzzi.LotExpiryAnswer.fromJson(data) as T;
+    }
+    if (t == _i1s0ba0e.LotExpiryEntry) {
+      return _i1s0ba0e.LotExpiryEntry.fromJson(data) as T;
+    }
+    if (t == _isypbpqw.DateCandidate) {
+      return _isypbpqw.DateCandidate.fromJson(data) as T;
+    }
+    if (t == _iknng8jy.PackageObservation) {
+      return _iknng8jy.PackageObservation.fromJson(data) as T;
+    }
+    if (t == _izu1j8fh.Workspace) {
+      return _izu1j8fh.Workspace.fromJson(data) as T;
+    }
+    if (t == _i70pj6je.WorkspaceEvent) {
+      return _i70pj6je.WorkspaceEvent.fromJson(data) as T;
+    }
+    if (t == _izkarupd.WorkspaceFailure) {
+      return _izkarupd.WorkspaceFailure.fromJson(data) as T;
+    }
+    if (t == _iwkqn114.WorkspaceInvite) {
+      return _iwkqn114.WorkspaceInvite.fromJson(data) as T;
+    }
+    if (t == _iry9igce.WorkspaceInviteCode) {
+      return _iry9igce.WorkspaceInviteCode.fromJson(data) as T;
+    }
+    if (t == _iphtjmkt.WorkspaceMember) {
+      return _iphtjmkt.WorkspaceMember.fromJson(data) as T;
+    }
+    if (t == _ik8kt5z4.WorkspaceSummary) {
+      return _ik8kt5z4.WorkspaceSummary.fromJson(data) as T;
     }
     if (t == _is.getType<_iedvxlxo.AccessRequest?>()) {
       return (data != null ? _iedvxlxo.AccessRequest.fromJson(data) : null)
@@ -1144,6 +1644,51 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _igq7rj3r.ScanResolution.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_iprmmzzi.LotExpiryAnswer?>()) {
+      return (data != null ? _iprmmzzi.LotExpiryAnswer.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i1s0ba0e.LotExpiryEntry?>()) {
+      return (data != null ? _i1s0ba0e.LotExpiryEntry.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_isypbpqw.DateCandidate?>()) {
+      return (data != null ? _isypbpqw.DateCandidate.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iknng8jy.PackageObservation?>()) {
+      return (data != null ? _iknng8jy.PackageObservation.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_izu1j8fh.Workspace?>()) {
+      return (data != null ? _izu1j8fh.Workspace.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i70pj6je.WorkspaceEvent?>()) {
+      return (data != null ? _i70pj6je.WorkspaceEvent.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_izkarupd.WorkspaceFailure?>()) {
+      return (data != null ? _izkarupd.WorkspaceFailure.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iwkqn114.WorkspaceInvite?>()) {
+      return (data != null ? _iwkqn114.WorkspaceInvite.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iry9igce.WorkspaceInviteCode?>()) {
+      return (data != null
+              ? _iry9igce.WorkspaceInviteCode.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_iphtjmkt.WorkspaceMember?>()) {
+      return (data != null ? _iphtjmkt.WorkspaceMember.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ik8kt5z4.WorkspaceSummary?>()) {
+      return (data != null ? _ik8kt5z4.WorkspaceSummary.fromJson(data) : null)
+          as T;
+    }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
@@ -1236,6 +1781,18 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == List<_i1s0ba0e.LotExpiryEntry>) {
+      return (data as List)
+              .map((e) => deserialize<_i1s0ba0e.LotExpiryEntry>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_isypbpqw.DateCandidate>) {
+      return (data as List)
+              .map((e) => deserialize<_isypbpqw.DateCandidate>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_io8pggkg.VisualMatch>) {
       return (data as List)
               .map((e) => deserialize<_io8pggkg.VisualMatch>(e))
@@ -1254,6 +1811,18 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<_io7pfmtl.MotionStanding>) {
       return (data as List)
               .map((e) => deserialize<_io7pfmtl.MotionStanding>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iipd8ntn.PackageObservation>) {
+      return (data as List)
+              .map((e) => deserialize<_iipd8ntn.PackageObservation>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i121ap83.WorkspaceSummary>) {
+      return (data as List)
+              .map((e) => deserialize<_i121ap83.WorkspaceSummary>(e))
               .toList()
           as T;
     }
@@ -1306,6 +1875,17 @@ class Protocol extends _is.DatabaseSerializationManager
       _iaz617m6.ScanObservation => 'ScanObservation',
       _i94g6k52.ScanProduct => 'ScanProduct',
       _igq7rj3r.ScanResolution => 'ScanResolution',
+      _iprmmzzi.LotExpiryAnswer => 'LotExpiryAnswer',
+      _i1s0ba0e.LotExpiryEntry => 'LotExpiryEntry',
+      _isypbpqw.DateCandidate => 'DateCandidate',
+      _iknng8jy.PackageObservation => 'PackageObservation',
+      _izu1j8fh.Workspace => 'Workspace',
+      _i70pj6je.WorkspaceEvent => 'WorkspaceEvent',
+      _izkarupd.WorkspaceFailure => 'WorkspaceFailure',
+      _iwkqn114.WorkspaceInvite => 'WorkspaceInvite',
+      _iry9igce.WorkspaceInviteCode => 'WorkspaceInviteCode',
+      _iphtjmkt.WorkspaceMember => 'WorkspaceMember',
+      _ik8kt5z4.WorkspaceSummary => 'WorkspaceSummary',
       _ => null,
     };
   }
@@ -1388,6 +1968,28 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'ScanProduct';
       case _igq7rj3r.ScanResolution():
         return 'ScanResolution';
+      case _iprmmzzi.LotExpiryAnswer():
+        return 'LotExpiryAnswer';
+      case _i1s0ba0e.LotExpiryEntry():
+        return 'LotExpiryEntry';
+      case _isypbpqw.DateCandidate():
+        return 'DateCandidate';
+      case _iknng8jy.PackageObservation():
+        return 'PackageObservation';
+      case _izu1j8fh.Workspace():
+        return 'Workspace';
+      case _i70pj6je.WorkspaceEvent():
+        return 'WorkspaceEvent';
+      case _izkarupd.WorkspaceFailure():
+        return 'WorkspaceFailure';
+      case _iwkqn114.WorkspaceInvite():
+        return 'WorkspaceInvite';
+      case _iry9igce.WorkspaceInviteCode():
+        return 'WorkspaceInviteCode';
+      case _iphtjmkt.WorkspaceMember():
+        return 'WorkspaceMember';
+      case _ik8kt5z4.WorkspaceSummary():
+        return 'WorkspaceSummary';
     }
     className = _iais.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -1516,6 +2118,39 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'ScanResolution') {
       return deserialize<_igq7rj3r.ScanResolution>(data['data']);
     }
+    if (dataClassName == 'LotExpiryAnswer') {
+      return deserialize<_iprmmzzi.LotExpiryAnswer>(data['data']);
+    }
+    if (dataClassName == 'LotExpiryEntry') {
+      return deserialize<_i1s0ba0e.LotExpiryEntry>(data['data']);
+    }
+    if (dataClassName == 'DateCandidate') {
+      return deserialize<_isypbpqw.DateCandidate>(data['data']);
+    }
+    if (dataClassName == 'PackageObservation') {
+      return deserialize<_iknng8jy.PackageObservation>(data['data']);
+    }
+    if (dataClassName == 'Workspace') {
+      return deserialize<_izu1j8fh.Workspace>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceEvent') {
+      return deserialize<_i70pj6je.WorkspaceEvent>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceFailure') {
+      return deserialize<_izkarupd.WorkspaceFailure>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceInvite') {
+      return deserialize<_iwkqn114.WorkspaceInvite>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceInviteCode') {
+      return deserialize<_iry9igce.WorkspaceInviteCode>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceMember') {
+      return deserialize<_iphtjmkt.WorkspaceMember>(data['data']);
+    }
+    if (dataClassName == 'WorkspaceSummary') {
+      return deserialize<_ik8kt5z4.WorkspaceSummary>(data['data']);
+    }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iais.Protocol().deserializeByClassName({
         ...data,
@@ -1579,6 +2214,14 @@ class Protocol extends _is.DatabaseSerializationManager
         return _iaz617m6.ScanObservation.t;
       case _i94g6k52.ScanProduct:
         return _i94g6k52.ScanProduct.t;
+      case _iknng8jy.PackageObservation:
+        return _iknng8jy.PackageObservation.t;
+      case _izu1j8fh.Workspace:
+        return _izu1j8fh.Workspace.t;
+      case _iwkqn114.WorkspaceInvite:
+        return _iwkqn114.WorkspaceInvite.t;
+      case _iphtjmkt.WorkspaceMember:
+        return _iphtjmkt.WorkspaceMember.t;
     }
     return null;
   }

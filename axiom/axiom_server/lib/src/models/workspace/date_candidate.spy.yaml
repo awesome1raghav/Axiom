@@ -1,0 +1,14 @@
+### One date read from printed text, with how sure the reading is.
+class: DateCandidate
+fields:
+  ### The exact text this was read from.
+  text: String
+  ### expiry, use_by, best_before, manufactured or unknown.
+  kind: String
+  ### day or month.
+  precision: String
+  ### YYYY-MM-DD or YYYY-MM. Null when the text is ambiguous.
+  value: String?
+  ### Every valid reading of ambiguous text, such as 03/04 vs 04/03.
+  alternatives: List<String>
+  note: String

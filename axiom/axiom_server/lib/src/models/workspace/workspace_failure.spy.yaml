@@ -1,0 +1,6 @@
+### A workspace or package request the server refused.
+exception: WorkspaceFailure
+fields:
+  ### invalid, not_found, forbidden, conflict, limit or storage.
+  code: String
+  message: String

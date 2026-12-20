@@ -1,0 +1,7 @@
+### A change in a workspace, sent to members' live streams.
+class: WorkspaceEvent
+fields:
+  workspaceId: int
+  ### package, revoked.
+  kind: String
+  observation: PackageObservation?

@@ -91,6 +91,13 @@ class HomePage extends ConsumerWidget {
                       Navigator.of(context).pushNamed(AxiomRoutes.sessions),
                 ),
                 _Tile(
+                  glyph: AxiomGlyph.cube,
+                  title: 'Shared packages',
+                  caption: 'Printed dates, reviewed with your team',
+                  onTap: () =>
+                      Navigator.of(context).pushNamed(AxiomRoutes.shared),
+                ),
+                _Tile(
                   glyph: AxiomGlyph.settings,
                   title: 'AI services',
                   caption: 'Connect a key to ask questions',

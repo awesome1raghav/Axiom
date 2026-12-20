@@ -1,0 +1,10 @@
+### A workspace as one member sees it.
+class: WorkspaceSummary
+fields:
+  id: int
+  name: String
+  ### owner or member.
+  role: String
+  memberCount: int
+  ### True for the caller's own account; never another member's identity.
+  isOwner: bool
