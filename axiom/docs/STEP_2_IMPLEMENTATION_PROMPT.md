@@ -1,10 +1,14 @@
 # AXIOM step 2 — Capture and share reviewed date evidence
 
-Implement step 2 of AXIOM_Architecture.md after the scan-to-server release is finished. Read HANDOFF.md, axiom/AGENTS.md, the architecture document, the current models/endpoints and tests before editing. Trust the code over older reports. Preserve the deployed scan resolver, account authentication, encrypted provider connections, camera labels, retries and explicit confirmation.
+Implement step 2 of AXIOM_Architecture.md in the local project at C:\Users\ragha\Downloads\Yugmora\axiom. Deployment is deferred until all implementation steps are complete. Do not wait for the pending step 1 Cloud or physical-phone checks before starting this work; retain them in the handoff as pending. Read HANDOFF.md, axiom/AGENTS.md, the architecture document, the current models/endpoints and tests before editing. Trust the code over older reports. Preserve the existing scan resolver, account authentication, encrypted provider connections, camera labels, retries and explicit confirmation. Preserve other sessions' changes.
+
+## Deployment boundary
+
+Build and verify locally using Serverpod App Studio and the project's required tooling. Create and apply necessary migrations to the local development database, and keep migration files ready for the eventual release. Do not deploy, change Cloud configuration, apply migrations to Cloud, provision paid infrastructure, or ask me to publish during this phase. Do not commit or push unless I explicitly request it. Pending Cloud checks must be recorded, not treated as a prerequisite for local implementation or described as passed.
 
 ## Acceptance outcome
 
-In one workspace, user A scans two physical packages with the same GTIN, captures their different printed dates, sees the original text and image evidence, explicitly confirms each observation, and user B (an authorized workspace member) sees both records. A non-member cannot read their metadata, media or stream events. Demonstrate against Serverpod Cloud on the target phone; distinguish automated tests from actual device evidence.
+In one workspace, user A scans two physical packages with the same GTIN, captures their different printed dates, sees the original text and image evidence, explicitly confirms each observation, and user B (an authorized workspace member) sees both records. A non-member cannot read their metadata, media or stream events. Verify the account and persistence flow against the local Serverpod server. Use a real phone when available; distinguish automated tests, local browser checks and actual device evidence. Cloud acceptance testing is deferred to the final deployment phase.
 
 ## Implement this scope
 
@@ -23,6 +27,6 @@ Use generated models/client code and Serverpod MCP migrations; never hand-edit g
 
 Test same-GTIN/different-date packages; unknown lots; repeated detections; retry after a successful write whose response was lost; duplicate confirmation; invalid, ambiguous and partial dates; expiry vs manufacturing/best-before; conflicting evidence; private-media denial; unauthorized membership; concurrent/stale edits; stream authorization; account switching; camera lifecycle; and reopening persisted evidence. Record whether OCR tests use fixtures or a real OCR engine.
 
-Run a deployed two-account acceptance test and a real-phone test when available. Never call browser/synthetic-camera checks physical-phone verification. If hardware, sign-in or a platform dependency blocks a check, state exactly which check remains pending and finish all independent work.
+Run a local two-account acceptance test, including a third non-member account for access denial, and a real-phone test when available within the existing local workflow. Never call browser/synthetic-camera checks physical-phone verification. If hardware, sign-in or a platform dependency blocks a check, state exactly which check remains pending and finish all independent work. Do not require Cloud deployment to complete the locally testable scope.
 
-Do not start the GLB viewer, part-selection tools, AR, NFC, object detection or new live-voice features in this phase. Update HANDOFF.md and DEPLOYMENT.md with schema changes, verification evidence, limitations and exact next device-test steps. Produce a reviewable release and report what is actually deployed.
+Do not start the GLB viewer, part-selection tools, AR, NFC, object detection or new live-voice features in this phase. Update HANDOFF.md with schema changes, local verification evidence, limitations and exact next device-test steps. Record eventual migration and deployment requirements in DEPLOYMENT.md without performing them or changing the recorded live release. Finish with a reviewable local implementation and a concise report of what works, what was tested, and what remains pending. Explicitly state that step 2 has not been deployed.
